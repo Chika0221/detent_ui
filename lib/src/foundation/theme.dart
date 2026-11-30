@@ -35,6 +35,42 @@ abstract final class DetentRadius {
   static const chassis = DetentTokens.primitive_radius_shell;
 }
 
+Duration _ms(double value) => Duration(milliseconds: value.round());
+
+/// Transition times from `primitive.duration` (DESIGN_SYSTEM.md §9).
+/// Pass them through [DetentThemeData.motionDuration] so reduced motion
+/// shows the final state at once.
+abstract final class DetentDuration {
+  /// A face sinking under the pointer or a held key.
+  static final press = _ms(DetentTokens.primitive_duration_press);
+
+  /// Surface and outline changes on hover.
+  static final hover = _ms(DetentTokens.primitive_duration_hover);
+
+  /// A face returning to rest from where it is.
+  static final release = _ms(DetentTokens.primitive_duration_release);
+
+  /// A selection, switch, lamp, or expand mechanism changing state.
+  static final selection = _ms(DetentTokens.primitive_duration_selection);
+
+  /// Menus, popovers, and dialogs appearing.
+  static final overlay = _ms(DetentTokens.primitive_duration_overlay);
+
+  /// Activity settling into a finished state.
+  static final complete = _ms(DetentTokens.primitive_duration_complete);
+}
+
+Cubic _cubic(List<double> v) => Cubic(v[0], v[1], v[2], v[3]);
+
+/// Curves from `primitive.easing` (DESIGN_SYSTEM.md §9).
+abstract final class DetentEasing {
+  /// Every state change unless it is leaving the screen.
+  static final standard = _cubic(DetentTokens.primitive_easing_standard);
+
+  /// Something leaving: picks up speed and does not settle.
+  static final exit = _cubic(DetentTokens.primitive_easing_exit);
+}
+
 /// Spacing from `primitive.space` and `component.*.button` (§5.3).
 abstract final class DetentSpace {
   static const gap = 8.0;
@@ -171,8 +207,18 @@ class DetentThemeData {
       motion == DetentMotion.reduced ||
       (motion == DetentMotion.system &&
           MediaQuery.disableAnimationsOf(context));
+
+  /// [base], usually a [DetentDuration], or `motion.reduced.duration` when
+  /// motion is reduced.
+  Duration motionDuration(BuildContext context, Duration base) =>
+      reduceMotion(context) ? _ms(DetentTokens.motion_reduced_duration) : base;
+
+  @Deprecated(
+    'Use motionDuration with a DetentDuration. '
+    'Will be removed after 0.10.',
+  )
   Duration duration(BuildContext context, [int milliseconds = 120]) =>
-      Duration(milliseconds: reduceMotion(context) ? 0 : milliseconds);
+      motionDuration(context, Duration(milliseconds: milliseconds));
   DetentThemeData copyWith({
     Brightness? brightness,
     bool? highContrast,

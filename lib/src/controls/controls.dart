@@ -82,9 +82,12 @@ class _DetentButtonState extends State<DetentButton> {
         : widget.variant == DetentButtonVariant.danger
         ? t.onDanger
         : t.ink;
-    final curve = const Cubic(.2, 0, .2, 1);
+    final curve = DetentEasing.standard;
     Widget face(Widget child) => AnimatedContainer(
-      duration: t.duration(context, pressed ? 60 : 120),
+      duration: t.motionDuration(
+        context,
+        pressed ? DetentDuration.press : DetentDuration.release,
+      ),
       curve: curve,
       transform: Matrix4.translationValues(0, pressed ? 2 : 0, 0),
       child: child,
@@ -104,7 +107,9 @@ class _DetentButtonState extends State<DetentButton> {
         Positioned.fill(
           bottom: 2,
           child: face(
-            DecoratedBox(
+            AnimatedContainer(
+              duration: t.motionDuration(context, DetentDuration.hover),
+              curve: curve,
               decoration: BoxDecoration(
                 color: bg,
                 borderRadius: BorderRadius.circular(DetentRadius.control),
@@ -379,16 +384,22 @@ class DetentKeycap extends StatelessWidget {
                   Positioned.fill(
                     bottom: 2,
                     child: AnimatedContainer(
-                      duration: t.duration(context, pressed ? 60 : 120),
-                      curve: const Cubic(.2, 0, .2, 1),
+                      duration: t.motionDuration(
+                        context,
+                        pressed ? DetentDuration.press : DetentDuration.release,
+                      ),
+                      curve: DetentEasing.standard,
                       transform: Matrix4.translationValues(
                         0,
                         pressed ? 2 : 0,
                         0,
                       ),
                       child: AnimatedContainer(
-                        duration: t.duration(context, 120),
-                        curve: const Cubic(.2, 0, .2, 1),
+                        duration: t.motionDuration(
+                          context,
+                          DetentDuration.hover,
+                        ),
+                        curve: DetentEasing.standard,
                         decoration: BoxDecoration(
                           color: bg,
                           border: Border.all(color: t.controlBorder),
@@ -404,8 +415,11 @@ class DetentKeycap extends StatelessWidget {
             ),
             Positioned.fill(
               child: AnimatedContainer(
-                duration: t.duration(context, pressed ? 60 : 120),
-                curve: const Cubic(.2, 0, .2, 1),
+                duration: t.motionDuration(
+                  context,
+                  pressed ? DetentDuration.press : DetentDuration.release,
+                ),
+                curve: DetentEasing.standard,
                 transform: Matrix4.translationValues(0, pressed ? 2 : 0, 0),
                 child: Padding(
                   padding: const EdgeInsets.only(bottom: 2),
@@ -1270,8 +1284,11 @@ class _DetentRotaryKnobState extends State<DetentRotaryKnob> {
                   dimension: w.size,
                   child: AnimatedScale(
                     scale: dragging ? .98 : 1,
-                    duration: t.duration(context, dragging ? 60 : 120),
-                    curve: const Cubic(.2, 0, .2, 1),
+                    duration: t.motionDuration(
+                      context,
+                      dragging ? DetentDuration.press : DetentDuration.release,
+                    ),
+                    curve: DetentEasing.standard,
                     child: CustomPaint(painter: _KnobPainter(t, fraction)),
                   ),
                 ),

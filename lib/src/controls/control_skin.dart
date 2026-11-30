@@ -51,8 +51,8 @@ class _DetentControlSkinState extends State<DetentControlSkin> {
     child: TweenAnimationBuilder<double>(
       tween: Tween(end: widget.state.selected ? 1.0 : 0.0),
       duration: DetentTheme.of(context)
-          .duration(context, widget.mechanism.startsWith('Switch') ? 160 : 120),
-      curve: const Cubic(.2, 0, .2, 1),
+          .motionDuration(context, DetentDuration.selection),
+      curve: DetentEasing.standard,
       child: widget.inputBuilder(context, false),
       builder: (ctx, position, input) => Stack(
         alignment: Alignment.center,
@@ -67,9 +67,11 @@ class _DetentControlSkinState extends State<DetentControlSkin> {
                   child: RepaintBoundary(
                     child: TweenAnimationBuilder<double>(
                       tween: Tween(end: pressed ? 1.0 : 0.0),
-                      duration: DetentTheme.of(context)
-                          .duration(context, pressed ? 60 : 120),
-                      curve: const Cubic(.2, 0, .2, 1),
+                      duration: DetentTheme.of(context).motionDuration(
+                        context,
+                        pressed ? DetentDuration.press : DetentDuration.release,
+                      ),
+                      curve: DetentEasing.standard,
                       builder: (ctx, press, _) => CustomPaint(
                         painter: _StaticControlPainter(
                           widget.mechanism,
