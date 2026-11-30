@@ -10,15 +10,11 @@ dependencies:
     sdk: flutter
   forui_lucide: 0.26.1
   intl: ^0.20.2
-  rive: 0.14.11
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
 flutter:
-  assets:
-    - assets/rive/detent.riv
-    - assets/rive/manifest.json
   fonts:
     - family: Manrope
       fonts:

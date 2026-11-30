@@ -15,7 +15,7 @@ class DetentGallery extends StatefulWidget {
 
 class _DetentGalleryState extends State<DetentGallery> {
   DetentThemeMode mode = DetentThemeMode.light;
-  bool high = false, reduced = false, riveEnabled = true;
+  bool high = false, reduced = false;
   DetentDensity density = DetentDensity.standard;
   GalleryPerformanceProbe? _performanceProbe;
 
@@ -31,7 +31,7 @@ class _DetentGalleryState extends State<DetentGallery> {
   void initState() {
     super.initState();
     if (const bool.fromEnvironment('DETENT_PERF')) {
-      _performanceProbe = GalleryPerformanceProbe(() => riveEnabled);
+      _performanceProbe = GalleryPerformanceProbe();
     }
   }
 
@@ -74,7 +74,6 @@ class _DetentGalleryState extends State<DetentGallery> {
     density: density,
     motion: reduced ? DetentMotion.reduced : DetentMotion.full,
     highContrast: high,
-    riveEnabled: riveEnabled,
     palette: _omarchyPalette,
     home: Builder(
       builder: (context) => DetentAppShell(
@@ -122,11 +121,6 @@ class _DetentGalleryState extends State<DetentGallery> {
               label: 'Reduced motion',
               value: reduced,
               onChanged: (v) => setState(() => reduced = v),
-            ),
-            DetentToggleButton(
-              label: 'Rive',
-              value: riveEnabled,
-              onChanged: (v) => setState(() => riveEnabled = v),
             ),
             DetentDropdownMenu(
               label: density.name,

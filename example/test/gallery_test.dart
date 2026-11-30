@@ -102,8 +102,6 @@ void main() {
       );
       await t.pump(const Duration(seconds: 1));
       expect(t.takeException(), isNull, reason: 'width=$width');
-      // Interactive components must not allocate Rive graphics, even with
-      // Rive enabled for processing feedback elsewhere in this gallery.
       for (final type in [
         DetentIconButton,
         DetentToggleButton,
@@ -118,16 +116,7 @@ void main() {
         DetentTabs<String>,
         DetentTreeView<String>,
       ]) {
-        final control = find.byType(type);
-        expect(control, findsWidgets, reason: '$type is covered');
-        expect(
-          find.descendant(
-            of: control,
-            matching: find.byType(DetentRiveArtwork),
-          ),
-          findsNothing,
-          reason: '$type uses Flutter motion',
-        );
+        expect(find.byType(type), findsWidgets, reason: '$type is covered');
       }
       if (width == 390) {
         await t.tap(find.widgetWithText(DetentDropdownMenu, '操作部品'));
@@ -162,11 +151,6 @@ void main() {
       if (width == 1024) await capture('narrow');
       if (width == 1440) {
         await capture('light');
-        await t.tap(find.text('Rive'));
-        await t.pump();
-        await capture('static');
-        await t.tap(find.text('Rive'));
-        await t.pump();
         await t.ensureVisible(find.text('C16'));
         await t.pump();
         await t.tap(

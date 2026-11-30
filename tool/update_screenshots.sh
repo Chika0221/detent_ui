@@ -5,10 +5,6 @@
 # This script backs up the current screenshots to build/screenshots/before/
 # so changes can be compared, runs the tests, and copies the new images in.
 #
-# Rive artwork needs the native runtime. Without it the tests fall back to
-# static drawings and Rive assertions fail, so set it up once beforehand:
-#   dart run rive_native:setup --verbose --clean --platform linux
-#
 # Usage: tool/update_screenshots.sh
 set -euo pipefail
 
@@ -16,7 +12,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 shots="$root/example/screenshots"
 before="$root/build/screenshots/before"
 
-gallery=(light static select combobox navigation dark workspace feedback material)
+gallery=(light select combobox navigation dark workspace feedback material)
 
 rm -rf "$before"
 mkdir -p "$before"

@@ -284,7 +284,6 @@ void main() {
       const DetentProgress(),
       theme: const DetentThemeData(motion: DetentMotion.reduced),
     );
-    expect(find.byType(DetentRiveArtwork), findsNothing);
     expect(find.text('処理中'), findsOneWidget);
   });
   testWidgets('large table builds only visible rows and retains stable IDs', (
@@ -327,28 +326,6 @@ void main() {
     await t.sendKeyEvent(LogicalKeyboardKey.enter);
     await t.pumpAndSettle();
     expect(find.text('保存'), findsOneWidget);
-  });
-  testWidgets('Rive asset failure preserves dimensions and fallback', (
-    t,
-  ) async {
-    Object? error;
-    await host(
-      t,
-      SizedBox(
-        width: 144,
-        height: 50,
-        child: DetentRiveArtwork(
-          artboard: 'Button',
-          asset: 'missing.riv',
-          fallback: const Text('静的な代替'),
-          onError: (e) => error = e,
-        ),
-      ),
-    );
-    await t.pumpAndSettle();
-    expect(find.text('静的な代替'), findsOneWidget);
-    expect(error, isNotNull);
-    expect(t.getSize(find.byType(DetentRiveArtwork)).height, 50);
   });
   test('all four palettes resolve roles from canonical token values', () {
     for (final dark in [false, true]) {

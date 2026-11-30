@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:detent_ui/detent_ui.dart';
-import 'package:rive/rive.dart' as rive;
 
 void main() {
   testWidgets(
@@ -117,17 +116,6 @@ void main() {
           ),
         ),
       );
-      for (
-        var i = 0;
-        i < 40 && find.byType(rive.RiveWidget).evaluate().isEmpty;
-        i++
-      ) {
-        await t.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 50)),
-        );
-        await t.pump();
-      }
-      expect(find.byType(rive.RiveWidget), findsOneWidget);
       Future<void> capture(GlobalKey key, String path) async {
         await t.runAsync(() async {
           final render =
