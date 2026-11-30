@@ -960,9 +960,7 @@ class _GalleryBodyState extends State<GalleryBody> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'ボタン・スイッチ・ノブなどの操作はFlutterのアニメーションです。Riveは進捗・メーター・読み込み・タスク状態に使用し、上部のRive切替で表示を比較できます。',
-                ),
+                const Text('ボタン・スイッチ・ノブなどの操作と、進捗・メーター・読み込み・タスク状態の動きを確認できます。'),
                 const SizedBox(height: 16),
                 DetentTaskStatus(
                   state: taskState,
@@ -1002,35 +1000,6 @@ class _GalleryBodyState extends State<GalleryBody> {
               ],
             ),
           ),
-          group([
-            for (final artboard in [
-              'Progress',
-              'CircularProgress',
-              'Spinner',
-              'Meter',
-              'TaskStatus',
-              'TaskGlyph',
-              'Skeleton',
-            ])
-              SizedBox(
-                width: 240,
-                child: DetentPanel(
-                  header: Text(artboard),
-                  child: SizedBox(
-                    height: 50,
-                    child: DetentRiveArtwork(
-                      artboard: artboard,
-                      state: DetentSkinState(
-                        progress: value / 100,
-                        indeterminate: true,
-                        taskState: 1,
-                      ),
-                      fallback: Text('$artboard / static'),
-                    ),
-                  ),
-                ),
-              ),
-          ], title: 'Riveアートボード'),
         ]),
       ],
     );

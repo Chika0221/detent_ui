@@ -125,11 +125,10 @@ class DetentThemeData {
     this.highContrast = false,
     this.density = DetentDensity.standard,
     this.motion = DetentMotion.system,
-    this.riveEnabled = true,
     this.palette,
   });
   final Brightness brightness;
-  final bool highContrast, riveEnabled;
+  final bool highContrast;
   final DetentDensity density;
   final DetentMotion motion;
 
@@ -179,14 +178,12 @@ class DetentThemeData {
     bool? highContrast,
     DetentDensity? density,
     DetentMotion? motion,
-    bool? riveEnabled,
     DetentPalette? palette,
   }) => DetentThemeData(
     brightness: brightness ?? this.brightness,
     highContrast: highContrast ?? this.highContrast,
     density: density ?? this.density,
     motion: motion ?? this.motion,
-    riveEnabled: riveEnabled ?? this.riveEnabled,
     palette: palette ?? this.palette,
   );
 }
@@ -225,7 +222,6 @@ class DetentApp extends StatelessWidget {
     this.themeMode = DetentThemeMode.system,
     this.density = DetentDensity.standard,
     this.motion = DetentMotion.system,
-    this.riveEnabled = true,
     this.highContrast,
     this.palette,
     this.title = 'Detent',
@@ -234,7 +230,6 @@ class DetentApp extends StatelessWidget {
   final DetentThemeMode themeMode;
   final DetentDensity density;
   final DetentMotion motion;
-  final bool riveEnabled;
   final bool? highContrast;
 
   /// Custom colors, e.g. from `detent_ui_omarchy`. When set, its brightness
@@ -265,7 +260,6 @@ class DetentApp extends StatelessWidget {
           highContrast: highContrast ?? MediaQuery.highContrastOf(context),
           density: density,
           motion: motion,
-          riveEnabled: riveEnabled,
           palette: palette,
         ),
         child: child!,

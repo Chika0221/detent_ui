@@ -8,7 +8,7 @@
     "staticNeighbourPaintsBefore": 12,
     "staticNeighbourPaintsAfter": 0
   },
-  "idleWithoutRive": {
+  "idle": {
     "intervalSeconds": 5,
     "beforeFrames": 499,
     "afterFrames": [
@@ -17,37 +17,13 @@
     ],
     "note": "Steady idle intervals, excluding interaction/layout frames"
   },
-  "riveEnabledSampleBeforeOffscreenFix": {
-    "frames": 505,
-    "intervalSeconds": 5,
-    "buildMedianMs": 4.101,
-    "buildP95Ms": 5.301,
-    "rasterMedianMs": 1.299,
-    "rasterP95Ms": 1.401
-  },
-  "riveEnabledSampleAfterOffscreenFix": {
-    "frames": 492,
-    "intervalSeconds": 5,
-    "buildMedianMs": 1.701,
-    "buildP95Ms": 3.7,
-    "rasterMedianMs": 1.3,
-    "rasterP95Ms": 2.3
-  },
   "fixes": [
-    "RepaintBoundary around Rive and fallback artwork",
-    "TickerMode stops fallback animation when artwork is offscreen or backgrounded"
+    "RepaintBoundary around processing animation",
+    "Offscreen or backgrounded processing animation schedules no frames"
   ],
   "limitations": [
     "Local intervals are not a controlled cross-device benchmark",
-    "Rive-on view contains an intentionally looping loading indicator",
     "Profile app code is separate from debug preview; use matched modes for comparisons"
   ],
-  "measurementVersion": "0.7.0; historical profile observations before the 0.8 motion split",
-  "motionSplit08": {
-    "interactiveRiveControllers": 0,
-    "processingArtboards": 7,
-    "previousAssetBytes": 95786,
-    "currentAssetBytes": 25491,
-    "note": "Architectural and asset-size change; new profile timings not measured"
-  }
+  "measurementVersion": "0.7.0; historical profile observations; processing animation timings not remeasured"
 }

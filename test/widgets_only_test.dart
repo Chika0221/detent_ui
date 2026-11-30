@@ -12,7 +12,7 @@ Widget host(Widget child) => WidgetsApp(
     pageBuilder: (ctx, _, _) => builder(ctx),
   ),
   home: DetentTheme(
-    data: const DetentThemeData(riveEnabled: false),
+    data: const DetentThemeData(),
     child: DetentBox(
       body: Center(child: SizedBox(width: 500, child: child)),
     ),
@@ -351,39 +351,37 @@ void main() {
       expect(find.byType(DetentProgress), findsNothing);
     },
   );
-  testWidgets(
-    'offscreen fallback progress does not schedule animation frames',
-    (t) async {
-      final scroll = ScrollController();
-      addTearDown(scroll.dispose);
-      await t.pumpWidget(
-        DetentApp(
-          riveEnabled: false,
-          home: DetentBox(
-            body: SingleChildScrollView(
-              controller: scroll,
-              child: const Column(
-                children: [
-                  SizedBox(height: 1200),
-                  DetentProgress(),
-                  SizedBox(height: 300),
-                ],
-              ),
+  testWidgets('offscreen progress does not schedule animation frames', (
+    t,
+  ) async {
+    final scroll = ScrollController();
+    addTearDown(scroll.dispose);
+    await t.pumpWidget(
+      DetentApp(
+        home: DetentBox(
+          body: SingleChildScrollView(
+            controller: scroll,
+            child: const Column(
+              children: [
+                SizedBox(height: 1200),
+                DetentProgress(),
+                SizedBox(height: 300),
+              ],
             ),
           ),
         ),
-      );
-      await t.pump();
-      await t.pump();
-      expect(t.binding.transientCallbackCount, 0);
-      scroll.jumpTo(1100);
-      await t.pump();
-      await t.pump();
-      expect(t.binding.transientCallbackCount, greaterThan(0));
-      scroll.jumpTo(0);
-      await t.pump();
-      await t.pump();
-      expect(t.binding.transientCallbackCount, 0);
-    },
-  );
+      ),
+    );
+    await t.pump();
+    await t.pump();
+    expect(t.binding.transientCallbackCount, 0);
+    scroll.jumpTo(1100);
+    await t.pump();
+    await t.pump();
+    expect(t.binding.transientCallbackCount, greaterThan(0));
+    scroll.jumpTo(0);
+    await t.pump();
+    await t.pump();
+    expect(t.binding.transientCallbackCount, 0);
+  });
 }

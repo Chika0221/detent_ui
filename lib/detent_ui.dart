@@ -11,8 +11,6 @@ export 'src/navigation/navigation.dart';
 export 'src/layout/layout.dart';
 export 'src/data/data.dart';
 export 'src/feedback/feedback.dart';
-export 'src/rive/skin.dart';
-export 'src/rive/artwork.dart';
 
 export 'src/foundation/primitives.dart'
     show

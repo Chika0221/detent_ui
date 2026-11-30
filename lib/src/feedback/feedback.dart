@@ -1,12 +1,12 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import '../foundation/primitives.dart';
 
 import 'package:forui_lucide/forui_lucide.dart';
 
 import '../controls/controls.dart';
-import '../rive/artwork.dart';
-import '../rive/skin.dart';
+import 'loop.dart';
 
 enum DetentTone { neutral, success, danger, warning }
 
@@ -114,42 +114,44 @@ class DetentProgress extends StatelessWidget {
               ),
       );
     }
-    final fallback = variant == DetentProgressVariant.linear
-        ? _DetentFallbackProgress(
-            value: v,
-            color: color ?? t.ink,
-            circular: false,
-          )
-        : _DetentFallbackProgress(
-            value: v,
-            color: color ?? t.ink,
-            circular: true,
-          );
-    final artwork = DetentRiveArtwork(
-      artboard: variant == DetentProgressVariant.linear
-          ? 'Progress'
-          : 'CircularProgress',
-      stretch: variant == DetentProgressVariant.linear,
-      state: DetentSkinState(
-        progress: v ?? .24,
-        indeterminate: v == null,
-        taskState: v != null && v > 0 && v < 1 ? 1 : 0,
-        inkColor: color ?? t.ink,
-      ),
-      fallback: fallback,
-    );
+    final ink = color ?? t.ink;
+    // A partly done measured bar breathes; an unknown one sweeps a band.
+    final pulse = v != null && v > 0 && v < 1 && !t.highContrast;
+    final linear = variant == DetentProgressVariant.linear;
     return Semantics(
       label: label,
       value: v == null ? '進捗不明' : '${(v * 100).round()}%',
-      child: variant == DetentProgressVariant.linear
-          ? SizedBox(
-              height: 7,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(DetentRadius.mark),
-                child: artwork,
-              ),
-            )
-          : SizedBox.square(dimension: 28, child: artwork),
+      child: DetentLoop(
+        period: Duration(milliseconds: v == null ? 1200 : 2000),
+        running: v == null || (linear && pulse),
+        builder: (ctx, phase) {
+          final paint = CustomPaint(
+            painter: _ProgressPainter(
+              value: v,
+              phase: phase,
+              color: ink,
+              // On a coloured host, such as a loading button, the track is
+              // a faint version of the given colour.
+              track: color?.withValues(alpha: .3) ?? t.controlBorder,
+              sheen: t.inverse,
+              pulse: pulse,
+              circular: !linear,
+            ),
+          );
+          return linear
+              ? LayoutBuilder(
+                  builder: (ctx, c) => SizedBox(
+                    width: c.hasBoundedWidth ? c.maxWidth : 240,
+                    height: 7,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(DetentRadius.mark),
+                      child: paint,
+                    ),
+                  ),
+                )
+              : SizedBox.square(dimension: 28, child: paint);
+        },
+      ),
     );
   }
 }
@@ -262,20 +264,7 @@ class DetentMeter extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = DetentTheme.of(context),
         fraction = ((value - min) / (max - min)).clamp(0.0, 1.0);
-    final fallbackBars = Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (var i = 0; i < segments; i++)
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 1),
-              child: ColoredBox(
-                color: i / segments < fraction ? t.accent : t.controlBorder,
-              ),
-            ),
-          ),
-      ],
-    );
+    final live = active && fraction > 0 && !t.highContrast;
     return Semantics(
       label: label,
       value: '$value',
@@ -287,17 +276,28 @@ class DetentMeter extends StatelessWidget {
           children: [
             SizedBox(
               height: 40,
-              child: segments == 32
-                  ? DetentRiveArtwork(
-                      artboard: 'Meter',
-                      stretch: true,
-                      state: DetentSkinState(
-                        progress: fraction,
-                        indeterminate: active && fraction > 0,
-                      ),
-                      fallback: fallbackBars,
-                    )
-                  : fallbackBars,
+              width: double.infinity,
+              child: DetentLoop(
+                period: const Duration(milliseconds: 1600),
+                running: live,
+                builder: (ctx, phase) => CustomPaint(
+                  painter: _MeterPainter(
+                    fraction: fraction,
+                    segments: segments,
+                    lit: t.accent,
+                    // High contrast keeps unlit segments a solid grey.
+                    unlit: t.highContrast
+                        ? t.controlBorder
+                        : t.accent.withValues(alpha: .16),
+                    sheen: t.inverse.withValues(
+                      alpha: live
+                          ? detentKeyframes(phase, [(0, 0), (.5, .14), (1, 0)])
+                          : 0,
+                    ),
+                    stepped: t.highContrast,
+                  ),
+                ),
+              ),
             ),
             const SizedBox(height: 8),
             DefaultTextStyle(
@@ -638,24 +638,28 @@ class DetentSkeleton extends StatelessWidget {
   final double width, height;
   final String label;
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: label,
-    child: SizedBox(
-      width: width,
-      height: height,
-      child: DetentRiveArtwork(
-        artboard: 'Skeleton',
-        stretch: true,
-        state: const DetentSkinState(indeterminate: true),
-        fallback: DecoratedBox(
-          decoration: BoxDecoration(
-            color: DetentTheme.of(context).border,
-            borderRadius: BorderRadius.circular(DetentRadius.mark),
+  Widget build(BuildContext context) {
+    final t = DetentTheme.of(context);
+    return Semantics(
+      label: label,
+      child: SizedBox(
+        width: width,
+        height: height,
+        child: DetentLoop(
+          period: const Duration(milliseconds: 1500),
+          running: !t.highContrast,
+          builder: (ctx, phase) => CustomPaint(
+            painter: _SkeletonPainter(
+              phase: t.highContrast ? null : phase,
+              // controlBorder is too bright on the dark canvas.
+              base: t.dark && !t.highContrast ? t.border : t.controlBorder,
+              sweep: t.raised.withValues(alpha: .35),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 enum DetentTaskState { idle, running, canceling, canceled, success, error }
@@ -722,31 +726,47 @@ class DetentTaskStatus extends StatelessWidget {
                   SizedBox(
                     width: 56,
                     height: 28,
-                    child: DetentRiveArtwork(
-                      artboard: terminal ? 'TaskGlyph' : 'TaskStatus',
-                      state: DetentSkinState(
-                        progress: progress == null && running ? 1 : fraction,
-                        indeterminate: running,
-                        taskState: switch (state) {
-                          DetentTaskState.success => 2,
-                          DetentTaskState.error => 3,
-                          DetentTaskState.canceled => 4,
-                          _ => 0,
-                        },
-                        accentColor: color,
+                    child: AnimatedSwitcher(
+                      duration: t.duration(context, 200),
+                      // The glyph grows from .7 while it fades in over the
+                      // first 80 ms, as a terminal state lands.
+                      transitionBuilder: (child, animation) => FadeTransition(
+                        opacity: CurvedAnimation(
+                          parent: animation,
+                          curve: const Interval(0, .4, curve: _ease),
+                        ),
+                        child: ScaleTransition(
+                          scale: Tween(begin: .7, end: 1.0).animate(animation),
+                          child: child,
+                        ),
                       ),
-                      fallback: terminal
-                          ? Icon(
-                              state == DetentTaskState.success
-                                  ? FLucideIcons.check
-                                  : state == DetentTaskState.error
-                                  ? FLucideIcons.x
-                                  : FLucideIcons.minus,
-                              color: color,
-                              size: 20,
+                      child: terminal
+                          ? CustomPaint(
+                              key: ValueKey(state),
+                              size: const Size(56, 28),
+                              painter: _TaskGlyphPainter(
+                                state,
+                                state == DetentTaskState.canceled
+                                    ? t.controlBorder
+                                    : color,
+                              ),
                             )
-                          : CustomPaint(
-                              painter: _DetentTaskDots(fraction, color),
+                          : DetentLoop(
+                              key: const ValueKey('dots'),
+                              period: const Duration(milliseconds: 1600),
+                              running: running,
+                              builder: (ctx, phase) => CustomPaint(
+                                size: const Size(56, 28),
+                                painter: _TaskDotsPainter(
+                                  // Unknown progress lights every dot.
+                                  progress: progress == null && running
+                                      ? 1
+                                      : fraction,
+                                  phase: running ? phase : null,
+                                  measured: progress != null,
+                                  color: color,
+                                ),
+                              ),
                             ),
                     ),
                   ),
@@ -804,24 +824,6 @@ class DetentTaskStatus extends StatelessWidget {
   }
 }
 
-class _DetentTaskDots extends CustomPainter {
-  _DetentTaskDots(this.value, this.color);
-  final double value;
-  final Color color;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final p = Paint();
-    for (var i = 0; i < 32; i++) {
-      p.color = color.withValues(alpha: i < value * 32 ? 1 : .18);
-      canvas.drawCircle(Offset(3.5 + (i % 8) * 7, 3.5 + (i ~/ 8) * 7), 1.5, p);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DetentTaskDots old) =>
-      old.value != value || old.color != color;
-}
-
 final _activeToasts = <OverlayState, DetentToastHandle>{};
 
 class DetentToastHandle {
@@ -837,101 +839,72 @@ class DetentToastHandle {
   }
 }
 
-class _DetentFallbackProgress extends StatefulWidget {
-  const _DetentFallbackProgress({
+const _ease = Cubic(.2, 0, .2, 1);
+
+class _ProgressPainter extends CustomPainter {
+  _ProgressPainter({
     required this.value,
+    required this.phase,
     required this.color,
+    required this.track,
+    required this.sheen,
+    required this.pulse,
     required this.circular,
   });
   final double? value;
-  final Color color;
-  final bool circular;
-  @override
-  State<_DetentFallbackProgress> createState() =>
-      _DetentFallbackProgressState();
-}
-
-class _DetentFallbackProgressState extends State<_DetentFallbackProgress>
-    with SingleTickerProviderStateMixin {
-  late final animation = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1200),
-  );
-  @override
-  void initState() {
-    super.initState();
-    if (widget.value == null) animation.repeat();
-  }
-
-  @override
-  void didUpdateWidget(_DetentFallbackProgress old) {
-    super.didUpdateWidget(old);
-    if (widget.value == null && !animation.isAnimating) {
-      animation.repeat();
-    } else if (widget.value != null) {
-      animation.stop();
-    }
-  }
-
-  @override
-  void dispose() {
-    animation.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: animation,
-    builder: (ctx, _) => CustomPaint(
-      painter: _ProgressPainter(
-        widget.value,
-        animation.value,
-        widget.color,
-        DetentTheme.of(context).border,
-        widget.circular,
-      ),
-    ),
-  );
-}
-
-class _ProgressPainter extends CustomPainter {
-  _ProgressPainter(
-    this.value,
-    this.phase,
-    this.color,
-    this.track,
-    this.circular,
-  );
-  final double? value;
   final double phase;
-  final Color color, track;
-  final bool circular;
+  final Color color, track, sheen;
+  final bool pulse, circular;
   @override
   void paint(Canvas c, Size s) {
-    final p = Paint()
-      ..color = track
-      ..strokeWidth = 2
-      ..style = circular ? PaintingStyle.stroke : PaintingStyle.fill;
+    final p = Paint()..isAntiAlias = true;
     if (circular) {
-      final rect = (Offset.zero & s).deflate(2);
+      // A 32-unit ring scaled into the box: radius 12, stroke 2.
+      final unit = s.shortestSide / 32;
+      final rect = Rect.fromCircle(
+        center: s.center(Offset.zero),
+        radius: 12 * unit,
+      );
+      p
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2 * unit
+        ..color = track;
       c.drawOval(rect, p);
       p.color = color;
       c.drawArc(
         rect,
-        -1.5708 + (value == null ? phase * 6.2832 : 0),
-        (value ?? .24) * 6.2832,
+        -math.pi / 2 + (value == null ? phase * 2 * math.pi : 0),
+        (value ?? .24) * 2 * math.pi,
         false,
         p,
       );
-    } else {
-      c.drawRect(Offset.zero & s, p);
-      p.color = color;
-      final left = value == null ? phase * s.width : 0.0,
-          width = value == null ? s.width * .24 : s.width * value!;
+      return;
+    }
+    p.color = track;
+    c.drawRect(Offset.zero & s, p);
+    p.color = color;
+    final v = value;
+    if (v == null) {
+      // A band about a quarter wide crosses from beyond either end.
+      final band = s.width * 64 / 240;
+      final center = s.width * (-64 + 368 * phase) / 240;
       c.drawRect(
-        Rect.fromLTWH(left, 0, width.clamp(0.0, s.width - left), s.height),
+        Rect.fromCenter(
+          center: Offset(center, s.height / 2),
+          width: band,
+          height: s.height,
+        ),
         p,
       );
+      return;
+    }
+    final done = Rect.fromLTWH(0, 0, s.width * v, s.height);
+    c.drawRect(done, p);
+    if (pulse) {
+      p.color = sheen.withValues(
+        alpha: detentKeyframes(phase, [(0, 0), (.5, .16), (1, 0)]),
+      );
+      c.drawRect(done, p);
     }
   }
 
@@ -940,5 +913,188 @@ class _ProgressPainter extends CustomPainter {
       old.value != value ||
       old.phase != phase ||
       old.color != color ||
-      old.track != track;
+      old.track != track ||
+      old.sheen != sheen ||
+      old.pulse != pulse ||
+      old.circular != circular;
+}
+
+class _MeterPainter extends CustomPainter {
+  _MeterPainter({
+    required this.fraction,
+    required this.segments,
+    required this.lit,
+    required this.unlit,
+    required this.sheen,
+    required this.stepped,
+  });
+  final double fraction;
+  final int segments;
+  final Color lit, unlit, sheen;
+
+  /// Light whole segments only, instead of partly lighting the edge one.
+  final bool stepped;
+  @override
+  void paint(Canvas c, Size s) {
+    final p = Paint();
+    final cell = s.width / segments;
+    // Segments fill 32 of the 40 units of height and 5.5 of 7.5 of width.
+    final top = s.height * 4 / 40, height = s.height * 32 / 40;
+    final width = cell * 5.5 / 7.5;
+    for (var j = 0; j < segments; j++) {
+      final reach = fraction * segments - j;
+      final amount = stepped ? (reach > 0 ? 1.0 : 0.0) : reach.clamp(0.0, 1.0);
+      p.color = Color.lerp(unlit, lit, amount)!;
+      c.drawRect(
+        Rect.fromLTWH(j * cell + (cell - width) / 2, top, width, height),
+        p,
+      );
+    }
+    if (sheen.a > 0) {
+      p.color = sheen;
+      c.drawRect(Rect.fromLTWH(0, top, s.width * fraction, height), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_MeterPainter old) =>
+      old.fraction != fraction ||
+      old.segments != segments ||
+      old.lit != lit ||
+      old.unlit != unlit ||
+      old.sheen != sheen ||
+      old.stepped != stepped;
+}
+
+class _SkeletonPainter extends CustomPainter {
+  _SkeletonPainter({
+    required this.phase,
+    required this.base,
+    required this.sweep,
+  });
+
+  /// Null keeps the placeholder still.
+  final double? phase;
+  final Color base, sweep;
+  @override
+  void paint(Canvas c, Size s) {
+    final shape = RRect.fromRectAndRadius(
+      Offset.zero & s,
+      const Radius.circular(DetentRadius.mark),
+    );
+    final p = Paint()..color = base;
+    c.drawRRect(shape, p);
+    final t = phase;
+    if (t == null) return;
+    // A band a quarter wide sweeps from beyond the left to beyond the right.
+    c.save();
+    c.clipRRect(shape);
+    p.color = sweep;
+    c.drawRect(
+      Rect.fromCenter(
+        center: Offset(s.width * (-.25 + 1.5 * t), s.height / 2),
+        width: s.width / 4,
+        height: s.height,
+      ),
+      p,
+    );
+    c.restore();
+  }
+
+  @override
+  bool shouldRepaint(_SkeletonPainter old) =>
+      old.phase != phase || old.base != base || old.sweep != sweep;
+}
+
+class _TaskDotsPainter extends CustomPainter {
+  _TaskDotsPainter({
+    required this.progress,
+    required this.phase,
+    required this.measured,
+    required this.color,
+  });
+  final double progress;
+
+  /// Null when not running: lit dots stay fully on.
+  final double? phase;
+  final bool measured;
+  final Color color;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()..isAntiAlias = true;
+    final t = phase;
+    for (var j = 0; j < 32; j++) {
+      final column = j % 8;
+      final lit = (progress * 32 - j).clamp(0.0, 1.0);
+      var peak = 1.0;
+      if (t != null) {
+        // A wave runs left to right; each column peaks 0.1 s after the last.
+        final start = column * 6 / 96;
+        final wave = detentKeyframes(t, [
+          (0, 0),
+          (start, 0),
+          (start + 18 / 96, 1),
+          (start + 36 / 96, 0),
+          (1, 0),
+        ]);
+        // Measured dots stay bright enough to read the amount done.
+        peak = (measured ? .65 : .35) + (1 - (measured ? .65 : .35)) * wave;
+      }
+      p.color = color.withValues(alpha: .18 + (peak - .18) * lit);
+      canvas.drawCircle(Offset(3.5 + column * 7, 3.5 + (j ~/ 8) * 7), 1.5, p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TaskDotsPainter old) =>
+      old.progress != progress ||
+      old.phase != phase ||
+      old.measured != measured ||
+      old.color != color;
+}
+
+class _TaskGlyphPainter extends CustomPainter {
+  _TaskGlyphPainter(this.state, this.color);
+  final DetentTaskState state;
+  final Color color;
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Drawn on a 32-unit square, fitted and centred in the box.
+    final unit = math.min(size.width, size.height) / 32;
+    canvas.save();
+    canvas.translate(
+      (size.width - 32 * unit) / 2,
+      (size.height - 32 * unit) / 2,
+    );
+    canvas.scale(unit);
+    final p = Paint()
+      ..isAntiAlias = true
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = color;
+    switch (state) {
+      case DetentTaskState.success:
+        canvas.drawPath(
+          Path()
+            ..moveTo(7, 16)
+            ..lineTo(13, 22)
+            ..lineTo(26, 8),
+          p,
+        );
+      case DetentTaskState.error:
+        canvas.drawLine(const Offset(9, 9), const Offset(23, 23), p);
+        canvas.drawLine(const Offset(23, 9), const Offset(9, 23), p);
+      case DetentTaskState.canceled:
+        canvas.drawLine(const Offset(7, 16), const Offset(25, 16), p);
+      default:
+        break;
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_TaskGlyphPainter old) =>
+      old.state != state || old.color != color;
 }

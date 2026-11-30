@@ -18,7 +18,7 @@ class DetentControlState {
   final double value, secondaryValue, selectionCount, selectionState;
 }
 
-/// Flutter-only control motion. No Rive controller or asset is created here.
+/// Control motion: a painted mechanism that follows the selection state.
 class DetentControlSkin extends StatefulWidget {
   const DetentControlSkin({
     super.key,

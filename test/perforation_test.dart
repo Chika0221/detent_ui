@@ -8,7 +8,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 Widget host(Widget child, {DetentThemeMode mode = DetentThemeMode.light}) =>
     DetentApp(
-      riveEnabled: false,
       themeMode: mode,
       motion: DetentMotion.reduced,
       home: DetentBox(body: Center(child: child)),

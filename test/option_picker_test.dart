@@ -11,7 +11,7 @@ const options = [
 Future<void> host(
   WidgetTester t,
   Widget widget, {
-  DetentThemeData data = const DetentThemeData(riveEnabled: false),
+  DetentThemeData data = const DetentThemeData(),
 }) => t.pumpWidget(
   DetentApp(
     home: DetentTheme(
@@ -175,7 +175,7 @@ void main() {
             textScaler: TextScaler.linear(2),
           ),
           child: DetentTheme(
-            data: const DetentThemeData(riveEnabled: false),
+            data: const DetentThemeData(),
             child: DetentBox(
               body: Align(
                 alignment: Alignment.bottomCenter,
