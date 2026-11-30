@@ -2,11 +2,10 @@
 
 > 実装追記（0.9.0）: 文字の役割・状態色（warning / info / onDanger）・角丸の定数をトークンへ揃え、部品の直書きを除きました。詳細はREADME.mdの「0.9.0 の変更点」を参照してください。
 > 実装追記（0.9.0 / 2026-11-27）: 選択の表し方を表示灯に統一しました（DESIGN_SYSTEM.md §5.10）。以下の「選択表示は黄色」「選択面が次の位置へ移る」は設計時の記録で、現在は項目の先頭の墨色の灯と semibold の文字で示します。
-> 実装追記（0.8.0）: 人が操作するUIの動きはFlutterで実装。RiveはProgress・Meter・Skeleton・TaskStatusの処理表示に限定し、実値を保った光・ドット波・掃引を使用します。以下の旧Rive分類は設計時の記録で、現行APIはREADME.mdを参照してください。
 
 
-> 実装追記（0.5.0）: C01–C48のFlutter Widget、トークン生成、16 Riveアートボード、ギャラリーを追加しました。以下はデザイン版0.4策定時の記録です。現在のAPI・実装範囲・検証上の制限はREADME.mdを参照してください。
-> 実装追記（0.6.0）: 通常の操作部へRiveを既定接続。39アートボード、可変数字、画面外／背景停止、reduced motion代替描画、Rive比較ギャラリーを追加。APIと検証範囲はREADME.mdを参照してください。
+> 実装追記（0.5.0）: C01–C48のFlutter Widget、トークン生成、ギャラリーを追加しました。以下はデザイン版0.4策定時の記録です。現在のAPI・実装範囲・検証上の制限はREADME.mdを参照してください。
+> 実装追記（0.6.0）: 可変数字、処理表示の画面外／背景停止、reduced motionの静止表示を追加。APIと検証範囲はREADME.mdを参照してください。
 > 実装追記（0.7.0）: Material Widget依存を除去しWidgetsAppのみで利用可能にしました。Select / ComboBoxの候補パネルを共通化し、Keycapにunits（1u / 1.5u / 2u等）を追加。使用例と移行点はREADME.mdを参照してください。
 作成日: 2026-10-30 / 版: 0.4（デザインシステムへ拡張）
 
@@ -17,7 +16,7 @@
 
 Flutter製アプリケーション ATELIER-STUDIO で利用する、新しい独立したUIパッケージを設計する。デスクトップの長時間作業に適し、精密な道具を操作する手触りと、幾何学的な遊び心を併せ持つ部品群を提供する。
 
-合意済みの要件は、Flutter、デスクトップ専用、新規UIパッケージ、Riveの積極的な活用、豪華さを目指さない表現、提示された機器・Rive作例・Nothingへの親和性である。それ以外の寸法、色、API名、対応OS、優先順位は、本書による初期提案とする。
+合意済みの要件は、Flutter、デスクトップ専用、新規UIパッケージ、機構の動きの積極的な活用、豪華さを目指さない表現、提示された機器・UI作例・Nothingへの親和性である。それ以外の寸法、色、API名、対応OS、優先順位は、本書による初期提案とする。
 
 本書を実装契約の出発点とする。
 
@@ -25,7 +24,7 @@ Flutter製アプリケーション ATELIER-STUDIO で利用する、新しい独
 
 **触覚的なインダストリアルUI — 精密な機器の構造を、軽快なデスクトップ操作へ。**
 
-白・グレー・黒の面、明確な輪郭、細い目盛り、控えめな厚みを組み合わせる。Riveを通じて、押し込み・回転・切り替え・進捗に手応えを与える。静止中は整っており、操作すると部品の仕組みが感じられる。
+白・グレー・黒の面、明確な輪郭、細い目盛り、控えめな厚みを組み合わせる。アニメーションを通じて、押し込み・回転・切り替え・進捗に手応えを与える。静止中は整っており、操作すると部品の仕組みが感じられる。
 
 Nothingからは、構造を見せる考え方、モノクロを中心とした構成、ドットによる情報表現、機能に結びついた光を参考にする。ロゴ、固有の書体、Glyphの形状、製品外観は複製せず、本パッケージ独自の形へ翻訳する。
 
@@ -45,10 +44,10 @@ Nothingからは、構造を見せる考え方、モノクロを中心とした�
 | 参考 | 採用する考え方 |
 |---|---|
 | AULA NEOS75 | 整列したキー、操作モジュール、白黒の表示面、局所的な差し色 |
-| Rive Audio Player | 操作部と表示部の分離、ノブと目盛り、押し込めるボタン |
-| Rive Interactive Car UI | 罫線・計器・数値の秩序、実データと表示の連携 |
-| Rive Mini Keyboard | 厚みと沈み込みによる押下の理解しやすさ |
-| Rive RISKOXIDE | 円と文字の明快な構成、入力に対する大胆だが局所的な変形 |
+| Audio Player（UI作例） | 操作部と表示部の分離、ノブと目盛り、押し込めるボタン |
+| Interactive Car UI（UI作例） | 罫線・計器・数値の秩序、実データと表示の連携 |
+| Mini Keyboard（UI作例） | 厚みと沈み込みによる押下の理解しやすさ |
+| RISKOXIDE（UI作例） | 円と文字の明快な構成、入力に対する大胆だが局所的な変形 |
 | Nothing | 構造の可視化、ドット、抑制された色、状態を示す光 |
 
 ## 3. 対象環境と責任範囲
@@ -95,60 +94,60 @@ Nothingからは、構造を見せる考え方、モノクロを中心とした�
 
 ## 5. コンポーネント一覧
 
-接頭辞は暫定で `Detent`。P0は最初の利用に必要、P1はデスクトップ体験の充実、P2は用途に応じて追加する。Rive区分は、A=標準の動的スキン、B=任意の拡張、F=Flutter主体。すべてのA部品にも静的な代替表現を用意する。以下の48項目をデザイン対象とする。
+接頭辞は暫定で `Detent`。P0は最初の利用に必要、P1はデスクトップ体験の充実、P2は用途に応じて追加する。以下の48項目をデザイン対象とする。
 
-| ID | コンポーネント | 主な用途・バリエーション | 優先 | Rive |
-|---|---|---|---|---|
-| C01 | DetentButton | primary / secondary / quiet / danger、loading | P0 | A |
-| C02 | DetentIconButton | tooltip付き、丸／角、toggle可能 | P0 | A |
-| C03 | DetentToggleButton | ツールのon/off、選択固定 | P0 | A |
-| C04 | DetentKeycap | ショートカット表示／押下入力の可視化 | P1 | A |
-| C05 | DetentSegmentedControl | 排他的な表示モードの切り替え | P0 | A |
-| C06 | DetentCheckbox | off / on / mixed | P0 | A |
-| C07 | DetentRadioGroup | 単一選択、グループ単位のフォーカス | P0 | A |
-| C08 | DetentSwitch | 即時に適用される設定のon/off | P0 | A |
-| C09 | DetentSlider | 連続／離散値、目盛り／値表示 | P0 | A |
-| C10 | DetentRangeSlider | 上下限の指定、2つのつまみ | P2 | A |
-| C11 | DetentRotaryKnob | ズーム・強度などの数値調整 | P1 | A |
-| C12 | DetentNumberStepper | 数値入力、増減、単位、上下限 | P0 | F |
-| C13 | DetentTextField | 一行入力、prefix/suffix、clear | P0 | F |
-| C14 | DetentTextArea | 複数行、伸縮、カウンター | P0 | F |
-| C15 | DetentSearchField | 検索、clear、ショートカット表示 | P0 | F |
-| C16 | DetentSelect | 固定候補から選択、ポップアップ | P0 | F |
-| C17 | DetentComboBox | 入力と候補選択、空／loading | P1 | F |
-| C18 | DetentShortcutRecorder | キー組み合わせの記録と競合表示 | P1 | F |
-| C19 | DetentFormField | ラベル、説明、必須、エラーの関連付け | P0 | F |
-| C20 | DetentTabs | content / document、閉じる、未保存表示 | P0 | A |
-| C21 | DetentNavigationRail | コンパクトな主要画面移動 | P1 | B |
-| C22 | DetentSidebarItem | 階層、選択、件数、補助操作 | P0 | B |
-| C23 | DetentBreadcrumb | 階層移動、長いパスの折り畳み | P1 | F |
-| C24 | DetentMenuBar | File/Edit/View等、OS向け差し替え口 | P1 | F |
-| C25 | DetentDropdownMenu | actions / checkbox / radio / submenu | P0 | F |
-| C26 | DetentContextMenu | 右クリック／Shift+F10、選択に対応 | P1 | F |
-| C27 | DetentCommandPalette | コマンド検索、分類、キー表示 | P1 | B |
-| C28 | DetentAppShell | メニュー、ナビ、本文、補助領域、status | P0 | F |
-| C29 | DetentPanel | header / content / footer、inset / raised | P0 | F |
-| C30 | DetentToolbar | 操作群、区切り、overflow | P0 | F |
-| C31 | DetentSplitView | リサイズ、最小幅、折り畳み。境界はGrip（§5.8） | P1 | F |
-| C32 | DetentStatusBar | 保存・接続・処理状態、クリック可能項目。右端にChassisMark | P1 | B |
-| C33 | DetentListRow | 選択、補足、末尾操作、密な一覧、Gripでの並べ替え | P0 | F |
-| C34 | DetentTreeView | 展開、複数選択、キーボード探索 | P1 | B |
-| C35 | DetentDataTable | sort、選択、固定ヘッダー、仮想化 | P1 | F |
-| C36 | DetentBadge | 件数／状態、icon＋text | P0 | F |
-| C37 | DetentTooltip | hover／focus、ショートカット補足 | P0 | F |
-| C38 | DetentProgress | linear / circular、確定／不確定 | P0 | A |
-| C39 | DetentDotMatrix | 数字・短い状態、静的／遷移 | P1 | A |
-| C40 | DetentMeter | 信号、稼働、値の範囲、目盛り | P2 | A |
-| C41 | DetentToast | 完了／失敗／取り消し可能操作 | P0 | B |
-| C42 | DetentInlineAlert | エラー・注意・情報と回復操作 | P0 | F |
-| C43 | DetentDialog | 確認／フォーム／危険操作 | P0 | B |
-| C44 | DetentPopover | 補助設定、アンカーに追従 | P0 | F |
-| C45 | DetentEmptyState | 状況、説明、次の操作 | P0 | B |
-| C46 | DetentSkeleton | 読み込み時のレイアウト確保 | P1 | F |
-| C47 | DetentTaskStatus | idle / running / success / error / canceled | P1 | A |
-| C48 | DetentScrollArea | 常時／自動スクロールバー、大量データ | P0 | F |
-| C49 | DetentGrip | 境界・行を掴んで動かせる印（Perforation P1） | P1 | F |
-| C50 | DetentChassisMark | ウィンドウの筐体の刻印、1ウィンドウに1つ（Perforation P3） | P2 | F |
+| ID | コンポーネント | 主な用途・バリエーション | 優先 |
+|---|---|---|---|
+| C01 | DetentButton | primary / secondary / quiet / danger、loading | P0 |
+| C02 | DetentIconButton | tooltip付き、丸／角、toggle可能 | P0 |
+| C03 | DetentToggleButton | ツールのon/off、選択固定 | P0 |
+| C04 | DetentKeycap | ショートカット表示／押下入力の可視化 | P1 |
+| C05 | DetentSegmentedControl | 排他的な表示モードの切り替え | P0 |
+| C06 | DetentCheckbox | off / on / mixed | P0 |
+| C07 | DetentRadioGroup | 単一選択、グループ単位のフォーカス | P0 |
+| C08 | DetentSwitch | 即時に適用される設定のon/off | P0 |
+| C09 | DetentSlider | 連続／離散値、目盛り／値表示 | P0 |
+| C10 | DetentRangeSlider | 上下限の指定、2つのつまみ | P2 |
+| C11 | DetentRotaryKnob | ズーム・強度などの数値調整 | P1 |
+| C12 | DetentNumberStepper | 数値入力、増減、単位、上下限 | P0 |
+| C13 | DetentTextField | 一行入力、prefix/suffix、clear | P0 |
+| C14 | DetentTextArea | 複数行、伸縮、カウンター | P0 |
+| C15 | DetentSearchField | 検索、clear、ショートカット表示 | P0 |
+| C16 | DetentSelect | 固定候補から選択、ポップアップ | P0 |
+| C17 | DetentComboBox | 入力と候補選択、空／loading | P1 |
+| C18 | DetentShortcutRecorder | キー組み合わせの記録と競合表示 | P1 |
+| C19 | DetentFormField | ラベル、説明、必須、エラーの関連付け | P0 |
+| C20 | DetentTabs | content / document、閉じる、未保存表示 | P0 |
+| C21 | DetentNavigationRail | コンパクトな主要画面移動 | P1 |
+| C22 | DetentSidebarItem | 階層、選択、件数、補助操作 | P0 |
+| C23 | DetentBreadcrumb | 階層移動、長いパスの折り畳み | P1 |
+| C24 | DetentMenuBar | File/Edit/View等、OS向け差し替え口 | P1 |
+| C25 | DetentDropdownMenu | actions / checkbox / radio / submenu | P0 |
+| C26 | DetentContextMenu | 右クリック／Shift+F10、選択に対応 | P1 |
+| C27 | DetentCommandPalette | コマンド検索、分類、キー表示 | P1 |
+| C28 | DetentAppShell | メニュー、ナビ、本文、補助領域、status | P0 |
+| C29 | DetentPanel | header / content / footer、inset / raised | P0 |
+| C30 | DetentToolbar | 操作群、区切り、overflow | P0 |
+| C31 | DetentSplitView | リサイズ、最小幅、折り畳み。境界はGrip（§5.8） | P1 |
+| C32 | DetentStatusBar | 保存・接続・処理状態、クリック可能項目。右端にChassisMark | P1 |
+| C33 | DetentListRow | 選択、補足、末尾操作、密な一覧、Gripでの並べ替え | P0 |
+| C34 | DetentTreeView | 展開、複数選択、キーボード探索 | P1 |
+| C35 | DetentDataTable | sort、選択、固定ヘッダー、仮想化 | P1 |
+| C36 | DetentBadge | 件数／状態、icon＋text | P0 |
+| C37 | DetentTooltip | hover／focus、ショートカット補足 | P0 |
+| C38 | DetentProgress | linear / circular、確定／不確定 | P0 |
+| C39 | DetentDotMatrix | 数字・短い状態、静的／遷移 | P1 |
+| C40 | DetentMeter | 信号、稼働、値の範囲、目盛り | P2 |
+| C41 | DetentToast | 完了／失敗／取り消し可能操作 | P0 |
+| C42 | DetentInlineAlert | エラー・注意・情報と回復操作 | P0 |
+| C43 | DetentDialog | 確認／フォーム／危険操作 | P0 |
+| C44 | DetentPopover | 補助設定、アンカーに追従 | P0 |
+| C45 | DetentEmptyState | 状況、説明、次の操作 | P0 |
+| C46 | DetentSkeleton | 読み込み時のレイアウト確保 | P1 |
+| C47 | DetentTaskStatus | idle / running / success / error / canceled | P1 |
+| C48 | DetentScrollArea | 常時／自動スクロールバー、大量データ | P0 |
+| C49 | DetentGrip | 境界・行を掴んで動かせる印（Perforation P1） | P1 |
+| C50 | DetentChassisMark | ウィンドウの筐体の刻印、1ウィンドウに1つ（Perforation P3） | P2 |
 
 Theme、Typography、Icon、Divider、FocusRing、MotionPolicyは共通基盤とし、上記48部品を支える。業務固有のチャット、エディター、再生エンジン、ファイル管理は追加層で構成する。
 
@@ -186,7 +185,7 @@ Theme、Typography、Icon、Divider、FocusRing、MotionPolicyは共通基盤と
 | Slider / Range | 矢印・Home/End・PageUp/Down、値の読み上げ。Rangeのつまみは交差を防ぎフォーカスを区別 |
 | RotaryKnob | 上方向ドラッグで増加、下で減少。矢印と数値入力でも変更できる。円周ドラッグは任意 |
 | NumberStepper | 文字入力を許し、確定時に範囲検証。locale対応。マイナス・小数の入力途中を壊さない |
-| Text input | Flutterの編集・IME・選択・undo・clipboardを保持。テキストをRiveキャンバスに置き換えない |
+| Text input | Flutterの編集・IME・選択・undo・clipboardを保持。テキストを描画だけの面に置き換えない |
 | Menu / Palette | 矢印移動、Enter確定、Escapeで閉じる。閉じたら起点へフォーカスを戻す |
 | Dialog | modal時のみフォーカスを閉じ込める。Escape・外側クリックの可否は明示指定。危険操作は初期フォーカスを安全な操作へ |
 | Tree | 上下で移動、右で展開／子へ、左で折り畳み／親へ。選択とフォーカスを分ける |
@@ -194,17 +193,17 @@ Theme、Typography、Icon、Divider、FocusRing、MotionPolicyは共通基盤と
 | Toast | 重要な失敗は永続的なInlineAlertも併用。hover/focusでタイマー停止。読み上げを過剰に繰り返さない |
 | Scroll / Split | ドラッグ以外の操作も提供。Splitはキーボードでサイズ調整、Scrollはページ移動とホイールを受ける |
 
-## 7. Riveの設計とFlutterとの境界
+## 7. モーションの設計とFlutterの責務
 
 ### 7.1 責任の分離
 
-Flutterが値・アクション・入力イベント・Focus・Semantics・テキスト編集・ヒット領域・オーバーレイ配置を管理する。Riveは与えられた状態の描画と遷移を担当する。操作イベントの経路を二重にせず、一度のクリックで一度だけコールバックを発火する。
+Flutterが値・アクション・入力イベント・Focus・Semantics・テキスト編集・ヒット領域・オーバーレイ配置を管理する。描画は与えられた状態を描き、遷移させるだけにする。操作イベントの経路を二重にせず、一度のクリックで一度だけコールバックを発火する。
 
-Riveを積極的に使う対象は、ボタンのキー機構、スイッチ、選択インジケーター、ノブ、スライダー、進捗、ドット表示、タスク状態である。表、本文、メニュー項目、入力文字はFlutter主体とし、動的な装飾層だけを差し替えられるようにする。
+機構の動きを積極的に与える対象は、ボタンのキー機構、スイッチ、選択インジケーター、ノブ、スライダー、進捗、ドット表示、タスク状態である。表、本文、メニュー項目、入力文字は標準のWidget構成とし、動的な装飾層だけを差し替えられるようにする。
 
-### 7.2 アセット契約の初期案
+### 7.2 描画に渡す状態の初期案
 
-実装開始時にFlutter SDKとRive runtimeの安定版を公式資料・対象OSで確認し、版を固定する。Data Bindingを優先し、未対応機能はruntimeアダプター内に閉じ込める。公開WidgetからRive固有の型を露出しない。
+各部品の描画は次の状態から決める。描画のための内部の型を公開Widgetへ露出しない。
 
 | プロパティ案 | 型 | 用途 |
 |---|---|---|
@@ -219,9 +218,9 @@ Riveを積極的に使う対象は、ボタンのキー機構、スイッチ、�
 | themeMode / contrastMode | enum相当 | テーマ・高コントラスト |
 | motionScale | number 0…1 | 動きの抑制度 |
 
-共通のプロパティすべてを全アセットに強制せず、各部品のmanifestに必要な項目を宣言する。artboard名、viewmodel名、入出力、初期値、制約、静的fallback、版番号、所有者、ライセンスを記録する。
+共通の状態すべてを全部品に強制せず、各部品が必要な項目だけを受け取る。
 
-文字列や候補数によって横幅が変わる部品はFlutterでレイアウトし、Riveのスキンをstretchしても角や線幅が破綻しないか検証する。できないスキンは規定サイズのアイコン／つまみに限定する。
+文字列や候補数によって横幅が変わる部品はFlutterでレイアウトし、描画を引き伸ばしても角や線幅が破綻しないか検証する。できない描画は規定サイズのアイコン／つまみに限定する。
 
 ### 7.3 モーション規則（初期値）
 
@@ -237,19 +236,19 @@ Riveを積極的に使う対象は、ボタンのキー機構、スイッチ、�
 | task completion | 180–240ms | 稼働表示がチェック等へ収束する |
 | overlay | 100–160ms | 不透明度と最大4pxの移動。内容の可読性を保つ |
 
-反転・連打時は現在位置から新しい状態へ移る。全遷移にキャンセル経路を用意する。Riveの状態遷移が業務処理の実行条件になってはいけない。
+反転・連打時は現在位置から新しい状態へ移る。全遷移にキャンセル経路を用意する。アニメーションの状態遷移が業務処理の実行条件になってはいけない。
 
 ### 7.4 動きを減らす・障害時の代替
 
 - OS設定＋アプリ設定を共通のMotionPolicyへ統合する。
 - reduced motionでは移動・拡大・ループを停止し、最終状態を即時表示する。
 - 処理中は静的な「処理中」ラベルと進捗値で伝える。点滅に依存しない。
-- アセット読み込み失敗／非対応runtime／初期化中は同じ寸法・値・SemanticsのFlutter fallbackを表示する。
+- 繰り返しのアニメーションは画面外・最小化・バックグラウンドで止め、復帰時に現在の値から再開する。
 - 高コントラストでは装飾的な透明や陰影を減らし、境界・文字・フォーカスを明示する。
 
 ## 8. テーマと公開APIの方針
 
-`DetentThemeData` は色・文字・間隔・密度・形・motion・skinを保持する。`DetentTheme` で配布し、各部品で必要な値だけ上書きできるようにする。
+`DetentThemeData` は色・文字・間隔・密度・形・motionを保持する。`DetentTheme` で配布し、各部品で必要な値だけ上書きできるようにする。
 
 代表API案（実装確定ではない）:
 
@@ -262,8 +261,8 @@ DetentTaskStatus(state: taskState, progress: progress, label: '書き出し')
 
 - 値を持つ部品はcontrolledを基本とし、初期値型APIを提供する場合も同時指定を禁止する。
 - `FocusNode`、`autofocus`、`semanticLabel`、tooltip、enabled/readOnlyを適切な部品に公開する。
-- runtimeや状態管理の差し替えを可能にするが、内部実装を無制限に公開しない。
-- 通常の部品は明示的なglobal initなしに使える。重いRiveアセットは必要時に読み込む。
+- 状態管理の差し替えを可能にするが、内部実装を無制限に公開しない。
+- 通常の部品は明示的なglobal initなしに使える。
 
 構成案:
 
@@ -276,8 +275,6 @@ lib/src/navigation/
 lib/src/layout/
 lib/src/data/
 lib/src/feedback/
-lib/src/rive/        # runtime adapter, skin, cache, manifest
-assets/rive/
 example/            # 全状態を切り替えられるデスクトップギャラリー
 test/
 ```
@@ -287,15 +284,15 @@ test/
 - 基準は60Hzで1フレーム16.7ms以内を目標とする。検証機のCPU/GPU/OS/DPIを明記し、profileモードのp95 build/rasterをそれぞれ記録する。現時点で性能達成済みとはしない。
 - アニメーションでWidgetツリー全体を再構築しない。非表示・最小化・非アクティブな処理のループを停止する。
 - 50個の操作部品を配置した画面、10個の同時進捗、大量行一覧を別シナリオで計測する。
-- パース済みアセットを共有し、インスタンスの可変状態は共有しない。listener、controller、rendererをdisposeする。
+- インスタンスの可変状態は共有しない。listenerとcontrollerをdisposeする。
 - 文字倍率100/150/200%、DPI100/150/200%、ライト／ダーク／高コントラスト／reduced motionで確認する。
 - 日本語IME・長い文字列・スクリーンリーダー・キーボードのみの操作を対象OSごとに確認する。
-- 意味のあるテスト: 状態の組み合わせ、cancel、二重発火防止、外部値更新、フォーカス復帰、値制約、fallback。goldenテストはRiveの時間を固定する。
-- 各P0部品に用途・API例・全状態・キーボード操作・Semantics・Rive失敗時の挙動を記載する。
+- 意味のあるテスト: 状態の組み合わせ、cancel、二重発火防止、外部値更新、フォーカス復帰、値制約、reduced motion。goldenテストはアニメーションの時間を固定する。
+- 各P0部品に用途・API例・全状態・キーボード操作・Semantics・reduced motion時の挙動を記載する。
 
 ## 10. 段階的な制作順
 
-1. **基盤と試作**: tokens、Theme、Focus、MotionPolicy。Button / Switch / Knobの3部品で見た目・Rive・fallbackを検証する。
+1. **基盤と試作**: tokens、Theme、Focus、MotionPolicy。Button / Switch / Knobの3部品で見た目・動き・reduced motionを検証する。
 2. **P0**: 一覧のP0部品を揃え、フォーム＋一覧＋ダイアログの代表画面を構成する。
 3. **P1**: ナビゲーション、ツリー、コマンド、分割、ドット、タスク状態を追加する。
 4. **P2**: RangeSlider / Meterを利用用途に合わせて追加する。
@@ -303,7 +300,7 @@ test/
 
 ## 11. 未確定事項
 
-DS名はDetent Design System、パッケージ名はdetent_uiに確定。接頭辞の最終名称、Flutter／Riveの固定版、正式サポートOS、配布方法、ATELIER-STUDIOで最初に置き換える画面、Rive制作環境・ライセンス運用は実装開始時に確定する。黄色は初期案であり、Nothingの嗜好を踏まえた赤アクセントのテーマも後から独立して比較できる。
+DS名はDetent Design System、パッケージ名はdetent_uiに確定。接頭辞の最終名称、Flutterの固定版、正式サポートOS、配布方法、ATELIER-STUDIOで最初に置き換える画面は実装開始時に確定する。黄色は初期案であり、Nothingの嗜好を踏まえた赤アクセントのテーマも後から独立して比較できる。
 
 ## 12. 参照
 
@@ -318,4 +315,4 @@ DS名はDetent Design System、パッケージ名はdetent_uiに確定。接頭�
 - https://nothing.tech/
 - https://nothing.tech/products/headphone-1-pro
 
-参考はデザイン分析のために使用する。外部の画像・Riveアセット・ブランドフォントの再配布権を取得したことは意味しない。今回のデザインは外部画像を埋め込まず、独自のベクター部品で作成する。
+参考はデザイン分析のために使用する。外部の画像・アニメーション素材・ブランドフォントの再配布権を取得したことは意味しない。今回のデザインは外部画像を埋め込まず、独自のベクター部品で作成する。

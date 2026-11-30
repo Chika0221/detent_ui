@@ -21,13 +21,6 @@ Flutter デスクトップ向け UI パッケージ（Detent Design System）。
 
 ## 環境の注意
 
-- Rive の描画とテストにはネイティブランタイムが要る。未導入だと Rive 関連のテスト（ルート6件、`example/test/component_review_test.dart`）が失敗し、スクリーンショットが静的な代替描画になる。初回に実行する。
-
-  ```sh
-  dart run rive_native:setup --verbose --clean --platform linux
-  ```
-
-- Rive CLI は `tool/generate_rive.py` で `.riv` を作り直すときだけ必要。テストには不要。
 - 色の組み合わせは本文 4.5:1、操作の識別に必要な境界・状態・フォーカスは 3:1 を目安に計算して確かめる。
 
 ## バージョン管理

@@ -8,11 +8,10 @@
 
 > 実装追記（0.9.0 / 2026-11-27）: Perforation（穴）を「掴む所（Grip）」と「筐体の刻印（Mark）」の二つに絞り、SplitView・ListRow・StatusBarへ組み込んだ。額縁・反応・情報表示の部品は削除。判断の理由は §5.8。
 
-> 実装追記（0.8.0）: 操作部の描画とアニメーションをFlutterへ移行。RiveはProgress・Meter・Skeleton・TaskStatus専用の7アートボードに限定しました。以下の旧Rive分類は設計時の記録で、現在の使い分けはREADME.mdを参照してください。
 
 
-> 実装追記（0.5.0）: C01–C48のFlutter Widget、トークン生成、16 Riveアートボード、ギャラリーを追加しました。以下はデザイン版0.4策定時の記録です。現在のAPI・実装範囲・検証上の制限はREADME.mdを参照してください。
-> 実装追記（0.6.0）: 通常の操作部へRiveを既定接続。39アートボード、可変数字、画面外／背景停止、reduced motion代替描画、Rive比較ギャラリーを追加。APIと検証範囲はREADME.mdを参照してください。
+> 実装追記（0.5.0）: C01–C48のFlutter Widget、トークン生成、ギャラリーを追加しました。以下はデザイン版0.4策定時の記録です。現在のAPI・実装範囲・検証上の制限はREADME.mdを参照してください。
+> 実装追記（0.6.0）: 可変数字、処理表示の画面外／背景停止、reduced motionの静止表示を追加。APIと検証範囲はREADME.mdを参照してください。
 > 実装追記（0.7.0）: Material Widget依存を除去しWidgetsAppのみで利用可能にしました。Select / ComboBoxの候補パネルを共通化し、Keycapにunits（1u / 1.5u / 2u等）を追加。使用例と移行点はREADME.mdを参照してください。
 版: 0.4 / 2026-10-30 / 状態: 設計基盤ドラフト
 
@@ -45,7 +44,7 @@ DS名は **Detent Design System**、Flutterパッケージ名は **`detent_ui`**
 5. **密度を選べる。** デスクトップの情報量と、読みやすい操作領域を両立する。
 6. **仕組みを共有する。** 新しい画面ごとに色・角丸・動きの規則を作らない。
 
-Nothingの構造美、AULAの操作モジュール、提示されたRive作例の反応性を着想源とする。固有のロゴ・書体・製品形状をコピーしない。
+Nothingの構造美、AULAの操作モジュール、提示されたUI作例の反応性を着想源とする。固有のロゴ・書体・製品形状をコピーしない。
 
 ## 4. トークンの構造と正本
 
@@ -282,9 +281,9 @@ layerの数値はUI内の相対順序であり、OSウィンドウ順序では�
 - 意味、値、状態、ラベル、エラーの関連付けをFlutter側のSemanticsで提供する。
 - 本文の読み上げ・日本語IME・拡大・高コントラストは実装検証項目として残す。
 
-## 9. Riveとモーション
+## 9. モーション
 
-Flutterが真の値・イベント・Focus・Semantics・文字編集を所有し、Riveは描画と遷移を担当する。アニメーション終了が業務処理の条件になってはいけない。
+Flutterが真の値・イベント・Focus・Semantics・文字編集を所有し、描画は与えられた状態を描いて遷移させるだけにする。アニメーション終了が業務処理の条件になってはいけない。
 
 | 用途 | 初期値 | 原則 |
 |---|---|---|
@@ -296,9 +295,9 @@ Flutterが真の値・イベント・Focus・Semantics・文字編集を所有�
 | Complete | 220ms | 実際の完了を表示へ反映 |
 | Reduced | 0ms | 最終状態を表示、ループ停止 |
 
-easing.standardは[0.2, 0, 0.2, 1]。指に追従するノブやスライダーの入力値には遅延補間を加えない。非表示・最小化時のループを停止し、初期化失敗時は同寸法・同Semanticsの静的スキンへ切り替える。
+easing.standardは[0.2, 0, 0.2, 1]。指に追従するノブやスライダーの入力値には遅延補間を加えない。画面外・非表示・最小化時のループを停止し、フレームを要求しない。
 
-Rive manifestにはasset/artboard/viewmodel、型付き入出力、初期値、対応runtime、fallback、ライセンス、所有者、版を記録する。
+処理表示の繰り返しは、実値を保ったまま光・ドット波・掃引で活動を伝える。高コントラストでは飾りの脈動と掃引を止める。
 
 ## 10. 画面パターンとテンプレート
 
@@ -392,4 +391,4 @@ Draft → Design reviewed → Implemented → Verified → Deprecated。
 - DTCG 2025.10: https://www.designtokens.org/TR/2025.10/format/
 - W3C Contrast Minimum: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
 - W3C Non-text Contrast: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
-- 既存のAULA / Rive / Nothing参照はSPECIFICATION.mdに記載。
+- 既存のAULA / UI作例 / Nothing参照はSPECIFICATION.mdに記載。

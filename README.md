@@ -1,7 +1,7 @@
 # Detent Design System
 
 Flutter デスクトップ向けの UI パッケージ。50部品（C01–C50）を
-`Detent` 接頭辞の Widget として実装しています。デザイン版は0.4、実装版は0.9.0です。操作アニメーションとPerforationはFlutter、既存の処理状態アニメーションはRiveで実装しています。
+`Detent` 接頭辞の Widget として実装しています。デザイン版は0.4、実装版は0.9.0です。描画とアニメーションはすべてFlutterで実装しています。
 
 ## ギャラリー
 
@@ -44,15 +44,7 @@ Flutter デスクトップ向けの UI パッケージ。50部品（C01–C50）
 
 ![進捗・通知・エラー・タスク状態のギャラリー](example/screenshots/feedback.png)
 
-ボタン・スイッチ・ノブ・選択面などの操作はFlutterで描画・アニメーションします。
-ギャラリー上部の「Rive」は処理表示だけを切り替えます。操作部の動きは変わりません。
-
-### Riveの動き
-
-Progress・ライブMeter・処理中のTaskStatus・Skeletonを、実際の `.riv` から書き出したサンプルです。
-メーターと進捗の値は固定し、処理中の光・ドット・掃引だけを動かしています。
-
-![Riveによる進捗・メーター・タスク・Skeletonのアニメーション](example/screenshots/rive-motion.gif)
+進捗の流れる帯、メーターの光、Skeletonの掃引、TaskStatusのドットの波は、画面に見えている間だけ動きます。
 
 ![IconButton・Tabs・TaskStatus の形と配置](example/screenshots/component-detail.png)
 
@@ -114,7 +106,7 @@ Row(children: const [
 
 `units` はキー間隔を含めたピッチの倍率です。標準密度では 1u = 40px、1.5u = 64px、
 2u = 88px、6.25u = 292px。幅は `(controlHeight + 8) * units - 8`、高さは `controlHeight + 2` です。
-0.5u 以上の有限値を指定でき、押下状態や Rive の読み込みで配置寸法は変わりません。
+0.5u 以上の有限値を指定でき、押下状態で配置寸法は変わりません。
 
 ### Select / ComboBox
 
@@ -125,7 +117,7 @@ Select はホストが値を管理する選択専用、ComboBox は文字入力�
 
 ![共通の候補面を使うSelect](example/screenshots/select.png)
 
-[ComboBoxの候補面](example/screenshots/combobox.png)・[Rive無効時の同寸描画](example/screenshots/static.png)も確認できます。
+[ComboBoxの候補面](example/screenshots/combobox.png)も確認できます。
 
 ## 0.9.0 の変更点
 
@@ -156,7 +148,7 @@ Select はホストが値を管理する選択専用、ComboBox は文字入力�
 - メニュー、検索、ショートカット記録、数値入力、ノブ、ツリー、リサイズ境界の操作。
 - 表は固定ヘッダー＋遅延行構築。行の安定ID・選択・ソート通知をホストが管理。
 - 通知のhover/focus中のタイマー停止、ダイアログの安全な初期フォーカスを指定するAPI。
-- `example/lib/main.dart` に48部品、テーマ・密度・motion・Riveの切替、タスク状態の操作プレビュー。
+- `example/lib/main.dart` に48部品、テーマ・密度・motionの切替、タスク状態の操作プレビュー。
 
 ## ギャラリーを実行
 
@@ -173,73 +165,36 @@ Linux / macOS / Windows と Android / iOS の生成済みランナーを同梱�
 対応方針はデスクトップ向けです。各OSでのビルド・実機動作とモバイル向けレイアウトは未検証です。
 ATELIER-STUDIO側の既存UIの置き換えは行っていません。
 
-## Rive
+## アニメーション
 
-`assets/rive/detent.riv` はRive CLI 1.8.0で生成した、スクリプトなしのランタイムファイルです。
-編集可能な制作ソースは `rive/detent/scene.rml`、プロパティとアニメーションの一覧は `assets/rive/manifest.json` にあります。
-処理表示専用の7アートボード（Progress / CircularProgress / Spinner / Meter / TaskStatus / TaskGlyph / Skeleton）を収録しています。
-操作部向けのアートボードは同梱せず、ファイルは25,491 bytesです（旧95,786 bytesから約73%削減）。
-
-| 部品 | アニメーションの実装 |
+| 部品 | アニメーション |
 |---|---|
-| Button / IconButton / ToggleButton / Keycap | Flutter。押下60ms・復帰120ms、hover色の遷移 |
-| Checkbox / RadioGroup / Switch | Flutter。選択120–160ms、スイッチのつまみ移動と途中反転 |
-| SegmentedControl / Tabs / 選択できる行 | Flutter。表示灯の点灯・消灯120ms |
-| Slider / RangeSlider / RotaryKnob | Flutter。実値へ即時追従、操作中のつまみの反応 |
-| TreeView / DotMatrix / InlineAlert / EmptyState | Flutter。展開矢印の回転、数字・状態の切り替え |
-| Progress / Button loading | Rive。実進捗の光、不明時の流れる帯・回転弧。ボタンの操作面はFlutter |
-| Meter | Rive。実値に同期する32本のバーに光の脈動。`active: false` で静止 |
-| TaskStatus | Rive。処理中／キャンセル中のドット波、完了アイコン。完了後のループなし |
-| Skeleton | Rive。読み込み中の掃引 |
-
-`DetentApp` / `DetentThemeData` は `riveEnabled: true` が既定です。
-`DetentApp(riveEnabled: false, home: ...)` で処理表示もFlutterの代替描画に切り替えます。
-通常の操作部はこの設定によらずRiveの読み込み・コントローラー生成を行いません。
+| Button / IconButton / ToggleButton / Keycap | 押下60ms・復帰120ms、hover色の遷移 |
+| Checkbox / RadioGroup / Switch | 選択120–160ms、スイッチのつまみ移動と途中反転 |
+| SegmentedControl / Tabs / 選択できる行 | 表示灯の点灯・消灯120ms |
+| Slider / RangeSlider / RotaryKnob | 実値へ即時追従、操作中のつまみの反応 |
+| TreeView / DotMatrix / InlineAlert / EmptyState | 展開矢印の回転、数字・状態の切り替え |
+| Progress / Button loading | 実進捗の途中は光が2秒周期で脈動。不明時は横長が流れる帯、円形が回転する弧（1.2秒周期） |
+| Meter | 実値に同期するバー。境目のバーは途中まで点灯し、`active: true` では光が1.6秒周期で脈動 |
+| TaskStatus | 処理中／取り消し中はドットの波（1.6秒周期）。完了・失敗・取り消しの印は縮小状態から現れる |
+| Skeleton | 読み込み中の掃引（1.5秒周期） |
 
 Flutterは値・イベント・編集・Focus・Semanticsを管理します。操作の結果はアニメーションの終了を待たず通知されます。
 通常ボタンはSpace / Enterを離した時点で確定し、Escapeで中止できます。
 
-高コントラスト、reduced motion、Rive無効化、読み込み失敗では処理表示をFlutter描画へ切り替えます。
-Riveファイルは使用中共有し、controller / view model / bindingは各表示で分離・破棄します。
-画面外・TickerMode無効・バックグラウンドでは停止し、復帰時に現在の値を反映します。
+処理表示の繰り返しアニメーションは、画面外・TickerMode無効・バックグラウンド・reduced motionでは止まり、フレームを要求しません。
+高コントラストでは、光の脈動と掃引のような飾りの動きを止め、メーターの消灯バーを無地のグレーにします。
 進捗率とメーターは実データを保ち、演出で架空の値を生成しません。
-進捗未取得のTaskStatusは率を表示せずドットの波で活動を伝え、待機・完了後は静止します。
-
-独自の処理表示にも `DetentRiveArtwork` を利用できます。描画はIgnorePointer / ExcludeSemantics付きで、
-ラベルはホスト側に用意してください。
-
-```dart
-SizedBox(
-  width: 32, height: 32,
-  child: DetentRiveArtwork(
-    artboard: 'Spinner',
-    state: DetentSkinState(progress: .25, indeterminate: true),
-    fallback: SizedBox.shrink(),
-  ),
-)
-```
-
-`progress` は0…1、`indeterminate` は処理中のループ、Progressの `taskState: 1` は実進捗の光です。
-`TaskGlyph` の `taskState` はidle=0 / running=1 / success=2 / error=3 / canceled=4 / canceling=5。
-メーターのバー本数を標準32以外に指定した場合は、指定本数のFlutter描画を保持します。
-0.7からの移行では、独自の `DetentRiveArtwork` に操作部のアートボード名を指定していた箇所を通常のWidgetへ変更してください。
-
-`rive` runtimeは0.14.11に固定。Linuxの初回テスト前は `dart run rive_native:setup --platform linux` を実行します。
+実進捗のあるTaskStatusは、点いたドットを波の間も明るく保つので、進み具合を読み取れます。
+進捗未取得のTaskStatusは率を表示せず、すべてのドットの波で活動を伝えます。待機・完了後は静止します。
 
 ```sh
 python3 tool/generate_tokens.py
-python3 tool/generate_rive.py
-rive rive/detent --verify
-rive inspect rive/detent --json
-rive rive/detent --once
-python3 tool/render_motion_preview.py  # Rive CLI + ffmpegでGIF再生成
 ```
-
-Riveアカウントへのpush・publishは行いません。ローカルの未署名・スクリプトなしファイルです。
 
 ## 検証
 
-パッケージルートから実行します（RiveのLinuxテストライブラリ探索の基準位置です）。
+パッケージルートから実行します。
 
 ```sh
 flutter analyze
@@ -248,7 +203,7 @@ flutter test example/test/gallery_test.dart
 ```
 
 テスト範囲: 押下cancel・二重発火抑制・外部値更新・キーボード・数値制約・通知タイマー・
-表の遅延構築・メニュー終了・Rive障害時代替・7アートボードの実runtime読込とdata binding、Flutter操作部の移動・途中反転・画面外／背景停止・フォーカス維持。
+表の遅延構築・メニュー終了・操作部の移動・途中反転・フォーカス維持、処理表示のループの画面外／背景／reduced motionでの停止と再描画範囲。
 ギャラリーは4テーマと文字200%、幅1024 / 1440 / 1920を確認します。
 OS実機のIME・スクリーンリーダー・DPI・性能測定は別途必要で、Verified認定ではありません。
 
@@ -264,8 +219,8 @@ flutter run --profile -d web-server --web-port 48732 --dart-define=DETENT_PERF=t
 ```
 
 `DETENT_FRAME` に5秒区間のフレーム数、Flutter build / raster の中央値と95パーセンタイルを出力します。
-同じ表示位置で Rive を切り替えて比較してください。通常の起動では計測しません。
-Rive の描画を再描画境界で分離し、画面外の代替進捗アニメーションも TickerMode で停止します。
+通常の起動では計測しません。
+処理表示のアニメーションは再描画境界で分離し、画面外では止めます。
 
 
 ## Perforation（穴）

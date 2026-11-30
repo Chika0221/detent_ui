@@ -1,7 +1,7 @@
 {
   "version": "0.4",
   "designSource": "Flutter implementation and example gallery",
-  "scope": "50 WidgetsApp-compatible Flutter widgets; interactive motion uses Flutter; processing feedback uses 7 local Rive artboards; shared Select/ComboBox popup and keycap units; design v0.4; OS verification pending; Perforation limited to C49 Grip (SplitView, ListRow reorder) and C50 ChassisMark (StatusBar), drawn with shared Flutter canvas primitives",
+  "scope": "50 WidgetsApp-compatible Flutter widgets; interactive motion and processing feedback use Flutter; shared Select/ComboBox popup and keycap units; design v0.4; OS verification pending; Perforation limited to C49 Grip (SplitView, ListRow reorder) and C50 ChassisMark (StatusBar), drawn with shared Flutter canvas primitives",
   "reviewSets": [
     {
       "id": "C01",
@@ -11,7 +11,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentButton",
       "priority": "P0",
-      "rive": "A",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -24,7 +23,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentIconButton",
       "priority": "P0",
-      "rive": "A",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -37,7 +35,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentToggleButton",
       "priority": "P0",
-      "rive": "A",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter",
@@ -51,7 +48,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentKeycap",
       "priority": "P1",
-      "rive": "A",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -64,7 +60,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentSegmentedControl",
       "priority": "P0",
-      "rive": "A",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter",
@@ -78,7 +73,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentCheckbox",
       "priority": "P0",
-      "rive": "A",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -91,7 +85,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentRadioGroup",
       "priority": "P0",
-      "rive": "A",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -104,7 +97,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentSwitch",
       "priority": "P0",
-      "rive": "A",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -117,7 +109,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentSlider",
       "priority": "P0",
-      "rive": "A",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -130,7 +121,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentRangeSlider",
       "priority": "P2",
-      "rive": "A",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -143,7 +133,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentRotaryKnob",
       "priority": "P1",
-      "rive": "A",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -156,7 +145,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentNumberStepper",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/inputs/inputs.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -169,7 +157,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentTextField",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/inputs/inputs.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -182,7 +169,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentTextArea",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/inputs/inputs.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -195,7 +181,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentSearchField",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/inputs/inputs.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -208,7 +193,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentSelect",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/inputs/inputs.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter",
@@ -222,7 +206,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentComboBox",
       "priority": "P1",
-      "rive": "F",
       "implementationSource": "lib/src/inputs/inputs.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter",
@@ -236,7 +219,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentShortcutRecorder",
       "priority": "P1",
-      "rive": "F",
       "implementationSource": "lib/src/inputs/inputs.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -249,7 +231,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentFormField",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/inputs/inputs.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -262,7 +243,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentTabs",
       "priority": "P0",
-      "rive": "A",
       "implementationSource": "lib/src/navigation/navigation.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter",
@@ -276,7 +256,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentNavigationRail",
       "priority": "P1",
-      "rive": "B",
       "implementationSource": "lib/src/navigation/navigation.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter",
@@ -290,7 +269,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentSidebarItem",
       "priority": "P0",
-      "rive": "B",
       "implementationSource": "lib/src/navigation/navigation.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter",
@@ -304,7 +282,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentBreadcrumb",
       "priority": "P1",
-      "rive": "F",
       "implementationSource": "lib/src/navigation/navigation.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -317,7 +294,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentMenuBar",
       "priority": "P1",
-      "rive": "F",
       "implementationSource": "lib/src/navigation/navigation.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -330,7 +306,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentDropdownMenu",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/navigation/navigation.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -343,7 +318,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentContextMenu",
       "priority": "P1",
-      "rive": "F",
       "implementationSource": "lib/src/navigation/navigation.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -356,7 +330,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentCommandPalette",
       "priority": "P1",
-      "rive": "B",
       "implementationSource": "lib/src/navigation/navigation.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -369,7 +342,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentAppShell",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/layout/layout.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -382,7 +354,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentTreeView",
       "priority": "P1",
-      "rive": "B",
       "implementationSource": "lib/src/data/data.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter",
@@ -396,7 +367,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentSplitView",
       "priority": "P1",
-      "rive": "F",
       "implementationSource": "lib/src/layout/layout.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -409,7 +379,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentToolbar",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/layout/layout.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -422,7 +391,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentPanel",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/layout/layout.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -435,7 +403,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentDataTable",
       "priority": "P1",
-      "rive": "F",
       "implementationSource": "lib/src/data/data.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter",
@@ -449,7 +416,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentListRow",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/data/data.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter",
@@ -463,7 +429,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentScrollArea",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/layout/layout.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -476,7 +441,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentStatusBar",
       "priority": "P1",
-      "rive": "B",
       "implementationSource": "lib/src/layout/layout.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -489,7 +453,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentBadge",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/feedback/feedback.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -502,7 +465,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentTooltip",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/feedback/feedback.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -515,10 +477,9 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentProgress",
       "priority": "P0",
-      "rive": "A",
       "implementationSource": "lib/src/feedback/feedback.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
-      "motionRenderer": "rive_processing_with_flutter_fallback"
+      "motionRenderer": "flutter"
     },
     {
       "id": "C39",
@@ -528,7 +489,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentDotMatrix",
       "priority": "P1",
-      "rive": "A",
       "implementationSource": "lib/src/feedback/feedback.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -541,10 +501,9 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentMeter",
       "priority": "P2",
-      "rive": "A",
       "implementationSource": "lib/src/feedback/feedback.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
-      "motionRenderer": "rive_processing_with_flutter_fallback"
+      "motionRenderer": "flutter"
     },
     {
       "id": "C41",
@@ -554,7 +513,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentToast",
       "priority": "P0",
-      "rive": "B",
       "implementationSource": "lib/src/feedback/feedback.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -567,7 +525,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentInlineAlert",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/feedback/feedback.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -580,7 +537,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentDialog",
       "priority": "P0",
-      "rive": "B",
       "implementationSource": "lib/src/feedback/feedback.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -593,7 +549,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentPopover",
       "priority": "P0",
-      "rive": "F",
       "implementationSource": "lib/src/feedback/feedback.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -606,7 +561,6 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentEmptyState",
       "priority": "P0",
-      "rive": "B",
       "implementationSource": "lib/src/feedback/feedback.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -619,10 +573,9 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentSkeleton",
       "priority": "P1",
-      "rive": "F",
       "implementationSource": "lib/src/feedback/feedback.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
-      "motionRenderer": "rive_processing_with_flutter_fallback"
+      "motionRenderer": "flutter"
     },
     {
       "id": "C47",
@@ -632,10 +585,9 @@
       "implementationStatus": "implemented_initial",
       "widget": "DetentTaskStatus",
       "priority": "P1",
-      "rive": "A",
       "implementationSource": "lib/src/feedback/feedback.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
-      "motionRenderer": "rive_processing_with_flutter_fallback"
+      "motionRenderer": "flutter"
     },
     {
       "id": "C49",
@@ -645,7 +597,6 @@
       "kind": "state_review_set",
       "designStatus": "draft_visual_checked",
       "implementationStatus": "implemented_initial",
-      "rive": "none",
       "implementationSource": "lib/src/perforation/perforation.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
@@ -658,7 +609,6 @@
       "kind": "state_review_set",
       "designStatus": "draft_visual_checked",
       "implementationStatus": "implemented_initial",
-      "rive": "none",
       "implementationSource": "lib/src/perforation/perforation.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
