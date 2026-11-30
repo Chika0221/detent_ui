@@ -6,6 +6,38 @@ import 'package:detent_ui/detent_ui.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  testWidgets('transition times come from tokens and drop to 0 when reduced', (
+    t,
+  ) async {
+    expect(DetentDuration.press, const Duration(milliseconds: 60));
+    expect(DetentDuration.hover, const Duration(milliseconds: 90));
+    expect(DetentDuration.release, const Duration(milliseconds: 120));
+    expect(DetentDuration.selection, const Duration(milliseconds: 160));
+    expect(DetentDuration.overlay, const Duration(milliseconds: 140));
+    expect(DetentDuration.complete, const Duration(milliseconds: 220));
+    List<double> points(Cubic c) => [c.a, c.b, c.c, c.d];
+    expect(points(DetentEasing.standard), [.2, 0, .2, 1]);
+    expect(points(DetentEasing.exit), [.4, 0, 1, 1]);
+    late BuildContext context;
+    await t.pumpWidget(
+      Builder(
+        builder: (c) {
+          context = c;
+          return const SizedBox();
+        },
+      ),
+    );
+    const full = DetentThemeData(motion: DetentMotion.full);
+    const reduced = DetentThemeData(motion: DetentMotion.reduced);
+    expect(
+      full.motionDuration(context, DetentDuration.selection),
+      DetentDuration.selection,
+    );
+    expect(
+      reduced.motionDuration(context, DetentDuration.selection),
+      Duration.zero,
+    );
+  });
   testWidgets('switch moves and reverses mid-transition', (t) async {
     var value = false;
     await t.pumpWidget(

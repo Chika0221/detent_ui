@@ -229,8 +229,8 @@ Flutterが値・アクション・入力イベント・Focus・Semantics・テ�
 | hover | 70–100ms | 輪郭・面の変化。移動は0–1px |
 | press | 50–80ms | 面が約2px沈み、厚みと影が減る |
 | release | 100–140ms | 元の高さへ戻る。大きく弾まない |
-| checkbox / switch | 120–180ms | 機構が切り替わり、最終状態が明快 |
-| segmented / tab | 120ms | 表示灯が点灯・消灯する（0.9.0、§5.10） |
+| checkbox / switch | 160ms | 機構が切り替わり、最終状態が明快 |
+| segmented / tab | 160ms | 表示灯が点灯・消灯する（0.9.0、§5.10） |
 | knob / slider | 入力へ即時追従 | release後の補間で入力を遅らせない |
 | progress | 実データ同期 | 不明な進捗を百分率で捏造しない |
 | task completion | 180–240ms | 稼働表示がチェック等へ収束する |

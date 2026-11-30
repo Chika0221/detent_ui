@@ -295,9 +295,11 @@ class _DetentTreeViewState<T> extends State<DetentTreeView<T>> {
                             dimension: 16,
                             child: AnimatedRotation(
                               turns: widget.expanded.contains(n.id) ? .25 : 0,
-                              duration: DetentTheme.of(context)
-                                  .duration(context, 120),
-                              curve: const Cubic(.2, 0, .2, 1),
+                              duration: DetentTheme.of(context).motionDuration(
+                                context,
+                                DetentDuration.selection,
+                              ),
+                              curve: DetentEasing.standard,
                               child: const Icon(
                                 FLucideIcons.chevronRight,
                                 size: 16,

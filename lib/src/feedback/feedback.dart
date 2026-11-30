@@ -184,7 +184,8 @@ class DetentDotMatrix extends StatelessWidget {
                 width: 6 * dotSize * 1.6,
                 height: 7 * dotSize * 1.6,
                 child: AnimatedSwitcher(
-                  duration: DetentTheme.of(context).duration(context, 120),
+                  duration: DetentTheme.of(context)
+                      .motionDuration(context, DetentDuration.selection),
                   child: CustomPaint(
                     key: ValueKey(text[i]),
                     size: Size(6 * dotSize * 1.6, 7 * dotSize * 1.6),
@@ -352,7 +353,7 @@ class DetentInlineAlert extends StatelessWidget {
             SizedBox.square(
               dimension: 16,
               child: AnimatedSwitcher(
-                duration: t.duration(context, 160),
+                duration: t.motionDuration(context, DetentDuration.selection),
                 child: Icon(
                   key: ValueKey(tone),
                   tone == DetentTone.danger
@@ -727,13 +728,16 @@ class DetentTaskStatus extends StatelessWidget {
                     width: 56,
                     height: 28,
                     child: AnimatedSwitcher(
-                      duration: t.duration(context, 200),
+                      duration: t.motionDuration(
+                        context,
+                        DetentDuration.complete,
+                      ),
                       // The glyph grows from .7 while it fades in over the
-                      // first 80 ms, as a terminal state lands.
+                      // first 88 ms, as a terminal state lands.
                       transitionBuilder: (child, animation) => FadeTransition(
                         opacity: CurvedAnimation(
                           parent: animation,
-                          curve: const Interval(0, .4, curve: _ease),
+                          curve: Interval(0, .4, curve: DetentEasing.standard),
                         ),
                         child: ScaleTransition(
                           scale: Tween(begin: .7, end: 1.0).animate(animation),
@@ -838,8 +842,6 @@ class DetentToastHandle {
     }
   }
 }
-
-const _ease = Cubic(.2, 0, .2, 1);
 
 class _ProgressPainter extends CustomPainter {
   _ProgressPainter({

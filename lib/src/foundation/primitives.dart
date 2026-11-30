@@ -205,8 +205,8 @@ class DetentSelectionLamp extends StatelessWidget {
       child: Opacity(
         opacity: enabled ? 1 : .5,
         child: AnimatedContainer(
-          duration: t.duration(context, 120),
-          curve: const Cubic(.2, 0, .2, 1),
+          duration: t.motionDuration(context, DetentDuration.selection),
+          curve: DetentEasing.standard,
           width: DetentTokens.selection_lamp_size,
           height: DetentTokens.selection_lamp_size,
           decoration: BoxDecoration(
@@ -664,7 +664,7 @@ Future<T?> showDetentDialog<T>({
       barrierDismissible: barrierDismissible,
       barrierLabel: '閉じる',
       barrierColor: DetentColors.black.withValues(alpha: .4),
-      transitionDuration: data.duration(context, 140),
+      transitionDuration: data.motionDuration(context, DetentDuration.overlay),
       pageBuilder: (ctx, _, _) => contents(ctx),
     ),
   );

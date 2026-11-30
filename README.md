@@ -169,9 +169,9 @@ ATELIER-STUDIO側の既存UIの置き換えは行っていません。
 
 | 部品 | アニメーション |
 |---|---|
-| Button / IconButton / ToggleButton / Keycap | 押下60ms・復帰120ms、hover色の遷移 |
-| Checkbox / RadioGroup / Switch | 選択120–160ms、スイッチのつまみ移動と途中反転 |
-| SegmentedControl / Tabs / 選択できる行 | 表示灯の点灯・消灯120ms |
+| Button / IconButton / ToggleButton / Keycap | 押下60ms・復帰120ms、hover色の遷移90ms |
+| Checkbox / RadioGroup / Switch | 選択160ms、スイッチのつまみ移動と途中反転 |
+| SegmentedControl / Tabs / 選択できる行 | 表示灯の点灯・消灯160ms |
 | Slider / RangeSlider / RotaryKnob | 実値へ即時追従、操作中のつまみの反応 |
 | TreeView / DotMatrix / InlineAlert / EmptyState | 展開矢印の回転、数字・状態の切り替え |
 | Progress / Button loading | 実進捗の途中は光が2秒周期で脈動。不明時は横長が流れる帯、円形が回転する弧（1.2秒周期） |
