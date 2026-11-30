@@ -190,7 +190,9 @@ class _StaticControlPainter extends CustomPainter {
               width: long,
               height: short,
             );
-      box(bed, theme.highContrast ? theme.canvas : theme.display, 6);
+      // The bed is filled only when on, fading in with the knob's travel.
+      final bedFill = theme.highContrast ? theme.canvas : theme.display;
+      box(bed, Color.lerp(bedFill.withValues(alpha: 0), bedFill, amount)!, 6);
       box(bed, theme.controlBorder, 6, outline: true);
       final travel = long - inset * 2 - knobLong;
       final lift = 2 * press;
