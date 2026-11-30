@@ -408,8 +408,10 @@ class DetentToast extends StatefulWidget {
   }) {
     final overlay = Overlay.of(context, rootOverlay: true),
         data = DetentTheme.of(context);
-    _activeToasts.remove(overlay)?.close();
+    // A replaced toast goes at once so two never stack in the same place.
+    _activeToasts.remove(overlay)?._remove();
     late final DetentToastHandle handle;
+    final presence = GlobalKey<_ToastPresenceState>();
     final entry = OverlayEntry(
       builder: (ctx) => Positioned(
         bottom: 24,
@@ -421,18 +423,21 @@ class DetentToast extends StatefulWidget {
             constraints: const BoxConstraints(maxWidth: 560),
             child: DetentTheme(
               data: data,
-              child: DetentToast(
-                message: message,
-                actionLabel: actionLabel,
-                onAction: onAction,
-                onDismiss: () => handle.close(),
+              child: _ToastPresence(
+                key: presence,
+                child: DetentToast(
+                  message: message,
+                  actionLabel: actionLabel,
+                  onAction: onAction,
+                  onDismiss: () => handle.close(),
+                ),
               ),
             ),
           ),
         ),
       ),
     );
-    handle = DetentToastHandle(entry);
+    handle = DetentToastHandle._(entry, presence);
     _activeToasts[overlay] = handle;
     overlay.insert(entry);
     return handle;
@@ -831,16 +836,74 @@ class DetentTaskStatus extends StatelessWidget {
 final _activeToasts = <OverlayState, DetentToastHandle>{};
 
 class DetentToastHandle {
-  DetentToastHandle(this._entry);
+  @Deprecated('Use DetentToast.show. Will be removed after 0.10.')
+  DetentToastHandle(OverlayEntry entry) : this._(entry, null);
+  DetentToastHandle._(this._entry, this._presence);
   OverlayEntry? _entry;
+  final GlobalKey<_ToastPresenceState>? _presence;
+
+  /// Fades the toast out, then removes it.
   void close() {
+    final leave = _presence?.currentState?.leave();
+    if (leave == null) return _remove();
+    leave.whenCompleteOrCancel(_remove);
+  }
+
+  void _remove() {
     final e = _entry;
     _entry = null;
     if (e != null) {
+      _activeToasts.removeWhere((_, h) => h == this);
       e.remove();
       e.dispose();
     }
   }
+}
+
+/// Brings a toast in and out with [DetentOverlayTransition].
+class _ToastPresence extends StatefulWidget {
+  const _ToastPresence({super.key, required this.child});
+  final Widget child;
+  @override
+  State<_ToastPresence> createState() => _ToastPresenceState();
+}
+
+class _ToastPresenceState extends State<_ToastPresence>
+    with SingleTickerProviderStateMixin {
+  late final presence = AnimationController(vsync: this);
+  TickerFuture? leaving;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    presence.duration = DetentTheme.of(context)
+        .motionDuration(context, DetentDuration.overlay);
+    if (presence.isDismissed && leaving == null) presence.forward();
+  }
+
+  TickerFuture leave() {
+    if (leaving == null) {
+      final future = presence.reverse();
+      setState(() {
+        leaving = future;
+      });
+    }
+    return leaving!;
+  }
+
+  @override
+  void dispose() {
+    presence.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => DetentOverlayTransition(
+    animation: presence,
+    child: IgnorePointer(
+      ignoring: leaving != null,
+      child: ExcludeFocus(excluding: leaving != null, child: widget.child),
+    ),
+  );
 }
 
 class _ProgressPainter extends CustomPainter {
