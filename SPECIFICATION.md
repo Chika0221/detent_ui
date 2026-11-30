@@ -231,8 +231,11 @@ Flutterが値・アクション・入力イベント・Focus・Semantics・テ�
 | release | 100–140ms | 元の高さへ戻る。大きく弾まない |
 | checkbox / switch | 160ms | 機構が切り替わり、最終状態が明快 |
 | segmented / tab | 160ms | 表示灯が点灯・消灯する（0.9.0、§5.10） |
-| knob / slider | 入力へ即時追従 | release後の補間で入力を遅らせない |
-| progress | 実データ同期 | 不明な進捗を百分率で捏造しない |
+| knob / slider | 入力へ即時追従 | release後の補間で入力を遅らせない。キー操作・クリックで値が飛ぶときだけ描画が60msで追う（0.9.0） |
+| progress | 実データ同期 | 不明な進捗を百分率で捏造しない。実値どうしの間だけ120msでつなぐ（0.9.0） |
+| row hover | 90ms | 塗りだけを遷移。フォーカスリングは即時（0.9.0） |
+| reveal / collapse | 160ms | TreeViewの子・エラー文・SplitViewのパネルが伸縮し、下の要素を跳ばさない（0.9.0） |
+| waiting | 1.6s周期 | 入力待ちの表示灯が脈動。文字でも示し、reduced motion・高コントラストでは点灯のまま（0.9.0） |
 | task completion | 180–240ms | 稼働表示がチェック等へ収束する |
 | overlay | 140ms | 不透明度と4pxの移動。出るときはeasing.standard、消えるときはeasing.exit。消える途中は入力を受けない（0.9.0） |
 
