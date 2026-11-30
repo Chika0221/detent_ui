@@ -798,17 +798,22 @@ class DetentFormField extends StatelessWidget {
                   .copyWith(color: DetentTheme.of(context).muted),
             ),
           ),
-        if (error != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Semantics(
-              liveRegion: true,
-              child: Text(
-                error!,
-                style: TextStyle(color: DetentTheme.of(context).danger),
-              ),
-            ),
-          ),
+        // The error grows in and out so the fields below slide.
+        DetentReveal(
+          visible: error != null,
+          child: error == null
+              ? null
+              : Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      error!,
+                      style: TextStyle(color: DetentTheme.of(context).danger),
+                    ),
+                  ),
+                ),
+        ),
       ],
     ),
   );
@@ -1018,13 +1023,14 @@ class _DetentShortcutRecorderState extends State<DetentShortcutRecorder> {
     child: DetentFormField(
       label: 'ショートカット',
       error: widget.conflict,
+      // A REC lamp: lit and breathing while waiting for a key. The label
+      // says the same in words, so the state never rests on the pulse.
       child: DetentButton(
         label: recording
             ? 'キーを押してください（Escで中止）'
             : widget.value?.label ?? '記録を開始',
-        variant: recording
-            ? DetentButtonVariant.primary
-            : DetentButtonVariant.secondary,
+        selected: recording,
+        lampPulse: true,
         onPressed: widget.onChanged == null
             ? null
             : () {

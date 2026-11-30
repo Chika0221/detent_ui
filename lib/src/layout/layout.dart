@@ -211,11 +211,35 @@ class _DetentSplitViewState extends State<DetentSplitView> {
       return Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (!widget.collapsed)
-            SizedBox(
-              width: extent.clamp(widget.minLeading, max),
+          // Collapsing slides the panel shut over `selection`; its content
+          // keeps its width and is clipped, so text never rewraps midway.
+          // Dragging leaves the factor at 1, so the width follows the
+          // pointer directly.
+          TweenAnimationBuilder<double>(
+            tween: Tween(end: widget.collapsed ? 0 : 1),
+            duration: DetentTheme.of(context)
+                .motionDuration(context, DetentDuration.selection),
+            curve: DetentEasing.standard,
+            child: ExcludeFocus(
+              excluding: widget.collapsed,
               child: widget.leading,
             ),
+            builder: (context, open, leading) {
+              if (open == 0) return const SizedBox.shrink();
+              final width = extent.clamp(widget.minLeading, max);
+              return ClipRect(
+                child: SizedBox(
+                  width: width * open,
+                  child: OverflowBox(
+                    alignment: AlignmentDirectional.centerEnd,
+                    minWidth: width,
+                    maxWidth: width,
+                    child: leading,
+                  ),
+                ),
+              );
+            },
+          ),
           Semantics(
             label: 'パネルの幅',
             value: '${extent.round()}',

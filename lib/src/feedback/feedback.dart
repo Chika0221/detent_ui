@@ -118,40 +118,51 @@ class DetentProgress extends StatelessWidget {
     // A partly done measured bar breathes; an unknown one sweeps a band.
     final pulse = v != null && v > 0 && v < 1 && !t.highContrast;
     final linear = variant == DetentProgressVariant.linear;
+    Widget loop(double? shown) => DetentLoop(
+      period: Duration(milliseconds: v == null ? 1200 : 2000),
+      running: v == null || (linear && pulse),
+      builder: (ctx, phase) {
+        final paint = CustomPaint(
+          painter: _ProgressPainter(
+            value: shown,
+            phase: phase,
+            color: ink,
+            // On a coloured host, such as a loading button, the track is
+            // a faint version of the given colour.
+            track: color?.withValues(alpha: .3) ?? t.controlBorder,
+            sheen: t.inverse,
+            pulse: pulse,
+            circular: !linear,
+          ),
+        );
+        return linear
+            ? LayoutBuilder(
+                builder: (ctx, c) => SizedBox(
+                  width: c.hasBoundedWidth ? c.maxWidth : 240,
+                  height: 7,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(DetentRadius.mark),
+                    child: paint,
+                  ),
+                ),
+              )
+            : SizedBox.square(dimension: 28, child: paint);
+      },
+    );
     return Semantics(
       label: label,
       value: v == null ? '進捗不明' : '${(v * 100).round()}%',
-      child: DetentLoop(
-        period: Duration(milliseconds: v == null ? 1200 : 2000),
-        running: v == null || (linear && pulse),
-        builder: (ctx, phase) {
-          final paint = CustomPaint(
-            painter: _ProgressPainter(
-              value: v,
-              phase: phase,
-              color: ink,
-              // On a coloured host, such as a loading button, the track is
-              // a faint version of the given colour.
-              track: color?.withValues(alpha: .3) ?? t.controlBorder,
-              sheen: t.inverse,
-              pulse: pulse,
-              circular: !linear,
+      // A coarse update (say 20% → 60%) fills over `release` instead of
+      // jumping. Only the bar moves between two real values; the
+      // announced value is always the latest one.
+      child: v == null
+          ? loop(null)
+          : TweenAnimationBuilder<double>(
+              tween: Tween(end: v),
+              duration: t.motionDuration(context, DetentDuration.release),
+              curve: DetentEasing.standard,
+              builder: (_, shown, _) => loop(shown),
             ),
-          );
-          return linear
-              ? LayoutBuilder(
-                  builder: (ctx, c) => SizedBox(
-                    width: c.hasBoundedWidth ? c.maxWidth : 240,
-                    height: 7,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(DetentRadius.mark),
-                      child: paint,
-                    ),
-                  ),
-                )
-              : SizedBox.square(dimension: 28, child: paint);
-        },
-      ),
     );
   }
 }

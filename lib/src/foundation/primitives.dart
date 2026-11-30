@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 
+import '../feedback/loop.dart';
 import 'theme.dart';
 import 'tokens.g.dart';
 
@@ -112,12 +113,10 @@ class _DetentInkState extends State<DetentInk> {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: widget.onTap,
+        // The focus ring shows at once; only the hover fill eases.
         child: DecoratedBox(
+          position: DecorationPosition.foreground,
           decoration: BoxDecoration(
-            // Hover never hides the selection surface.
-            color: hover && !widget.selected
-                ? widget.hoverColor ?? DetentTheme.of(context).surface
-                : widget.color,
             border: Border.all(
               color: focus
                   ? DetentTheme.of(context).focus
@@ -126,7 +125,19 @@ class _DetentInkState extends State<DetentInk> {
             ),
             borderRadius: BorderRadius.circular(DetentRadius.control),
           ),
-          child: widget.child,
+          child: AnimatedContainer(
+            duration: DetentTheme.of(context)
+                .motionDuration(context, DetentDuration.hover),
+            curve: DetentEasing.standard,
+            decoration: BoxDecoration(
+              // Hover never hides the selection surface.
+              color: hover && !widget.selected
+                  ? widget.hoverColor ?? DetentTheme.of(context).surface
+                  : widget.color ?? DetentColors.transparent,
+              borderRadius: BorderRadius.circular(DetentRadius.control),
+            ),
+            child: widget.child,
+          ),
         ),
       ),
     ),
@@ -195,32 +206,56 @@ class DetentSelectionLamp extends StatelessWidget {
     super.key,
     required this.lit,
     this.enabled = true,
+    this.pulse = false,
   });
   final bool lit, enabled;
+
+  /// While [lit], the light breathes to show the control is waiting for
+  /// something, such as a key to record. It holds steady with reduced
+  /// motion or high contrast, so never rely on it alone.
+  final bool pulse;
   @override
   Widget build(BuildContext context) {
     final t = DetentTheme.of(context);
     final ring = lit ? t.ink : t.controlBorder;
+    // Only a lit, pulsing lamp carries a loop; rows of plain lamps stay
+    // cheap.
+    if (!pulse || !lit) {
+      return ExcludeSemantics(
+        child: Opacity(opacity: enabled ? 1 : .5, child: _lamp(t, ring)),
+      );
+    }
     return ExcludeSemantics(
-      child: Opacity(
-        opacity: enabled ? 1 : .5,
-        child: AnimatedContainer(
-          duration: t.motionDuration(context, DetentDuration.selection),
-          curve: DetentEasing.standard,
-          width: DetentTokens.selection_lamp_size,
-          height: DetentTokens.selection_lamp_size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: lit ? t.ink : DetentColors.transparent,
-            border: Border.all(
-              color: ring,
-              width: DetentTokens.selection_lamp_stroke,
-            ),
-          ),
+      child: DetentLoop(
+        period: const Duration(milliseconds: 1600),
+        running: !t.highContrast,
+        builder: (context, phase) => Opacity(
+          // 1 → .35 → 1 once a period.
+          opacity:
+              (enabled ? 1 : .5) *
+              (1 - .65 * (.5 - .5 * math.cos(phase * 2 * math.pi))),
+          child: _lamp(t, ring),
         ),
       ),
     );
   }
+
+  Widget _lamp(DetentThemeData t, Color ring) => Builder(
+    builder: (context) => AnimatedContainer(
+      duration: t.motionDuration(context, DetentDuration.selection),
+      curve: DetentEasing.standard,
+      width: DetentTokens.selection_lamp_size,
+      height: DetentTokens.selection_lamp_size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: lit ? t.ink : DetentColors.transparent,
+        border: Border.all(
+          color: ring,
+          width: DetentTokens.selection_lamp_stroke,
+        ),
+      ),
+    ),
+  );
 }
 
 class DetentTile extends StatelessWidget {
@@ -851,4 +886,121 @@ class DetentDialogFrame extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Grows [child] open and fades it in when [visible] turns true, and
+/// shrinks and fades it out when it turns false, over
+/// `DetentDuration.selection`, so content below slides instead of jumping.
+///
+/// While hiding, the last non-null [child] stays on screen but takes no
+/// pointers, focus, or semantics. Wrap things that come and go in place,
+/// such as an error under a field or a [DetentInlineAlert]:
+///
+/// ```dart
+/// DetentReveal(
+///   visible: error != null,
+///   child: error == null ? null : DetentInlineAlert(title: error),
+/// )
+/// ```
+class DetentReveal extends StatefulWidget {
+  const DetentReveal({
+    super.key,
+    required this.visible,
+    this.child,
+    this.appear = false,
+    this.onHidden,
+  });
+  final bool visible;
+  final Widget? child;
+
+  /// Grows open on first build too, instead of starting open.
+  final bool appear;
+
+  /// Called once the content has finished hiding.
+  final VoidCallback? onHidden;
+  @override
+  State<DetentReveal> createState() => _DetentRevealState();
+}
+
+class _DetentRevealState extends State<DetentReveal>
+    with SingleTickerProviderStateMixin {
+  late final presence = AnimationController(
+    vsync: this,
+    value: widget.visible && !widget.appear ? 1 : 0,
+  )..addStatusListener(_status);
+  late final shown = CurvedAnimation(
+    parent: presence,
+    curve: DetentEasing.standard,
+    reverseCurve: DetentEasing.exit.flipped,
+  );
+  Widget? last;
+
+  void _status(AnimationStatus s) {
+    if (s == AnimationStatus.dismissed && !widget.visible) {
+      setState(() {});
+      // With reduced motion this can fire while building; tell the parent
+      // once the frame is done.
+      _notifyHidden();
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    last = widget.child;
+    // Built already hidden (e.g. scrolled into view mid-collapse): there
+    // is nothing to animate, so it is hidden now.
+    if (!widget.visible) _notifyHidden();
+  }
+
+  void _notifyHidden() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted && !widget.visible) widget.onHidden?.call();
+  });
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    presence.duration = DetentTheme.of(context)
+        .motionDuration(context, DetentDuration.selection);
+    if (widget.visible && presence.isDismissed) presence.forward();
+  }
+
+  @override
+  void didUpdateWidget(DetentReveal old) {
+    super.didUpdateWidget(old);
+    if (widget.child != null) last = widget.child;
+    if (widget.visible != old.visible) {
+      widget.visible ? presence.forward() : presence.reverse();
+    }
+  }
+
+  @override
+  void dispose() {
+    shown.dispose();
+    presence.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final content = last;
+    if (content == null || (!widget.visible && presence.isDismissed)) {
+      return const SizedBox.shrink();
+    }
+    final hiding = !widget.visible;
+    return SizeTransition(
+      sizeFactor: shown,
+      alignment: Alignment.topCenter,
+      child: FadeTransition(
+        opacity: shown,
+        child: IgnorePointer(
+          ignoring: hiding,
+          child: ExcludeFocus(
+            excluding: hiding,
+            child: ExcludeSemantics(excluding: hiding, child: content),
+          ),
+        ),
+      ),
+    );
+  }
 }

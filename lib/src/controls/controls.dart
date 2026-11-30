@@ -19,6 +19,7 @@ class DetentButton extends StatefulWidget {
     this.variant = DetentButtonVariant.secondary,
     this.loading = false,
     this.selected,
+    this.lampPulse = false,
     this.focusNode,
     this.autofocus = false,
     this.semanticLabel,
@@ -33,6 +34,10 @@ class DetentButton extends StatefulWidget {
   /// label. The face keeps its variant colors and does not latch down
   /// (DESIGN_SYSTEM.md §5.10). Null means a plain action button.
   final bool? selected;
+
+  /// While [selected] is true, the lamp breathes to show the button is
+  /// waiting, e.g. for a key to record. See [DetentSelectionLamp.pulse].
+  final bool lampPulse;
   final bool loading;
   final FocusNode? focusNode;
   final bool autofocus;
@@ -148,7 +153,7 @@ class _DetentButtonState extends State<DetentButton> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     if (widget.selected != null) ...[
-                      DetentSelectionLamp(lit: lit),
+                      DetentSelectionLamp(lit: lit, pulse: widget.lampPulse),
                       SizedBox(
                         width: widget.label.isEmpty
                             ? 6
@@ -893,6 +898,7 @@ class DetentSlider extends StatefulWidget {
 
 class _DetentSliderState extends State<DetentSlider> {
   final focus = FocusNode();
+  bool dragging = false;
   @override
   void dispose() {
     focus.dispose();
@@ -957,33 +963,44 @@ class _DetentSliderState extends State<DetentSlider> {
               }
 
               final enabled = w.onChanged != null;
+              void grab(Offset p) {
+                setState(() => dragging = true);
+                point(p);
+              }
+
+              void let() => setState(() => dragging = false);
               return GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTapUp: enabled ? (e) => point(e.localPosition) : null,
                 onHorizontalDragStart: enabled && !vertical
-                    ? (e) => point(e.localPosition)
+                    ? (e) => grab(e.localPosition)
                     : null,
                 onHorizontalDragUpdate: enabled && !vertical
                     ? (e) => point(e.localPosition)
                     : null,
+                onHorizontalDragEnd: enabled && !vertical ? (_) => let() : null,
+                onHorizontalDragCancel: enabled && !vertical ? let : null,
                 onVerticalDragStart: enabled && vertical
-                    ? (e) => point(e.localPosition)
+                    ? (e) => grab(e.localPosition)
                     : null,
                 onVerticalDragUpdate: enabled && vertical
                     ? (e) => point(e.localPosition)
                     : null,
-                child: DetentControlSkin(
-                  mechanism: vertical ? 'SliderVertical' : 'Slider',
-                  resize: true,
-                  state: DetentControlState(
-                    value: w.max == w.min
-                        ? 0
-                        : (w.value - w.min) / (w.max - w.min),
-                    enabled: w.onChanged != null,
+                onVerticalDragEnd: enabled && vertical ? (_) => let() : null,
+                onVerticalDragCancel: enabled && vertical ? let : null,
+                child: _Glide(
+                  value: w.max == w.min
+                      ? 0
+                      : (w.value - w.min) / (w.max - w.min),
+                  following: dragging,
+                  builder: (context, value) => DetentControlSkin(
+                    mechanism: vertical ? 'SliderVertical' : 'Slider',
+                    resize: true,
+                    state: DetentControlState(value: value, enabled: enabled),
+                    inputBuilder: (_, _) => vertical
+                        ? SizedBox(width: 64, height: w.length)
+                        : const SizedBox(height: 64, width: double.infinity),
                   ),
-                  inputBuilder: (_, _) => vertical
-                      ? SizedBox(width: 64, height: w.length)
-                      : const SizedBox(height: 64, width: double.infinity),
                 ),
               );
             },
@@ -1025,7 +1042,7 @@ class DetentRangeSlider extends StatefulWidget {
 
 class _DetentRangeSliderState extends State<DetentRangeSlider> {
   final lower = FocusNode(), upper = FocusNode();
-  bool start = true;
+  bool start = true, dragging = false;
   @override
   void dispose() {
     lower.dispose();
@@ -1109,36 +1126,54 @@ class _DetentRangeSliderState extends State<DetentRangeSlider> {
           change(v, start);
         }
 
+        void grab(Offset p) {
+          setState(() => dragging = true);
+          begin(p);
+        }
+
+        void let() => setState(() => dragging = false);
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapUp: enabled ? (e) => begin(e.localPosition) : null,
           onHorizontalDragStart: enabled && !vertical
-              ? (e) => begin(e.localPosition)
+              ? (e) => grab(e.localPosition)
               : null,
           onHorizontalDragUpdate: enabled && !vertical
               ? (e) => change(value(e.localPosition), start)
               : null,
+          onHorizontalDragEnd: enabled && !vertical ? (_) => let() : null,
+          onHorizontalDragCancel: enabled && !vertical ? let : null,
           onVerticalDragStart: enabled && vertical
-              ? (e) => begin(e.localPosition)
+              ? (e) => grab(e.localPosition)
               : null,
           onVerticalDragUpdate: enabled && vertical
               ? (e) => change(value(e.localPosition), start)
               : null,
-          child: DetentControlSkin(
-            mechanism: vertical ? 'RangeSliderVertical' : 'RangeSlider',
-            resize: true,
-            state: DetentControlState(
+          onVerticalDragEnd: enabled && vertical ? (_) => let() : null,
+          onVerticalDragCancel: enabled && vertical ? let : null,
+          child: _Glide(
+            value: w.max == w.min
+                ? 0
+                : (w.values.start - w.min) / (w.max - w.min),
+            following: dragging,
+            builder: (context, lowerValue) => _Glide(
               value: w.max == w.min
                   ? 0
-                  : (w.values.start - w.min) / (w.max - w.min),
-              secondaryValue: w.max == w.min
-                  ? 0
                   : (w.values.end - w.min) / (w.max - w.min),
-              enabled: enabled,
+              following: dragging,
+              builder: (context, upperValue) => DetentControlSkin(
+                mechanism: vertical ? 'RangeSliderVertical' : 'RangeSlider',
+                resize: true,
+                state: DetentControlState(
+                  value: lowerValue,
+                  secondaryValue: upperValue,
+                  enabled: enabled,
+                ),
+                inputBuilder: (_, _) => vertical
+                    ? SizedBox(width: 64, height: w.length)
+                    : const SizedBox(height: 64, width: double.infinity),
+              ),
             ),
-            inputBuilder: (_, _) => vertical
-                ? SizedBox(width: 64, height: w.length)
-                : const SizedBox(height: 64, width: double.infinity),
           ),
         );
       },
@@ -1289,7 +1324,12 @@ class _DetentRotaryKnobState extends State<DetentRotaryKnob> {
                       dragging ? DetentDuration.press : DetentDuration.release,
                     ),
                     curve: DetentEasing.standard,
-                    child: CustomPaint(painter: _KnobPainter(t, fraction)),
+                    child: _Glide(
+                      value: fraction,
+                      following: dragging,
+                      builder: (_, shown) =>
+                          CustomPaint(painter: _KnobPainter(t, shown)),
+                    ),
                   ),
                 ),
               ),
@@ -1414,5 +1454,29 @@ class _KnobValueDialogState extends State<_KnobValueDialog> {
       ),
       DetentPlainButton(onPressed: submit, child: const Text('適用')),
     ],
+  );
+}
+
+/// Draws [value] straight away while [following] a pointer, so dragging is
+/// never delayed. Jumps from keys, a click on the track, or the host ease
+/// over `DetentDuration.press` so the eye can follow where the mark went.
+/// Only the drawing glides; readouts and semantics show the true value.
+class _Glide extends StatelessWidget {
+  const _Glide({
+    required this.value,
+    required this.following,
+    required this.builder,
+  });
+  final double value;
+  final bool following;
+  final Widget Function(BuildContext context, double value) builder;
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(end: value),
+    duration: following
+        ? Duration.zero
+        : DetentTheme.of(context).motionDuration(context, DetentDuration.press),
+    curve: DetentEasing.standard,
+    builder: (context, v, _) => builder(context, v),
   );
 }
