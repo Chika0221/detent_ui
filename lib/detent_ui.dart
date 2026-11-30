@@ -21,6 +21,7 @@ export 'src/foundation/primitives.dart'
         DetentTile,
         DetentSelectionLamp,
         DetentPopupAnchor,
-        DetentPopupController;
+        DetentPopupController,
+        DetentReveal;
 
 export 'src/perforation/perforation.dart';

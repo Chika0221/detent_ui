@@ -182,6 +182,29 @@ class DetentTreeView<T> extends StatefulWidget {
 class _DetentTreeViewState<T> extends State<DetentTreeView<T>> {
   final Map<T, FocusNode> focus = {};
   final Map<T, GlobalKey> keys = {};
+
+  /// Nodes just expanded, whose new rows grow open, and nodes collapsing,
+  /// whose rows stay until they have shrunk away.
+  final Set<T> opening = {}, closing = {};
+
+  @override
+  void didUpdateWidget(DetentTreeView<T> old) {
+    super.didUpdateWidget(old);
+    final opened = widget.expanded.difference(old.expanded);
+    final shut = old.expanded.difference(widget.expanded);
+    opening.addAll(opened);
+    closing
+      ..removeAll(opened)
+      ..addAll(shut);
+    if (opened.isNotEmpty) {
+      // Only rows built in this frame grow; rows built later by scrolling
+      // simply appear.
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => opening.removeAll(opened),
+      );
+    }
+  }
+
   @override
   void dispose() {
     for (final n in focus.values) {
@@ -210,15 +233,37 @@ class _DetentTreeViewState<T> extends State<DetentTreeView<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final rows = <(DetentTreeNode<T>, int, T?)>[];
-    void visit(List<DetentTreeNode<T>> nodes, int depth, T? parent) {
+    // (node, depth, parent, growing under, shrinking under)
+    final rows = <(DetentTreeNode<T>, int, T?, T?, T?)>[];
+    void visit(
+      List<DetentTreeNode<T>> nodes,
+      int depth,
+      T? parent,
+      T? grow,
+      T? shrink,
+    ) {
       for (final n in nodes) {
-        rows.add((n, depth, parent));
-        if (widget.expanded.contains(n.id)) visit(n.children, depth + 1, n.id);
+        rows.add((n, depth, parent, grow, shrink));
+        final open = widget.expanded.contains(n.id);
+        if (open || closing.contains(n.id)) {
+          visit(
+            n.children,
+            depth + 1,
+            n.id,
+            grow ?? (opening.contains(n.id) ? n.id : null),
+            shrink ?? (open ? null : n.id),
+          );
+        }
       }
     }
 
-    visit(widget.nodes, 0, null);
+    visit(widget.nodes, 0, null, null, null);
+    // Keyboard movement skips rows on their way out.
+    final live = [
+      for (final r in rows)
+        if (r.$5 == null) r.$1.id,
+    ];
+    final liveIndex = {for (final (i, id) in live.indexed) id: i};
     void request(T id) {
       focus[id]?.requestFocus();
       final ctx = keys[id]?.currentContext;
@@ -229,21 +274,26 @@ class _DetentTreeViewState<T> extends State<DetentTreeView<T>> {
       shrinkWrap: true,
       itemCount: rows.length,
       itemBuilder: (context, i) {
-        final (n, depth, parent) = rows[i];
+        final (n, depth, parent, grow, shrink) = rows[i];
+        final li = liveIndex[n.id] ?? -1;
         return Focus(
           key: keys.putIfAbsent(n.id, GlobalKey.new),
           focusNode: focus.putIfAbsent(n.id, FocusNode.new),
+          canRequestFocus: shrink == null,
+          skipTraversal: shrink != null,
           onKeyEvent: (_, e) {
-            if (e is KeyUpEvent) return KeyEventResult.ignored;
+            if (e is KeyUpEvent || shrink != null) {
+              return KeyEventResult.ignored;
+            }
             final k = e.logicalKey;
-            if (k == LogicalKeyboardKey.arrowDown && i + 1 < rows.length) {
-              request(rows[i + 1].$1.id);
-            } else if (k == LogicalKeyboardKey.arrowUp && i > 0) {
-              request(rows[i - 1].$1.id);
+            if (k == LogicalKeyboardKey.arrowDown && li + 1 < live.length) {
+              request(live[li + 1]);
+            } else if (k == LogicalKeyboardKey.arrowUp && li > 0) {
+              request(live[li - 1]);
             } else if (k == LogicalKeyboardKey.arrowRight &&
                 n.children.isNotEmpty) {
               if (widget.expanded.contains(n.id)) {
-                if (i + 1 < rows.length) request(rows[i + 1].$1.id);
+                if (li + 1 < live.length) request(live[li + 1]);
               } else {
                 toggle(n, true);
               }
@@ -253,10 +303,10 @@ class _DetentTreeViewState<T> extends State<DetentTreeView<T>> {
               } else if (parent != null) {
                 request(parent);
               }
-            } else if (k == LogicalKeyboardKey.home && rows.isNotEmpty) {
-              request(rows.first.$1.id);
-            } else if (k == LogicalKeyboardKey.end && rows.isNotEmpty) {
-              request(rows.last.$1.id);
+            } else if (k == LogicalKeyboardKey.home && live.isNotEmpty) {
+              request(live.first);
+            } else if (k == LogicalKeyboardKey.end && live.isNotEmpty) {
+              request(live.last);
             } else if (k == LogicalKeyboardKey.space ||
                 k == LogicalKeyboardKey.enter) {
               select(n);
@@ -265,55 +315,65 @@ class _DetentTreeViewState<T> extends State<DetentTreeView<T>> {
             }
             return KeyEventResult.handled;
           },
-          child: Builder(
-            builder: (ctx) => Semantics(
-              selected: widget.selected.contains(n.id),
-              expanded: n.children.isEmpty
-                  ? null
-                  : widget.expanded.contains(n.id),
-              child: Container(
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: Focus.of(ctx).hasFocus
-                        ? DetentTheme.of(context).focus
-                        : DetentColors.transparent,
-                    width: 2,
+          // Rows under a node grow open as it expands and shrink away as it
+          // collapses (DESIGN_SYSTEM.md §9).
+          child: DetentReveal(
+            visible: shrink == null,
+            appear: grow != null,
+            onHidden: shrink == null
+                ? null
+                : () => setState(() => closing.remove(shrink)),
+            child: Builder(
+              builder: (ctx) => Semantics(
+                selected: widget.selected.contains(n.id),
+                expanded: n.children.isEmpty
+                    ? null
+                    : widget.expanded.contains(n.id),
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: Focus.of(ctx).hasFocus
+                          ? DetentTheme.of(context).focus
+                          : DetentColors.transparent,
+                      width: 2,
+                    ),
                   ),
-                ),
-                padding: EdgeInsets.only(left: depth * 16.0),
-                child: DetentTile(
-                  dense: true,
-                  lamp: true,
-                  selected: widget.selected.contains(n.id),
-                  leading: n.children.isEmpty
-                      ? Icon(n.icon ?? FLucideIcons.file, size: 16)
-                      : DetentIconAction(
-                          tooltip: widget.expanded.contains(n.id)
-                              ? '折り畳む'
-                              : '展開',
-                          icon: SizedBox.square(
-                            dimension: 16,
-                            child: AnimatedRotation(
-                              turns: widget.expanded.contains(n.id) ? .25 : 0,
-                              duration: DetentTheme.of(context).motionDuration(
-                                context,
-                                DetentDuration.selection,
-                              ),
-                              curve: DetentEasing.standard,
-                              child: const Icon(
-                                FLucideIcons.chevronRight,
-                                size: 16,
+                  padding: EdgeInsets.only(left: depth * 16.0),
+                  child: DetentTile(
+                    dense: true,
+                    lamp: true,
+                    selected: widget.selected.contains(n.id),
+                    leading: n.children.isEmpty
+                        ? Icon(n.icon ?? FLucideIcons.file, size: 16)
+                        : DetentIconAction(
+                            tooltip: widget.expanded.contains(n.id)
+                                ? '折り畳む'
+                                : '展開',
+                            icon: SizedBox.square(
+                              dimension: 16,
+                              child: AnimatedRotation(
+                                turns: widget.expanded.contains(n.id) ? .25 : 0,
+                                duration: DetentTheme.of(context)
+                                    .motionDuration(
+                                      context,
+                                      DetentDuration.selection,
+                                    ),
+                                curve: DetentEasing.standard,
+                                child: const Icon(
+                                  FLucideIcons.chevronRight,
+                                  size: 16,
+                                ),
                               ),
                             ),
+                            onPressed: () =>
+                                toggle(n, !widget.expanded.contains(n.id)),
                           ),
-                          onPressed: () =>
-                              toggle(n, !widget.expanded.contains(n.id)),
-                        ),
-                  title: Text(n.label),
-                  onTap: () {
-                    request(n.id);
-                    select(n);
-                  },
+                    title: Text(n.label),
+                    onTap: () {
+                      request(n.id);
+                      select(n);
+                    },
+                  ),
                 ),
               ),
             ),

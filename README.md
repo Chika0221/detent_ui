@@ -172,12 +172,17 @@ ATELIER-STUDIO側の既存UIの置き換えは行っていません。
 | Button / IconButton / ToggleButton / Keycap | 押下60ms・復帰120ms、hover色の遷移90ms |
 | Checkbox / RadioGroup / Switch | 選択160ms、スイッチのつまみ移動と途中反転 |
 | SegmentedControl / Tabs / 選択できる行 | 表示灯の点灯・消灯160ms |
-| Slider / RangeSlider / RotaryKnob | 実値へ即時追従、操作中のつまみの反応 |
+| 行・メニュー項目・Sidebar 項目 | hover の塗りは90msで遷移。フォーカスリングは遷移させず即座に出す |
+| Slider / RangeSlider / RotaryKnob | ドラッグ中は実値へ即時追従。キー操作・トラックのクリック・外部更新で値が飛ぶときは、描画だけが60msで追いかける。操作中のつまみの反応 |
+| SplitView | 折り畳み・展開で、パネルが160msかけて閉じる・開く。中身は幅を保ったまま切り抜かれる。ドラッグ中は即時追従 |
+| TreeView / FormField のエラー / `DetentReveal` | 増える内容は160msで伸びながら現れ、消える内容は縮みながら消えるので、下の要素が跳ばない |
+| ShortcutRecorder | 記録中は表示灯が点いて1.6秒周期で脈動する。文字でも「キーを押してください」と示す |
 | TreeView / DotMatrix / InlineAlert / EmptyState | 展開矢印の回転、数字・状態の切り替え |
-| Progress / Button loading | 実進捗の途中は光が2秒周期で脈動。不明時は横長が流れる帯、円形が回転する弧（1.2秒周期） |
+| Progress / Button loading | 実進捗の更新は120msで前の値からつながる（読み上げは常に最新の値）。実進捗の途中は光が2秒周期で脈動。不明時は横長が流れる帯、円形が回転する弧（1.2秒周期） |
 | Meter | 実値に同期するバー。境目のバーは途中まで点灯し、`active: true` では光が1.6秒周期で脈動 |
 | TaskStatus | 処理中／取り消し中はドットの波（1.6秒周期）。完了・失敗・取り消しの印は縮小状態から現れる |
 | Skeleton | 読み込み中の掃引（1.5秒周期） |
+| Menu / Select / Popover / Tooltip / Dialog / CommandPalette / Toast | 出るときは140msで不透明度を上げながら4px移動して定位置へ。消えるときは同じ時間で加速しながら戻り、その間は入力・フォーカス・読み上げの対象から外れる。消える途中に開き直すと、その位置から戻る |
 
 Flutterは値・イベント・編集・Focus・Semanticsを管理します。操作の結果はアニメーションの終了を待たず通知されます。
 通常ボタンはSpace / Enterを離した時点で確定し、Escapeで中止できます。

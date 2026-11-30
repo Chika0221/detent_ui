@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 
+import '../feedback/loop.dart';
 import 'theme.dart';
 import 'tokens.g.dart';
 
@@ -112,12 +113,10 @@ class _DetentInkState extends State<DetentInk> {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: widget.onTap,
+        // The focus ring shows at once; only the hover fill eases.
         child: DecoratedBox(
+          position: DecorationPosition.foreground,
           decoration: BoxDecoration(
-            // Hover never hides the selection surface.
-            color: hover && !widget.selected
-                ? widget.hoverColor ?? DetentTheme.of(context).surface
-                : widget.color,
             border: Border.all(
               color: focus
                   ? DetentTheme.of(context).focus
@@ -126,7 +125,19 @@ class _DetentInkState extends State<DetentInk> {
             ),
             borderRadius: BorderRadius.circular(DetentRadius.control),
           ),
-          child: widget.child,
+          child: AnimatedContainer(
+            duration: DetentTheme.of(context)
+                .motionDuration(context, DetentDuration.hover),
+            curve: DetentEasing.standard,
+            decoration: BoxDecoration(
+              // Hover never hides the selection surface.
+              color: hover && !widget.selected
+                  ? widget.hoverColor ?? DetentTheme.of(context).surface
+                  : widget.color ?? DetentColors.transparent,
+              borderRadius: BorderRadius.circular(DetentRadius.control),
+            ),
+            child: widget.child,
+          ),
         ),
       ),
     ),
@@ -195,32 +206,56 @@ class DetentSelectionLamp extends StatelessWidget {
     super.key,
     required this.lit,
     this.enabled = true,
+    this.pulse = false,
   });
   final bool lit, enabled;
+
+  /// While [lit], the light breathes to show the control is waiting for
+  /// something, such as a key to record. It holds steady with reduced
+  /// motion or high contrast, so never rely on it alone.
+  final bool pulse;
   @override
   Widget build(BuildContext context) {
     final t = DetentTheme.of(context);
     final ring = lit ? t.ink : t.controlBorder;
+    // Only a lit, pulsing lamp carries a loop; rows of plain lamps stay
+    // cheap.
+    if (!pulse || !lit) {
+      return ExcludeSemantics(
+        child: Opacity(opacity: enabled ? 1 : .5, child: _lamp(t, ring)),
+      );
+    }
     return ExcludeSemantics(
-      child: Opacity(
-        opacity: enabled ? 1 : .5,
-        child: AnimatedContainer(
-          duration: t.motionDuration(context, DetentDuration.selection),
-          curve: DetentEasing.standard,
-          width: DetentTokens.selection_lamp_size,
-          height: DetentTokens.selection_lamp_size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: lit ? t.ink : DetentColors.transparent,
-            border: Border.all(
-              color: ring,
-              width: DetentTokens.selection_lamp_stroke,
-            ),
-          ),
+      child: DetentLoop(
+        period: const Duration(milliseconds: 1600),
+        running: !t.highContrast,
+        builder: (context, phase) => Opacity(
+          // 1 → .35 → 1 once a period.
+          opacity:
+              (enabled ? 1 : .5) *
+              (1 - .65 * (.5 - .5 * math.cos(phase * 2 * math.pi))),
+          child: _lamp(t, ring),
         ),
       ),
     );
   }
+
+  Widget _lamp(DetentThemeData t, Color ring) => Builder(
+    builder: (context) => AnimatedContainer(
+      duration: t.motionDuration(context, DetentDuration.selection),
+      curve: DetentEasing.standard,
+      width: DetentTokens.selection_lamp_size,
+      height: DetentTokens.selection_lamp_size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: lit ? t.ink : DetentColors.transparent,
+        border: Border.all(
+          color: ring,
+          width: DetentTokens.selection_lamp_stroke,
+        ),
+      ),
+    ),
+  );
 }
 
 class DetentTile extends StatelessWidget {
@@ -307,7 +342,10 @@ class DetentTile extends StatelessWidget {
 class DetentPopupController {
   _DetentPopupAnchorState? _anchor;
   DetentPopupController get root => _anchor?.parent?.root ?? this;
-  bool get isOpen => _anchor?.portal.isShowing ?? false;
+
+  /// Whether the popup is open or opening. A popup on its way out counts
+  /// as closed, and opening it again turns it back from where it is.
+  bool get isOpen => _anchor?.opened ?? false;
   void open({Offset? position}) => _anchor?.open(position);
   void close() => _anchor?.close();
   static DetentPopupController? maybeOf(BuildContext context) =>
@@ -355,8 +393,19 @@ class DetentPopupAnchor extends StatefulWidget {
   State<DetentPopupAnchor> createState() => _DetentPopupAnchorState();
 }
 
-class _DetentPopupAnchorState extends State<DetentPopupAnchor> {
+class _DetentPopupAnchorState extends State<DetentPopupAnchor>
+    with SingleTickerProviderStateMixin {
   final portal = OverlayPortalController();
+  late final presence = AnimationController(vsync: this)
+    ..addStatusListener((s) {
+      if (s == AnimationStatus.dismissed && portal.isShowing) portal.hide();
+    });
+  late final shown = CurvedAnimation(
+    parent: presence,
+    curve: DetentEasing.standard,
+    reverseCurve: DetentEasing.exit.flipped,
+  );
+  bool opened = false;
   final link = LayerLink();
   final anchor = GlobalKey();
   final menuFocus = FocusScopeNode();
@@ -394,7 +443,14 @@ class _DetentPopupAnchorState extends State<DetentPopupAnchor> {
 
   void open(Offset? at) {
     position = at;
-    portal.show();
+    opened = true;
+    presence.duration = DetentTheme.of(context)
+        .motionDuration(context, DetentDuration.overlay);
+    if (!portal.isShowing) portal.show();
+    // Rebuild the overlay so it takes focus and pointers again when it is
+    // reopened on its way out.
+    setState(() {});
+    presence.forward();
     if (widget.focusMenu) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && portal.isShowing) {
@@ -406,16 +462,21 @@ class _DetentPopupAnchorState extends State<DetentPopupAnchor> {
   }
 
   void close() {
-    if (portal.isShowing) {
-      portal.hide();
-      widget.onClose?.call();
-    }
+    if (!opened || !mounted) return;
+    opened = false;
+    presence.duration = DetentTheme.of(context)
+        .motionDuration(context, DetentDuration.overlay);
+    setState(() {});
+    presence.reverse();
+    widget.onClose?.call();
   }
 
   @override
   void dispose() {
     scroll?.removeListener(close);
     control._anchor = null;
+    shown.dispose();
+    presence.dispose();
     menuFocus.dispose();
     super.dispose();
   }
@@ -444,50 +505,60 @@ class _DetentPopupAnchorState extends State<DetentPopupAnchor> {
                   position,
                   widget.alignmentOffset,
                   Directionality.of(context),
+                  shown,
                 ),
-                child: TapRegion(
-                  groupId: control.root,
-                  child: FocusScope(
-                    node: menuFocus,
-                    canRequestFocus: widget.focusMenu,
-                    child: Focus(
-                      canRequestFocus: false,
-                      skipTraversal: true,
-                      onKeyEvent: (_, e) {
-                        if (e is KeyUpEvent) return KeyEventResult.ignored;
-                        if (e.logicalKey == LogicalKeyboardKey.escape) {
-                          close();
-                          widget.childFocusNode?.requestFocus();
-                          return KeyEventResult.handled;
-                        }
-                        if (widget.focusMenu &&
-                            (e.logicalKey == LogicalKeyboardKey.arrowDown ||
-                                e.logicalKey == LogicalKeyboardKey.arrowUp)) {
-                          e.logicalKey == LogicalKeyboardKey.arrowDown
-                              ? menuFocus.nextFocus()
-                              : menuFocus.previousFocus();
-                          return KeyEventResult.handled;
-                        }
-                        return KeyEventResult.ignored;
-                      },
-                      child: DetentTheme(
-                        data: t,
-                        child: DetentSurface(
-                          color: widget.surfaceColor ?? t.raised,
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(widget.radius),
-                            side: BorderSide(
-                              color: widget.borderColor ?? t.controlBorder,
+                // On its way out the popup no longer takes pointers, focus,
+                // or a place in the semantics tree.
+                child: _Leaving(
+                  leaving: !opened,
+                  opacity: shown,
+                  child: TapRegion(
+                    groupId: control.root,
+                    child: FocusScope(
+                      node: menuFocus,
+                      canRequestFocus: widget.focusMenu,
+                      child: Focus(
+                        canRequestFocus: false,
+                        skipTraversal: true,
+                        onKeyEvent: (_, e) {
+                          if (e is KeyUpEvent) return KeyEventResult.ignored;
+                          if (e.logicalKey == LogicalKeyboardKey.escape) {
+                            close();
+                            widget.childFocusNode?.requestFocus();
+                            return KeyEventResult.handled;
+                          }
+                          if (widget.focusMenu &&
+                              (e.logicalKey == LogicalKeyboardKey.arrowDown ||
+                                  e.logicalKey == LogicalKeyboardKey.arrowUp)) {
+                            e.logicalKey == LogicalKeyboardKey.arrowDown
+                                ? menuFocus.nextFocus()
+                                : menuFocus.previousFocus();
+                            return KeyEventResult.handled;
+                          }
+                          return KeyEventResult.ignored;
+                        },
+                        child: DetentTheme(
+                          data: t,
+                          child: DetentSurface(
+                            color: widget.surfaceColor ?? t.raised,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                widget.radius,
+                              ),
+                              side: BorderSide(
+                                color: widget.borderColor ?? t.controlBorder,
+                              ),
                             ),
-                          ),
-                          child: Padding(
-                            padding: widget.padding,
-                            child: IntrinsicWidth(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: widget.menuChildren,
+                            child: Padding(
+                              padding: widget.padding,
+                              child: IntrinsicWidth(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: widget.menuChildren,
+                                ),
                               ),
                             ),
                           ),
@@ -515,11 +586,21 @@ class _DetentPopupAnchorState extends State<DetentPopupAnchor> {
 }
 
 class _PopupLayout extends SingleChildLayoutDelegate {
-  _PopupLayout(this.anchor, this.position, this.offset, this.direction);
+  _PopupLayout(
+    this.anchor,
+    this.position,
+    this.offset,
+    this.direction,
+    this.shown,
+  ) : super(relayout: shown);
   final Rect anchor;
   final Offset? position;
   final Offset offset;
   final TextDirection direction;
+
+  /// 0 hidden … 1 shown. The popup travels [_overlayTravel] towards where
+  /// it rests, away from the anchor, while it fades in.
+  final Animation<double> shown;
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints c) => BoxConstraints(
     maxWidth: math.max(0, c.maxWidth - 16),
@@ -535,15 +616,15 @@ class _PopupLayout extends SingleChildLayoutDelegate {
     var y = position == null
         ? anchor.bottom + offset.dy
         : anchor.top + position!.dy;
-    if (y + child.height > size.height - 8) {
-      y = anchor.top - child.height - offset.dy;
-    }
+    final above = y + child.height > size.height - 8;
+    if (above) y = anchor.top - child.height - offset.dy;
+    final travel = (1 - shown.value) * _overlayTravel * (above ? 1 : -1);
     return Offset(
       (desiredX + offset.dx).clamp(
         8.0,
         math.max(8, size.width - child.width - 8),
       ),
-      y.clamp(8.0, math.max(8, size.height - child.height - 8)),
+      y.clamp(8.0, math.max(8, size.height - child.height - 8)) + travel,
     );
   }
 
@@ -552,7 +633,88 @@ class _PopupLayout extends SingleChildLayoutDelegate {
       old.anchor != anchor ||
       old.position != position ||
       old.offset != offset ||
-      old.direction != direction;
+      old.direction != direction ||
+      old.shown != shown;
+}
+
+/// How far an overlay moves while it appears (SPECIFICATION.md §7.3).
+const _overlayTravel = 4.0;
+
+/// The way Detent overlays arrive and leave: fading in with
+/// `easing.standard` while rising [_overlayTravel] px, and fading out with
+/// `easing.exit` while sinking back. Drive it with an animation that runs
+/// for `DetentDuration.overlay`.
+class DetentOverlayTransition extends StatefulWidget {
+  const DetentOverlayTransition({
+    super.key,
+    required this.animation,
+    required this.child,
+  });
+  final Animation<double> animation;
+  final Widget child;
+  @override
+  State<DetentOverlayTransition> createState() =>
+      _DetentOverlayTransitionState();
+}
+
+class _DetentOverlayTransitionState extends State<DetentOverlayTransition> {
+  late CurvedAnimation shown = _curve(widget.animation);
+  static CurvedAnimation _curve(Animation<double> parent) => CurvedAnimation(
+    parent: parent,
+    curve: DetentEasing.standard,
+    reverseCurve: DetentEasing.exit.flipped,
+  );
+  @override
+  void didUpdateWidget(DetentOverlayTransition old) {
+    super.didUpdateWidget(old);
+    if (old.animation != widget.animation) {
+      shown.dispose();
+      shown = _curve(widget.animation);
+    }
+  }
+
+  @override
+  void dispose() {
+    shown.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: shown,
+    child: AnimatedBuilder(
+      animation: shown,
+      child: widget.child,
+      builder: (_, child) => Transform.translate(
+        offset: Offset(0, (1 - shown.value) * _overlayTravel),
+        child: child,
+      ),
+    ),
+  );
+}
+
+/// Fades an overlay by [opacity] and, while [leaving], keeps it out of
+/// pointer, focus, and semantics so the screen behind is usable at once.
+class _Leaving extends StatelessWidget {
+  const _Leaving({
+    required this.leaving,
+    required this.opacity,
+    required this.child,
+  });
+  final bool leaving;
+  final Animation<double> opacity;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: opacity,
+    child: IgnorePointer(
+      ignoring: leaving,
+      child: ExcludeFocus(
+        excluding: leaving,
+        child: ExcludeSemantics(excluding: leaving, child: child),
+      ),
+    ),
+  );
 }
 
 class DetentHint extends StatefulWidget {
@@ -665,6 +827,8 @@ Future<T?> showDetentDialog<T>({
       barrierLabel: '閉じる',
       barrierColor: DetentColors.black.withValues(alpha: .4),
       transitionDuration: data.motionDuration(context, DetentDuration.overlay),
+      transitionBuilder: (ctx, animation, _, child) =>
+          DetentOverlayTransition(animation: animation, child: child),
       pageBuilder: (ctx, _, _) => contents(ctx),
     ),
   );
@@ -722,4 +886,121 @@ class DetentDialogFrame extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Grows [child] open and fades it in when [visible] turns true, and
+/// shrinks and fades it out when it turns false, over
+/// `DetentDuration.selection`, so content below slides instead of jumping.
+///
+/// While hiding, the last non-null [child] stays on screen but takes no
+/// pointers, focus, or semantics. Wrap things that come and go in place,
+/// such as an error under a field or a [DetentInlineAlert]:
+///
+/// ```dart
+/// DetentReveal(
+///   visible: error != null,
+///   child: error == null ? null : DetentInlineAlert(title: error),
+/// )
+/// ```
+class DetentReveal extends StatefulWidget {
+  const DetentReveal({
+    super.key,
+    required this.visible,
+    this.child,
+    this.appear = false,
+    this.onHidden,
+  });
+  final bool visible;
+  final Widget? child;
+
+  /// Grows open on first build too, instead of starting open.
+  final bool appear;
+
+  /// Called once the content has finished hiding.
+  final VoidCallback? onHidden;
+  @override
+  State<DetentReveal> createState() => _DetentRevealState();
+}
+
+class _DetentRevealState extends State<DetentReveal>
+    with SingleTickerProviderStateMixin {
+  late final presence = AnimationController(
+    vsync: this,
+    value: widget.visible && !widget.appear ? 1 : 0,
+  )..addStatusListener(_status);
+  late final shown = CurvedAnimation(
+    parent: presence,
+    curve: DetentEasing.standard,
+    reverseCurve: DetentEasing.exit.flipped,
+  );
+  Widget? last;
+
+  void _status(AnimationStatus s) {
+    if (s == AnimationStatus.dismissed && !widget.visible) {
+      setState(() {});
+      // With reduced motion this can fire while building; tell the parent
+      // once the frame is done.
+      _notifyHidden();
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    last = widget.child;
+    // Built already hidden (e.g. scrolled into view mid-collapse): there
+    // is nothing to animate, so it is hidden now.
+    if (!widget.visible) _notifyHidden();
+  }
+
+  void _notifyHidden() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted && !widget.visible) widget.onHidden?.call();
+  });
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    presence.duration = DetentTheme.of(context)
+        .motionDuration(context, DetentDuration.selection);
+    if (widget.visible && presence.isDismissed) presence.forward();
+  }
+
+  @override
+  void didUpdateWidget(DetentReveal old) {
+    super.didUpdateWidget(old);
+    if (widget.child != null) last = widget.child;
+    if (widget.visible != old.visible) {
+      widget.visible ? presence.forward() : presence.reverse();
+    }
+  }
+
+  @override
+  void dispose() {
+    shown.dispose();
+    presence.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final content = last;
+    if (content == null || (!widget.visible && presence.isDismissed)) {
+      return const SizedBox.shrink();
+    }
+    final hiding = !widget.visible;
+    return SizeTransition(
+      sizeFactor: shown,
+      alignment: Alignment.topCenter,
+      child: FadeTransition(
+        opacity: shown,
+        child: IgnorePointer(
+          ignoring: hiding,
+          child: ExcludeFocus(
+            excluding: hiding,
+            child: ExcludeSemantics(excluding: hiding, child: content),
+          ),
+        ),
+      ),
+    );
+  }
 }

@@ -118,40 +118,51 @@ class DetentProgress extends StatelessWidget {
     // A partly done measured bar breathes; an unknown one sweeps a band.
     final pulse = v != null && v > 0 && v < 1 && !t.highContrast;
     final linear = variant == DetentProgressVariant.linear;
+    Widget loop(double? shown) => DetentLoop(
+      period: Duration(milliseconds: v == null ? 1200 : 2000),
+      running: v == null || (linear && pulse),
+      builder: (ctx, phase) {
+        final paint = CustomPaint(
+          painter: _ProgressPainter(
+            value: shown,
+            phase: phase,
+            color: ink,
+            // On a coloured host, such as a loading button, the track is
+            // a faint version of the given colour.
+            track: color?.withValues(alpha: .3) ?? t.controlBorder,
+            sheen: t.inverse,
+            pulse: pulse,
+            circular: !linear,
+          ),
+        );
+        return linear
+            ? LayoutBuilder(
+                builder: (ctx, c) => SizedBox(
+                  width: c.hasBoundedWidth ? c.maxWidth : 240,
+                  height: 7,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(DetentRadius.mark),
+                    child: paint,
+                  ),
+                ),
+              )
+            : SizedBox.square(dimension: 28, child: paint);
+      },
+    );
     return Semantics(
       label: label,
       value: v == null ? '進捗不明' : '${(v * 100).round()}%',
-      child: DetentLoop(
-        period: Duration(milliseconds: v == null ? 1200 : 2000),
-        running: v == null || (linear && pulse),
-        builder: (ctx, phase) {
-          final paint = CustomPaint(
-            painter: _ProgressPainter(
-              value: v,
-              phase: phase,
-              color: ink,
-              // On a coloured host, such as a loading button, the track is
-              // a faint version of the given colour.
-              track: color?.withValues(alpha: .3) ?? t.controlBorder,
-              sheen: t.inverse,
-              pulse: pulse,
-              circular: !linear,
+      // A coarse update (say 20% → 60%) fills over `release` instead of
+      // jumping. Only the bar moves between two real values; the
+      // announced value is always the latest one.
+      child: v == null
+          ? loop(null)
+          : TweenAnimationBuilder<double>(
+              tween: Tween(end: v),
+              duration: t.motionDuration(context, DetentDuration.release),
+              curve: DetentEasing.standard,
+              builder: (_, shown, _) => loop(shown),
             ),
-          );
-          return linear
-              ? LayoutBuilder(
-                  builder: (ctx, c) => SizedBox(
-                    width: c.hasBoundedWidth ? c.maxWidth : 240,
-                    height: 7,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(DetentRadius.mark),
-                      child: paint,
-                    ),
-                  ),
-                )
-              : SizedBox.square(dimension: 28, child: paint);
-        },
-      ),
     );
   }
 }
@@ -408,8 +419,10 @@ class DetentToast extends StatefulWidget {
   }) {
     final overlay = Overlay.of(context, rootOverlay: true),
         data = DetentTheme.of(context);
-    _activeToasts.remove(overlay)?.close();
+    // A replaced toast goes at once so two never stack in the same place.
+    _activeToasts.remove(overlay)?._remove();
     late final DetentToastHandle handle;
+    final presence = GlobalKey<_ToastPresenceState>();
     final entry = OverlayEntry(
       builder: (ctx) => Positioned(
         bottom: 24,
@@ -421,18 +434,21 @@ class DetentToast extends StatefulWidget {
             constraints: const BoxConstraints(maxWidth: 560),
             child: DetentTheme(
               data: data,
-              child: DetentToast(
-                message: message,
-                actionLabel: actionLabel,
-                onAction: onAction,
-                onDismiss: () => handle.close(),
+              child: _ToastPresence(
+                key: presence,
+                child: DetentToast(
+                  message: message,
+                  actionLabel: actionLabel,
+                  onAction: onAction,
+                  onDismiss: () => handle.close(),
+                ),
               ),
             ),
           ),
         ),
       ),
     );
-    handle = DetentToastHandle(entry);
+    handle = DetentToastHandle._(entry, presence);
     _activeToasts[overlay] = handle;
     overlay.insert(entry);
     return handle;
@@ -831,16 +847,74 @@ class DetentTaskStatus extends StatelessWidget {
 final _activeToasts = <OverlayState, DetentToastHandle>{};
 
 class DetentToastHandle {
-  DetentToastHandle(this._entry);
+  @Deprecated('Use DetentToast.show. Will be removed after 0.10.')
+  DetentToastHandle(OverlayEntry entry) : this._(entry, null);
+  DetentToastHandle._(this._entry, this._presence);
   OverlayEntry? _entry;
+  final GlobalKey<_ToastPresenceState>? _presence;
+
+  /// Fades the toast out, then removes it.
   void close() {
+    final leave = _presence?.currentState?.leave();
+    if (leave == null) return _remove();
+    leave.whenCompleteOrCancel(_remove);
+  }
+
+  void _remove() {
     final e = _entry;
     _entry = null;
     if (e != null) {
+      _activeToasts.removeWhere((_, h) => h == this);
       e.remove();
       e.dispose();
     }
   }
+}
+
+/// Brings a toast in and out with [DetentOverlayTransition].
+class _ToastPresence extends StatefulWidget {
+  const _ToastPresence({super.key, required this.child});
+  final Widget child;
+  @override
+  State<_ToastPresence> createState() => _ToastPresenceState();
+}
+
+class _ToastPresenceState extends State<_ToastPresence>
+    with SingleTickerProviderStateMixin {
+  late final presence = AnimationController(vsync: this);
+  TickerFuture? leaving;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    presence.duration = DetentTheme.of(context)
+        .motionDuration(context, DetentDuration.overlay);
+    if (presence.isDismissed && leaving == null) presence.forward();
+  }
+
+  TickerFuture leave() {
+    if (leaving == null) {
+      final future = presence.reverse();
+      setState(() {
+        leaving = future;
+      });
+    }
+    return leaving!;
+  }
+
+  @override
+  void dispose() {
+    presence.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => DetentOverlayTransition(
+    animation: presence,
+    child: IgnorePointer(
+      ignoring: leaving != null,
+      child: ExcludeFocus(excluding: leaving != null, child: widget.child),
+    ),
+  );
 }
 
 class _ProgressPainter extends CustomPainter {
