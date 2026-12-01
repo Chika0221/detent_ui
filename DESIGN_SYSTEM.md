@@ -301,6 +301,7 @@ A は、ギャラリーとは別の見比べで11案を並べて決めた。領�
 - 状態色は赤（H 23）・緑・琥珀（H 59）・青（H 248）の明るさと彩度をそろえ、ライトの文字（L 0.50・C 0.12）・ダークの文字（L 0.78・C 0.11）・高コントラストの3段を持つ（`primitive.color.red.light` など）。success は H 162 でグレーとほぼ同じ色相だったため、H 140（黄緑寄り）にずらした。
 - 表示窓（Meter・TaskStatus・ギャラリーのDotMatrix）は `DetentDisplayWindow` にまとめ、角丸6（操作部品と同じ。Frameの中で外の枠より小さく収まる）、内側の上辺に2pxの暗い影、下辺に1pxの `bg.raised` の縁で、地から凹んで見せる。ダークでは display と canvas の差が1.05しかなく、色だけでは縁が読めない。輪郭を回す案、display をさらに暗くする案、ダークの地を明るくする案と比べ、凹みを採った。高コントラストでは影を使わず `border.control` の輪郭にする。
 - Tooltip は浮く板なので、P0（§5.11）にそろえて `border.control` の輪郭を付けた。
+- 直書きで残っていた古い色も移した：アプリの色（`WidgetsApp.color`）は黄色のトークン、Perforationの穴の色はライト `neutral.650`・ダーク `neutral.1000`、TaskStatus の窓の補足文字は `text.inverse` を `bg.display` へ28%寄せた色（パレットと高コントラストに追従し、窓に対して4.5:1以上）。
 - `tool/validate_tokens.py` で4テーマ×21組のコントラストを計算し、`token_validation.json` に記録する。ライトの raised と canvas の差（1.05）は今のままで、操作面は輪郭と底面で浮かせる。
 
 ## 6. テーマ・密度・重なり

@@ -76,7 +76,7 @@ MaterialApp、Scaffold、Material、Theme の祖先は必要ありません。
 
 ```dart
 WidgetsApp(
-  color: const Color(0xFFE9CF48),
+  color: DetentTokens.primitive_color_yellow_base,
   pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
     settings: settings,
     pageBuilder: (context, animation, secondaryAnimation) => builder(context),
