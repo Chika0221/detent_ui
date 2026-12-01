@@ -360,10 +360,10 @@ abstract final class DetentTokens {
   static const double perforation_depth_flat = 0.0;
   static const double perforation_depth_inset = 1.0;
   static const double perforation_depth_deep = 2.0;
-  static const perforation_color_light_default = Color(0xFF59615D);
+  static const perforation_color_light_default = Color(0xFF5B5F5C);
   static const perforation_color_light_active = Color(0xFF242625);
   static const perforation_color_light_rim = Color(0xFF787D7A);
-  static const perforation_color_dark_default = Color(0xFF090B0C);
+  static const perforation_color_dark_default = Color(0xFF0A0C0B);
   static const perforation_color_dark_active = Color(0xFFF1F4F3);
   static const perforation_color_dark_rim = Color(0xFF898D8B);
   static const double perforation_grip_hole = 2.0;

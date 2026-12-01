@@ -159,4 +159,47 @@ void main() {
       expect((c.decoration! as BoxDecoration).color, isNull);
     }
   });
+  for (final (dark, high) in [
+    (false, false),
+    (true, false),
+    (false, true),
+    (true, true),
+  ]) {
+    testWidgets('task status detail reads on its display window '
+        '(dark: $dark, high contrast: $high)', (t) async {
+      await t.pumpWidget(
+        host(
+          const SizedBox(
+            width: 360,
+            child: DetentTaskStatus(
+              state: DetentTaskState.running,
+              label: '書き出し',
+              detail: '17 / 25 files',
+            ),
+          ),
+          dark: dark,
+          high: high,
+        ),
+      );
+      final theme = DetentTheme.of(t.element(find.text('17 / 25 files')));
+      final style = t.widget<Text>(find.text('17 / 25 files')).style!;
+      double ratio(Color a, Color b) {
+        final x = a.computeLuminance(), y = b.computeLuminance();
+        return (x > y ? x + .05 : y + .05) / (x > y ? y + .05 : x + .05);
+      }
+
+      expect(ratio(style.color!, theme.display), greaterThanOrEqualTo(4.5));
+    });
+  }
+
+  test('perforation holes come from the neutral scale', () {
+    expect(
+      DetentTokens.perforation_color_light_default,
+      DetentTokens.primitive_color_neutral_650,
+    );
+    expect(
+      DetentTokens.perforation_color_dark_default,
+      DetentTokens.primitive_color_neutral_1000,
+    );
+  });
 }

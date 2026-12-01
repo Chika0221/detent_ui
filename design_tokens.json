@@ -2282,15 +2282,7 @@
       "light": {
         "default": {
           "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.34901960784313724,
-              0.3803921568627451,
-              0.36470588235294116
-            ],
-            "alpha": 1
-          }
+          "$value": "{primitive.color.neutral.650}"
         },
         "active": {
           "$type": "color",
@@ -2304,15 +2296,7 @@
       "dark": {
         "default": {
           "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.03529411764705882,
-              0.043137254901960784,
-              0.047058823529411764
-            ],
-            "alpha": 1
-          }
+          "$value": "{primitive.color.neutral.1000}"
         },
         "active": {
           "$type": "color",

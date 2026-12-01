@@ -794,8 +794,11 @@ class DetentTaskStatus extends StatelessWidget {
                         const SizedBox(height: 8),
                         Text(
                           detail ?? status,
+                          // Secondary text in the display window, derived
+                          // from its own colours so palettes and high
+                          // contrast follow (DESIGN_SYSTEM.md §5.12).
                           style: t.textTheme.caption.copyWith(
-                            color: const Color(0xFFADB6BC),
+                            color: Color.lerp(foreground, t.display, .28),
                           ),
                         ),
                       ],

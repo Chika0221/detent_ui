@@ -291,7 +291,7 @@ class DetentApp extends StatelessWidget {
   final String title;
   @override
   Widget build(BuildContext context) => WidgetsApp(
-    color: const Color(0xFFE9CF48),
+    color: DetentTokens.primitive_color_yellow_base,
     title: title,
     debugShowCheckedModeBanner: false,
     pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
