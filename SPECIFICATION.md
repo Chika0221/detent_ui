@@ -62,22 +62,25 @@ Nothingからは、構造を見せる考え方、モノクロを中心とした�
 
 ## 4. 基礎トークン
 
-### 4.1 色（初期案）
+### 4.1 色
+
+緑（H 160）の一本のスケールから引いた値（DESIGN_SYSTEM.md §5.12）。正本は `design_tokens.json` のOKLCH。
 
 | 意味 | ライト | ダーク |
 |---|---|---|
-| canvas | #F3F3F1 | #151719 |
-| surface / 筐体 | #E5E6E3 | #24272A |
-| raised / 操作面 | #FAFAF8 | #353A3E |
-| display / 表示窓 | #171A1C | #0B0D0F |
-| textPrimary | #202426 | #F2F4F1 |
-| textSecondary | #5F6765 | #ADB6BC |
-| border / 非操作の区切り | #C4C9C5 | #555D62 |
-| controlBorder / 操作境界 | #707974 | #8A959A |
-| accent | #E9CF48 | #E9CF48 |
-| accentInk | #202426 | #202426 |
-| danger | #B83238 | #FF858A |
-| success | #2E6B50 | #8DD2AB |
+| canvas | #F1F4F3 | #111312 |
+| raised / 操作面 | #F7FAF8 | #343635 |
+| inset / 凹んだ地 | #E3E6E4 | #242625 |
+| hover / 一時的な強調 | #E3E6E4 | #242625 |
+| display / 表示窓 | #181A19 | #0A0C0B |
+| textPrimary | #242625 | #F1F4F3 |
+| textSecondary | #5B5F5C | #B8BCB9 |
+| border / 非操作の区切り | #C6CAC8 | #5B5F5C |
+| controlBorder / 操作境界 | #787D7A | #898D8B |
+| accent | #D1D856 | #D1D856 |
+| accentInk | #242625 | #242625 |
+| danger | #9C4342 | #F69B96 |
+| success | #3A732C | #91C985 |
 | focus | #5F6765 | #C4CBC7 |
 
 黄色上の文字は常に濃色。弱い区切り線は操作部の識別に使わない。実装時に本文4.5:1、主要操作境界・フォーカス3:1を検証する。数値は設計目標であり、この時点で適合認証を意味しない。
