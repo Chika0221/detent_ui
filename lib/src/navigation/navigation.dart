@@ -161,9 +161,10 @@ class DetentNavigationRail<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = DetentTheme.of(context);
     // Flat destinations with a visible label under each icon; the lamp at the
-    // left marks the current one (DESIGN_SYSTEM.md §5.10).
-    return Container(
-      color: t.surface,
+    // left marks the current one (DESIGN_SYSTEM.md §5.10). The rail is a
+    // window region, so it is unfilled; the edge facing the workspace comes
+    // from the AppShell (DESIGN_SYSTEM.md §5.11).
+    return Padding(
       padding: const EdgeInsets.all(4),
       child: Column(
         mainAxisSize: MainAxisSize.min,
