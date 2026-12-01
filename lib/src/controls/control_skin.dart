@@ -211,7 +211,7 @@ class _StaticControlPainter extends CustomPainter {
               knobLong,
               short - inset * 2 - 2,
             );
-      box(knob.shift(Offset(1, 2 - lift)), theme.controlBorder, 4);
+      box(knob.shift(Offset(1, 2 - lift)), detentKeyBase(theme.raised), 4);
       box(knob, theme.raised, 4);
       box(knob, theme.controlBorder, 4, outline: true);
       // One short mark on the knob, across the direction of travel.
@@ -320,7 +320,7 @@ class _StaticControlPainter extends CustomPainter {
           width: 18,
           height: 24 - press * 2,
         );
-        box(rect.shift(capShadow), theme.controlBorder, 4);
+        box(rect.shift(capShadow), detentKeyBase(theme.raised), 4);
         box(rect, theme.raised, 4);
         box(rect, theme.controlBorder, 4, outline: true);
       }

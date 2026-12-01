@@ -128,8 +128,9 @@ class DetentProgress extends StatelessWidget {
             phase: phase,
             color: ink,
             // On a coloured host, such as a loading button, the track is
-            // a faint version of the given colour.
-            track: color?.withValues(alpha: .3) ?? t.controlBorder,
+            // a faint version of the given colour, faint enough that the
+            // moving arc reads first.
+            track: color?.withValues(alpha: .12) ?? t.controlBorder,
             sheen: t.inverse,
             pulse: pulse,
             circular: !linear,
@@ -794,8 +795,11 @@ class DetentTaskStatus extends StatelessWidget {
                         const SizedBox(height: 8),
                         Text(
                           detail ?? status,
+                          // Secondary text in the display window, derived
+                          // from its own colours so palettes and high
+                          // contrast follow (DESIGN_SYSTEM.md §5.12).
                           style: t.textTheme.caption.copyWith(
-                            color: const Color(0xFFADB6BC),
+                            color: Color.lerp(foreground, t.display, .28),
                           ),
                         ),
                       ],

@@ -159,4 +159,132 @@ void main() {
       expect((c.decoration! as BoxDecoration).color, isNull);
     }
   });
+  for (final (dark, high) in [
+    (false, false),
+    (true, false),
+    (false, true),
+    (true, true),
+  ]) {
+    testWidgets('task status detail reads on its display window '
+        '(dark: $dark, high contrast: $high)', (t) async {
+      await t.pumpWidget(
+        host(
+          const SizedBox(
+            width: 360,
+            child: DetentTaskStatus(
+              state: DetentTaskState.running,
+              label: '書き出し',
+              detail: '17 / 25 files',
+            ),
+          ),
+          dark: dark,
+          high: high,
+        ),
+      );
+      final theme = DetentTheme.of(t.element(find.text('17 / 25 files')));
+      final style = t.widget<Text>(find.text('17 / 25 files')).style!;
+      double ratio(Color a, Color b) {
+        final x = a.computeLuminance(), y = b.computeLuminance();
+        return (x > y ? x + .05 : y + .05) / (x > y ? y + .05 : x + .05);
+      }
+
+      expect(ratio(style.color!, theme.display), greaterThanOrEqualTo(4.5));
+    });
+  }
+
+  test('perforation holes come from the neutral scale', () {
+    expect(
+      DetentTokens.perforation_color_light_default,
+      DetentTokens.primitive_color_neutral_650,
+    );
+    expect(
+      DetentTokens.perforation_color_dark_default,
+      DetentTokens.primitive_color_neutral_1000,
+    );
+  });
+  // DESIGN_SYSTEM.md §5.13: a key's bottom face sinks from its face, and a
+  // coloured key takes its outline from its face too.
+  List<BoxDecoration> keyDecorations(WidgetTester t, String label) => t
+      .widgetList<Container>(
+        find.descendant(
+          of: find.widgetWithText(DetentButton, label),
+          matching: find.byType(Container),
+        ),
+      )
+      .map((c) => c.decoration)
+      .whereType<BoxDecoration>()
+      .toList();
+  BoxDecoration bottomOf(WidgetTester t, String label) => t
+      .widgetList<DecoratedBox>(
+        find.descendant(
+          of: find.widgetWithText(DetentButton, label),
+          matching: find.byType(DecoratedBox),
+        ),
+      )
+      .map((b) => b.decoration)
+      .whereType<BoxDecoration>()
+      .firstWhere((d) => d.border == null && d.color != null);
+
+  for (final dark in [false, true]) {
+    testWidgets('key edges follow the face (dark: $dark)', (t) async {
+      await t.pumpWidget(
+        host(
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              DetentButton(
+                label: '保存',
+                variant: DetentButtonVariant.primary,
+                onPressed: () {},
+              ),
+              DetentButton(label: '取消', onPressed: () {}),
+            ],
+          ),
+          dark: dark,
+        ),
+      );
+      final theme = DetentTheme.of(t.element(find.text('保存')));
+
+      final primaryFace = keyDecorations(
+        t,
+        '保存',
+      ).firstWhere((d) => d.border != null);
+      expect(
+        (primaryFace.border! as Border).top.color,
+        detentKeyBase(theme.accent),
+      );
+      expect(bottomOf(t, '保存').color, detentKeyBase(theme.accent));
+
+      final secondaryFace = keyDecorations(
+        t,
+        '取消',
+      ).firstWhere((d) => d.border != null);
+      expect((secondaryFace.border! as Border).top.color, theme.controlBorder);
+      final base = bottomOf(t, '取消').color!;
+      expect(base, detentKeyBase(theme.raised));
+      // The bottom face is always the shaded side.
+      expect(
+        base.computeLuminance(),
+        lessThan(theme.raised.computeLuminance()),
+      );
+    });
+  }
+
+  testWidgets('high contrast keys keep the control outline and no base', (
+    t,
+  ) async {
+    await t.pumpWidget(
+      host(
+        DetentButton(
+          label: '保存',
+          variant: DetentButtonVariant.primary,
+          onPressed: () {},
+        ),
+        high: true,
+      ),
+    );
+    final theme = DetentTheme.of(t.element(find.text('保存')));
+    final face = keyDecorations(t, '保存').firstWhere((d) => d.border != null);
+    expect((face.border! as Border).top.color, theme.controlBorder);
+  });
 }

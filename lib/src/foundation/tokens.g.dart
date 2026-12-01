@@ -111,7 +111,6 @@ abstract final class DetentTokens {
   static const semantic_light_color_status_onDanger = Color(0xFFFFFFFF);
   static const semantic_light_color_selection_surface = Color(0xFFB8BCB9);
   static const semantic_light_color_selection_foreground = Color(0xFF242625);
-  static const semantic_light_color_depth_key = Color(0xFFA8ACA9);
   static const double semantic_light_dimension_control_height = 40.0;
   static const double semantic_light_dimension_control_padding = 8.0;
   static const double semantic_light_dimension_control_gap = 8.0;
@@ -148,7 +147,6 @@ abstract final class DetentTokens {
   static const semantic_dark_color_status_onDanger = Color(0xFF242625);
   static const semantic_dark_color_selection_surface = Color(0xFF5B5F5C);
   static const semantic_dark_color_selection_foreground = Color(0xFFF1F4F3);
-  static const semantic_dark_color_depth_key = Color(0xFF5B5F5C);
   static const double semantic_dark_dimension_control_height = 40.0;
   static const double semantic_dark_dimension_control_padding = 8.0;
   static const double semantic_dark_dimension_control_gap = 8.0;
@@ -187,7 +185,6 @@ abstract final class DetentTokens {
   static const semantic_highLight_color_selection_foreground = Color(
     0xFFFFFFFF,
   );
-  static const semantic_highLight_color_depth_key = Color(0xFF000000);
   static const double semantic_highLight_dimension_control_height = 40.0;
   static const double semantic_highLight_dimension_control_padding = 8.0;
   static const double semantic_highLight_dimension_control_gap = 8.0;
@@ -225,7 +222,6 @@ abstract final class DetentTokens {
   static const semantic_highDark_color_status_onDanger = Color(0xFF000000);
   static const semantic_highDark_color_selection_surface = Color(0xFFFFFFFF);
   static const semantic_highDark_color_selection_foreground = Color(0xFF000000);
-  static const semantic_highDark_color_depth_key = Color(0xFFFFFFFF);
   static const double semantic_highDark_dimension_control_height = 40.0;
   static const double semantic_highDark_dimension_control_padding = 8.0;
   static const double semantic_highDark_dimension_control_gap = 8.0;
@@ -360,10 +356,10 @@ abstract final class DetentTokens {
   static const double perforation_depth_flat = 0.0;
   static const double perforation_depth_inset = 1.0;
   static const double perforation_depth_deep = 2.0;
-  static const perforation_color_light_default = Color(0xFF59615D);
+  static const perforation_color_light_default = Color(0xFF5B5F5C);
   static const perforation_color_light_active = Color(0xFF242625);
   static const perforation_color_light_rim = Color(0xFF787D7A);
-  static const perforation_color_dark_default = Color(0xFF090B0C);
+  static const perforation_color_dark_default = Color(0xFF0A0C0B);
   static const perforation_color_dark_active = Color(0xFFF1F4F3);
   static const perforation_color_dark_rim = Color(0xFF898D8B);
   static const double perforation_grip_hole = 2.0;

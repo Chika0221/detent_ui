@@ -291,7 +291,7 @@ class DetentApp extends StatelessWidget {
   final String title;
   @override
   Widget build(BuildContext context) => WidgetsApp(
-    color: const Color(0xFFE9CF48),
+    color: DetentTokens.primitive_color_yellow_base,
     title: title,
     debugShowCheckedModeBanner: false,
     pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
@@ -367,6 +367,11 @@ class DetentFocusRing extends StatelessWidget {
     child: Padding(padding: const EdgeInsets.all(4), child: child),
   );
 }
+
+/// The bottom face of a key: its face colour sunk 35% toward black
+/// (DESIGN_SYSTEM.md §5.13). It is always darker than the face, so a key reads
+/// as lit from above in every theme, and a coloured key keeps its colour.
+Color detentKeyBase(Color face) => Color.lerp(face, DetentColors.black, .35)!;
 
 const detentPalettes = <String, Map<String, Color>>{
   'light': {

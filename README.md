@@ -76,7 +76,7 @@ MaterialApp、Scaffold、Material、Theme の祖先は必要ありません。
 
 ```dart
 WidgetsApp(
-  color: const Color(0xFFE9CF48),
+  color: DetentTokens.primitive_color_yellow_base,
   pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
     settings: settings,
     pageBuilder: (context, animation, secondaryAnimation) => builder(context),
@@ -138,6 +138,8 @@ Select はホストが値を管理する選択専用、ComboBox は文字入力�
   - `DetentPalette.fromRoles` の役割名も `bg.inset`・`state.hover` に変わりました。
 - 主要操作の黄色を H 112 の少し緑の見える黄色にしました。状態色は明るさと彩度をそろえ、success を黄緑寄りにずらしました。
 - 表示窓の部品 `DetentDisplayWindow` を追加しました。Meter と TaskStatus はこれを使い、角丸6で内側の上辺の影と下辺の縁で凹んで見えます。Tooltip には輪郭が付きました。
+- ボタンの底面を、面の色を暗く寄せた色にしました（`detentKeyBase`、§5.13）。黄と赤のボタンは輪郭も同じ色で、灰色の帯がなくなりました。Keycap とつまみの影も同じです。トークンの `depth.key` は廃止しました。
+- 読み込み中の輪の溝を薄くしました。
 - `detent_ui_omarchy` も新しい役割に合わせました。デスクトップテーマの `lighter_background` を `inset` と `hover` に使い、`dark_background` は使わなくなりました。
 
 ```dart
