@@ -136,7 +136,7 @@ class _DetentInkState extends State<DetentInk> {
             decoration: BoxDecoration(
               // Hover never hides the selection surface.
               color: hover && !widget.selected
-                  ? widget.hoverColor ?? DetentTheme.of(context).surface
+                  ? widget.hoverColor ?? DetentTheme.of(context).hover
                   : widget.color ?? DetentColors.transparent,
               borderRadius: BorderRadius.circular(DetentRadius.control),
             ),
@@ -293,7 +293,7 @@ class DetentTile extends StatelessWidget {
   /// selection paints no surface.
   ///
   /// Without it, [selected] is a transient highlight (e.g. the active command
-  /// in a palette) filled with [selectedTileColor] or `bg.surface`.
+  /// in a palette) filled with [selectedTileColor] or `state.hover`.
   final bool lamp;
   final EdgeInsetsGeometry contentPadding;
   final double? minTileHeight;
@@ -304,7 +304,7 @@ class DetentTile extends StatelessWidget {
     onTap: enabled ? onTap : null,
     selected: selected,
     color: selected && !lamp
-        ? selectedTileColor ?? DetentTheme.of(context).surface
+        ? selectedTileColor ?? DetentTheme.of(context).hover
         : tileColor,
     hoverColor: hoverColor,
     child: ConstrainedBox(

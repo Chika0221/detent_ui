@@ -153,7 +153,7 @@ void main() {
               w is ColoredBox &&
               w.color ==
                   DetentTheme.of(t.element(find.byType(DetentNavigationRail)))
-                      .surface,
+                      .hover,
         ),
       ),
       findsNothing,

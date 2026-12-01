@@ -685,7 +685,7 @@ class _DetentOptionPickerState<T> extends State<_DetentOptionPicker<T>> {
                                               horizontal: 8,
                                             ),
                                         tileColor: highlighted == i
-                                            ? theme.surface
+                                            ? theme.hover
                                             : theme.raised,
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(

@@ -1,279 +1,511 @@
 {
-  "primitive.color.canvas": {
+  "primitive.color.neutral.0": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9529411764705882,
-        0.9529411764705882,
-        0.9450980392156862
+        0.995,
+        0.0034,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FCFEFD"
   },
-  "primitive.color.shell": {
+  "primitive.color.neutral.50": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.8980392156862745,
-        0.9019607843137255,
-        0.8901960784313725
+        0.982,
+        0.0034,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F7FAF8"
   },
-  "primitive.color.key": {
+  "primitive.color.neutral.100": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9803921568627451,
-        0.9803921568627451,
-        0.9725490196078431
+        0.965,
+        0.0035,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F1F4F3"
   },
-  "primitive.color.ink": {
+  "primitive.color.neutral.150": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.945,
+        0.0036,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#EBEDEC"
   },
-  "primitive.color.muted": {
+  "primitive.color.neutral.200": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.37254901960784315,
-        0.403921568627451,
-        0.396078431372549
+        0.922,
+        0.0038,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#E3E6E4"
   },
-  "primitive.color.line": {
+  "primitive.color.neutral.250": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.7686274509803922,
-        0.788235294117647,
-        0.7725490196078432
+        0.88,
+        0.0042,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#D5D8D6"
   },
-  "primitive.color.controlBorder": {
+  "primitive.color.neutral.300": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.4392156862745098,
-        0.4745098039215686,
-        0.4549019607843137
+        0.835,
+        0.0047,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#C6CAC8"
   },
-  "primitive.color.yellow": {
+  "primitive.color.neutral.350": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9137254901960784,
-        0.8117647058823529,
-        0.2823529411764706
+        0.79,
+        0.0053,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#B8BCB9"
   },
-  "primitive.color.yellowHover": {
+  "primitive.color.neutral.400": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9607843137254902,
-        0.8627450980392157,
-        0.36470588235294116
+        0.74,
+        0.006,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#A8ACA9"
   },
-  "primitive.color.red": {
+  "primitive.color.neutral.450": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.7215686274509804,
-        0.19607843137254902,
-        0.2196078431372549
+        0.69,
+        0.0065,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#989D9A"
   },
-  "primitive.color.green": {
+  "primitive.color.neutral.500": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.1803921568627451,
-        0.4196078431372549,
-        0.3137254901960784
+        0.64,
+        0.0069,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#898D8B"
   },
-  "primitive.color.focus": {
+  "primitive.color.neutral.550": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.37254901960784315,
-        0.403921568627451,
-        0.396078431372549
+        0.585,
+        0.007,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#787D7A"
   },
-  "primitive.color.darkCanvas": {
+  "primitive.color.neutral.600": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.08235294117647059,
-        0.09019607843137255,
-        0.09803921568627451
+        0.53,
+        0.0067,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#696D6A"
   },
-  "primitive.color.darkShell": {
+  "primitive.color.neutral.650": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.1411764705882353,
-        0.15294117647058825,
-        0.16470588235294117
+        0.48,
+        0.0062,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#5B5F5C"
   },
-  "primitive.color.darkKey": {
+  "primitive.color.neutral.700": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.20784313725490197,
-        0.22745098039215686,
-        0.24313725490196078
+        0.43,
+        0.0056,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#4D514F"
   },
-  "primitive.color.darkDisplay": {
+  "primitive.color.neutral.750": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.043137254901960784,
-        0.050980392156862744,
-        0.058823529411764705
+        0.375,
+        0.0048,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#3F4240"
   },
-  "primitive.color.darkInk": {
+  "primitive.color.neutral.800": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9490196078431372,
-        0.9568627450980393,
-        0.9450980392156862
+        0.33,
+        0.0043,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#343635"
   },
-  "primitive.color.darkMuted": {
+  "primitive.color.neutral.850": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.6784313725490196,
-        0.7137254901960784,
-        0.7372549019607844
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
-  "primitive.color.darkBorder": {
+  "primitive.color.neutral.900": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.5411764705882353,
-        0.5843137254901961,
-        0.6039215686274509
+        0.215,
+        0.0034,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#181A19"
   },
-  "primitive.color.darkLine": {
+  "primitive.color.neutral.950": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.3333333333333333,
-        0.36470588235294116,
-        0.3843137254901961
+        0.185,
+        0.0033,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#111312"
   },
-  "primitive.color.darkRed": {
+  "primitive.color.neutral.1000": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        1.0,
-        0.5215686274509804,
-        0.5411764705882353
+        0.15,
+        0.0032,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#0A0C0B"
   },
-  "primitive.color.darkGreen": {
+  "primitive.color.yellow.base": {
     "$type": "color",
+    "$description": "Primary action.",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.5529411764705883,
-        0.8235294117647058,
-        0.6705882352941176
+        0.853,
+        0.1517,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#D1D856"
   },
-  "primitive.color.darkFocus": {
+  "primitive.color.yellow.hover": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.7686274509803922,
-        0.796078431372549,
-        0.7803921568627451
+        0.892,
+        0.1471,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#DEE569"
+  },
+  "primitive.color.red.light": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.5,
+        0.12,
+        23
+      ],
+      "alpha": 1
+    },
+    "$hex": "#9C4342"
+  },
+  "primitive.color.red.dark": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.78,
+        0.11,
+        23
+      ],
+      "alpha": 1
+    },
+    "$hex": "#F69B96"
+  },
+  "primitive.color.red.highLight": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.44,
+        0.12,
+        23
+      ],
+      "alpha": 1
+    },
+    "$hex": "#893132"
+  },
+  "primitive.color.red.highDark": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.84,
+        0.1,
+        23
+      ],
+      "alpha": 1
+    },
+    "$hex": "#FFB1AC"
+  },
+  "primitive.color.green.light": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.5,
+        0.12,
+        140
+      ],
+      "alpha": 1
+    },
+    "$hex": "#3A732C"
+  },
+  "primitive.color.green.dark": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.78,
+        0.11,
+        140
+      ],
+      "alpha": 1
+    },
+    "$hex": "#91C985"
+  },
+  "primitive.color.green.highLight": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.44,
+        0.12,
+        140
+      ],
+      "alpha": 1
+    },
+    "$hex": "#28621A"
+  },
+  "primitive.color.green.highDark": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.84,
+        0.1,
+        140
+      ],
+      "alpha": 1
+    },
+    "$hex": "#A8DB9D"
+  },
+  "primitive.color.amber.light": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.5,
+        0.12,
+        59
+      ],
+      "alpha": 1
+    },
+    "$hex": "#944F00"
+  },
+  "primitive.color.amber.dark": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.78,
+        0.11,
+        59
+      ],
+      "alpha": 1
+    },
+    "$hex": "#ECA66E"
+  },
+  "primitive.color.amber.highLight": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.44,
+        0.12,
+        59
+      ],
+      "alpha": 1
+    },
+    "$hex": "#813E00"
+  },
+  "primitive.color.amber.highDark": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.84,
+        0.1,
+        59
+      ],
+      "alpha": 1
+    },
+    "$hex": "#FCBB88"
+  },
+  "primitive.color.blue.light": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.5,
+        0.12,
+        248
+      ],
+      "alpha": 1
+    },
+    "$hex": "#1C67A4"
+  },
+  "primitive.color.blue.dark": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.78,
+        0.11,
+        248
+      ],
+      "alpha": 1
+    },
+    "$hex": "#7DBDFA"
+  },
+  "primitive.color.blue.highLight": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.44,
+        0.12,
+        248
+      ],
+      "alpha": 1
+    },
+    "$hex": "#005591"
+  },
+  "primitive.color.blue.highDark": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.84,
+        0.1,
+        248
+      ],
+      "alpha": 1
+    },
+    "$hex": "#96D1FF"
   },
   "primitive.color.white": {
     "$type": "color",
@@ -285,7 +517,8 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "primitive.color.black": {
     "$type": "color",
@@ -297,175 +530,8 @@
         0.0
       ],
       "alpha": 1
-    }
-  },
-  "primitive.color.display": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.09019607843137255,
-        0.10196078431372549,
-        0.10980392156862745
-      ],
-      "alpha": 1
-    }
-  },
-  "primitive.color.chrome": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.9294117647058824,
-        0.9333333333333333,
-        0.9215686274509803
-      ],
-      "alpha": 1
-    }
-  },
-  "primitive.color.selection": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.7098039215686275,
-        0.7411764705882353,
-        0.7215686274509804
-      ],
-      "alpha": 1
-    }
-  },
-  "primitive.color.keyDepth": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.6470588235294118,
-        0.6784313725490196,
-        0.6588235294117647
-      ],
-      "alpha": 1
-    }
-  },
-  "primitive.color.darkChrome": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.12549019607843137,
-        0.1450980392156863,
-        0.1568627450980392
-      ],
-      "alpha": 1
-    }
-  },
-  "primitive.color.darkSelection": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.33725490196078434,
-        0.3803921568627451,
-        0.3568627450980392
-      ],
-      "alpha": 1
-    }
-  },
-  "primitive.color.darkKeyDepth": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.34901960784313724,
-        0.38823529411764707,
-        0.3686274509803922
-      ],
-      "alpha": 1
-    }
-  },
-  "primitive.color.amber": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.6039215686274509,
-        0.3254901960784314,
-        0.0
-      ],
-      "alpha": 1
-    }
-  },
-  "primitive.color.darkAmber": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.9098039215686274,
-        0.6352941176470588,
-        0.3607843137254902
-      ],
-      "alpha": 1
-    }
-  },
-  "primitive.color.highAmber": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.5607843137254902,
-        0.30980392156862746,
-        0.0
-      ],
-      "alpha": 1
-    }
-  },
-  "primitive.color.highDarkAmber": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.9411764705882353,
-        0.6666666666666666,
-        0.3843137254901961
-      ],
-      "alpha": 1
-    }
-  },
-  "primitive.color.blue": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.1843137254901961,
-        0.3607843137254902,
-        0.5254901960784314
-      ],
-      "alpha": 1
-    }
-  },
-  "primitive.color.darkBlue": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.5490196078431373,
-        0.7137254901960784,
-        0.8705882352941177
-      ],
-      "alpha": 1
-    }
-  },
-  "primitive.color.highDarkBlue": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.5843137254901961,
-        0.7372549019607844,
-        0.8862745098039215
-      ],
-      "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "primitive.space.s0": {
     "$type": "dimension",
@@ -771,218 +837,236 @@
   "semantic.light.color.bg.canvas": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9529411764705882,
-        0.9529411764705882,
-        0.9450980392156862
+        0.965,
+        0.0035,
+        160
       ],
       "alpha": 1
-    }
-  },
-  "semantic.light.color.bg.surface": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.8980392156862745,
-        0.9019607843137255,
-        0.8901960784313725
-      ],
-      "alpha": 1
-    }
+    },
+    "$hex": "#F1F4F3"
   },
   "semantic.light.color.bg.raised": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9803921568627451,
-        0.9803921568627451,
-        0.9725490196078431
+        0.982,
+        0.0034,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F7FAF8"
+  },
+  "semantic.light.color.bg.inset": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.922,
+        0.0038,
+        160
+      ],
+      "alpha": 1
+    },
+    "$hex": "#E3E6E4"
   },
   "semantic.light.color.bg.display": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.09019607843137255,
-        0.10196078431372549,
-        0.10980392156862745
+        0.215,
+        0.0034,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#181A19"
   },
-  "semantic.light.color.bg.chrome": {
+  "semantic.light.color.state.hover": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9294117647058824,
-        0.9333333333333333,
-        0.9215686274509803
+        0.922,
+        0.0038,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#E3E6E4"
   },
   "semantic.light.color.text.primary": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "semantic.light.color.text.secondary": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.37254901960784315,
-        0.403921568627451,
-        0.396078431372549
+        0.48,
+        0.0062,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#5B5F5C"
   },
   "semantic.light.color.text.inverse": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9490196078431372,
-        0.9568627450980393,
-        0.9450980392156862
+        0.965,
+        0.0035,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F1F4F3"
   },
   "semantic.light.color.border.subtle": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.7686274509803922,
-        0.788235294117647,
-        0.7725490196078432
+        0.835,
+        0.0047,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#C6CAC8"
   },
   "semantic.light.color.border.control": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.4392156862745098,
-        0.4745098039215686,
-        0.4549019607843137
+        0.585,
+        0.007,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#787D7A"
   },
   "semantic.light.color.action.primary": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9137254901960784,
-        0.8117647058823529,
-        0.2823529411764706
+        0.853,
+        0.1517,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#D1D856"
   },
   "semantic.light.color.action.primaryHover": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9607843137254902,
-        0.8627450980392157,
-        0.36470588235294116
+        0.892,
+        0.1471,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#DEE569"
   },
   "semantic.light.color.action.onPrimary": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "semantic.light.color.focus.ring": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.37254901960784315,
-        0.403921568627451,
-        0.396078431372549
+        0.48,
+        0.0062,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#5B5F5C"
   },
   "semantic.light.color.status.danger": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.7215686274509804,
-        0.19607843137254902,
-        0.2196078431372549
+        0.5,
+        0.12,
+        23
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#9C4342"
   },
   "semantic.light.color.status.success": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.1803921568627451,
-        0.4196078431372549,
-        0.3137254901960784
+        0.5,
+        0.12,
+        140
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#3A732C"
   },
   "semantic.light.color.status.warning": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.6039215686274509,
-        0.3254901960784314,
-        0.0
+        0.5,
+        0.12,
+        59
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#944F00"
   },
   "semantic.light.color.status.info": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.1843137254901961,
-        0.3607843137254902,
-        0.5254901960784314
+        0.5,
+        0.12,
+        248
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#1C67A4"
   },
   "semantic.light.color.status.onDanger": {
     "$type": "color",
@@ -994,43 +1078,47 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "semantic.light.color.selection.surface": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.7098039215686275,
-        0.7411764705882353,
-        0.7215686274509804
+        0.79,
+        0.0053,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#B8BCB9"
   },
   "semantic.light.color.selection.foreground": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "semantic.light.color.depth.key": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.6470588235294118,
-        0.6784313725490196,
-        0.6588235294117647
+        0.74,
+        0.006,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#A8ACA9"
   },
   "semantic.light.dimension.control.height": {
     "$type": "dimension",
@@ -1140,266 +1228,288 @@
   "semantic.dark.color.bg.canvas": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.08235294117647059,
-        0.09019607843137255,
-        0.09803921568627451
+        0.185,
+        0.0033,
+        160
       ],
       "alpha": 1
-    }
-  },
-  "semantic.dark.color.bg.surface": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.1411764705882353,
-        0.15294117647058825,
-        0.16470588235294117
-      ],
-      "alpha": 1
-    }
+    },
+    "$hex": "#111312"
   },
   "semantic.dark.color.bg.raised": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.20784313725490197,
-        0.22745098039215686,
-        0.24313725490196078
+        0.33,
+        0.0043,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#343635"
+  },
+  "semantic.dark.color.bg.inset": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.265,
+        0.0037,
+        160
+      ],
+      "alpha": 1
+    },
+    "$hex": "#242625"
   },
   "semantic.dark.color.bg.display": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.043137254901960784,
-        0.050980392156862744,
-        0.058823529411764705
+        0.15,
+        0.0032,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#0A0C0B"
   },
-  "semantic.dark.color.bg.chrome": {
+  "semantic.dark.color.state.hover": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1450980392156863,
-        0.1568627450980392
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "semantic.dark.color.text.primary": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9490196078431372,
-        0.9568627450980393,
-        0.9450980392156862
+        0.965,
+        0.0035,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F1F4F3"
   },
   "semantic.dark.color.text.secondary": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.6784313725490196,
-        0.7137254901960784,
-        0.7372549019607844
+        0.79,
+        0.0053,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#B8BCB9"
   },
   "semantic.dark.color.text.inverse": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9490196078431372,
-        0.9568627450980393,
-        0.9450980392156862
+        0.965,
+        0.0035,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F1F4F3"
   },
   "semantic.dark.color.border.subtle": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.3333333333333333,
-        0.36470588235294116,
-        0.3843137254901961
+        0.48,
+        0.0062,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#5B5F5C"
   },
   "semantic.dark.color.border.control": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.5411764705882353,
-        0.5843137254901961,
-        0.6039215686274509
+        0.64,
+        0.0069,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#898D8B"
   },
   "semantic.dark.color.action.primary": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9137254901960784,
-        0.8117647058823529,
-        0.2823529411764706
+        0.853,
+        0.1517,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#D1D856"
   },
   "semantic.dark.color.action.primaryHover": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9607843137254902,
-        0.8627450980392157,
-        0.36470588235294116
+        0.892,
+        0.1471,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#DEE569"
   },
   "semantic.dark.color.action.onPrimary": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "semantic.dark.color.focus.ring": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.7686274509803922,
-        0.796078431372549,
-        0.7803921568627451
+        0.835,
+        0.0047,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#C6CAC8"
   },
   "semantic.dark.color.status.danger": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        1.0,
-        0.5215686274509804,
-        0.5411764705882353
+        0.78,
+        0.11,
+        23
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F69B96"
   },
   "semantic.dark.color.status.success": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.5529411764705883,
-        0.8235294117647058,
-        0.6705882352941176
+        0.78,
+        0.11,
+        140
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#91C985"
   },
   "semantic.dark.color.status.warning": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9098039215686274,
-        0.6352941176470588,
-        0.3607843137254902
+        0.78,
+        0.11,
+        59
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#ECA66E"
   },
   "semantic.dark.color.status.info": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.5490196078431373,
-        0.7137254901960784,
-        0.8705882352941177
+        0.78,
+        0.11,
+        248
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#7DBDFA"
   },
   "semantic.dark.color.status.onDanger": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "semantic.dark.color.selection.surface": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.33725490196078434,
-        0.3803921568627451,
-        0.3568627450980392
+        0.48,
+        0.0062,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#5B5F5C"
   },
   "semantic.dark.color.selection.foreground": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9490196078431372,
-        0.9568627450980393,
-        0.9450980392156862
+        0.965,
+        0.0035,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F1F4F3"
   },
   "semantic.dark.color.depth.key": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.34901960784313724,
-        0.38823529411764707,
-        0.3686274509803922
+        0.48,
+        0.0062,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#5B5F5C"
   },
   "semantic.dark.dimension.control.height": {
     "$type": "dimension",
@@ -1516,19 +1626,8 @@
         1.0
       ],
       "alpha": 1
-    }
-  },
-  "semantic.highLight.color.bg.surface": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "semantic.highLight.color.bg.raised": {
     "$type": "color",
@@ -1540,21 +1639,10 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
-  "semantic.highLight.color.bg.display": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.09019607843137255,
-        0.10196078431372549,
-        0.10980392156862745
-      ],
-      "alpha": 1
-    }
-  },
-  "semantic.highLight.color.bg.chrome": {
+  "semantic.highLight.color.bg.inset": {
     "$type": "color",
     "$value": {
       "colorSpace": "srgb",
@@ -1564,7 +1652,34 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
+  },
+  "semantic.highLight.color.bg.display": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "oklch",
+      "components": [
+        0.215,
+        0.0034,
+        160
+      ],
+      "alpha": 1
+    },
+    "$hex": "#181A19"
+  },
+  "semantic.highLight.color.state.hover": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alpha": 1
+    },
+    "$hex": "#FFFFFF"
   },
   "semantic.highLight.color.text.primary": {
     "$type": "color",
@@ -1576,7 +1691,8 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "semantic.highLight.color.text.secondary": {
     "$type": "color",
@@ -1588,19 +1704,21 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "semantic.highLight.color.text.inverse": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9490196078431372,
-        0.9568627450980393,
-        0.9450980392156862
+        0.965,
+        0.0035,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F1F4F3"
   },
   "semantic.highLight.color.border.subtle": {
     "$type": "color",
@@ -1612,7 +1730,8 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "semantic.highLight.color.border.control": {
     "$type": "color",
@@ -1624,43 +1743,47 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "semantic.highLight.color.action.primary": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9137254901960784,
-        0.8117647058823529,
-        0.2823529411764706
+        0.853,
+        0.1517,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#D1D856"
   },
   "semantic.highLight.color.action.primaryHover": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9607843137254902,
-        0.8627450980392157,
-        0.36470588235294116
+        0.892,
+        0.1471,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#DEE569"
   },
   "semantic.highLight.color.action.onPrimary": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "semantic.highLight.color.focus.ring": {
     "$type": "color",
@@ -1672,55 +1795,60 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "semantic.highLight.color.status.danger": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.7215686274509804,
-        0.19607843137254902,
-        0.2196078431372549
+        0.44,
+        0.12,
+        23
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#893132"
   },
   "semantic.highLight.color.status.success": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.1803921568627451,
-        0.4196078431372549,
-        0.3137254901960784
+        0.44,
+        0.12,
+        140
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#28621A"
   },
   "semantic.highLight.color.status.warning": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.5607843137254902,
-        0.30980392156862746,
-        0.0
+        0.44,
+        0.12,
+        59
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#813E00"
   },
   "semantic.highLight.color.status.info": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.1843137254901961,
-        0.3607843137254902,
-        0.5254901960784314
+        0.44,
+        0.12,
+        248
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#005591"
   },
   "semantic.highLight.color.status.onDanger": {
     "$type": "color",
@@ -1732,7 +1860,8 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "semantic.highLight.color.selection.surface": {
     "$type": "color",
@@ -1744,7 +1873,8 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "semantic.highLight.color.selection.foreground": {
     "$type": "color",
@@ -1756,7 +1886,8 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "semantic.highLight.color.depth.key": {
     "$type": "color",
@@ -1768,7 +1899,8 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "semantic.highLight.dimension.control.height": {
     "$type": "dimension",
@@ -1885,19 +2017,8 @@
         0.0
       ],
       "alpha": 1
-    }
-  },
-  "semantic.highDark.color.bg.surface": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "semantic.highDark.color.bg.raised": {
     "$type": "color",
@@ -1909,7 +2030,21 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
+  },
+  "semantic.highDark.color.bg.inset": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "alpha": 1
+    },
+    "$hex": "#000000"
   },
   "semantic.highDark.color.bg.display": {
     "$type": "color",
@@ -1921,9 +2056,10 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
-  "semantic.highDark.color.bg.chrome": {
+  "semantic.highDark.color.state.hover": {
     "$type": "color",
     "$value": {
       "colorSpace": "srgb",
@@ -1933,7 +2069,8 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "semantic.highDark.color.text.primary": {
     "$type": "color",
@@ -1945,7 +2082,8 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "semantic.highDark.color.text.secondary": {
     "$type": "color",
@@ -1957,19 +2095,21 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "semantic.highDark.color.text.inverse": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9490196078431372,
-        0.9568627450980393,
-        0.9450980392156862
+        0.965,
+        0.0035,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F1F4F3"
   },
   "semantic.highDark.color.border.subtle": {
     "$type": "color",
@@ -1981,7 +2121,8 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "semantic.highDark.color.border.control": {
     "$type": "color",
@@ -1993,43 +2134,47 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "semantic.highDark.color.action.primary": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9137254901960784,
-        0.8117647058823529,
-        0.2823529411764706
+        0.853,
+        0.1517,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#D1D856"
   },
   "semantic.highDark.color.action.primaryHover": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9607843137254902,
-        0.8627450980392157,
-        0.36470588235294116
+        0.892,
+        0.1471,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#DEE569"
   },
   "semantic.highDark.color.action.onPrimary": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "semantic.highDark.color.focus.ring": {
     "$type": "color",
@@ -2041,55 +2186,60 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "semantic.highDark.color.status.danger": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        1.0,
-        0.5215686274509804,
-        0.5411764705882353
+        0.84,
+        0.1,
+        23
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFB1AC"
   },
   "semantic.highDark.color.status.success": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.5529411764705883,
-        0.8235294117647058,
-        0.6705882352941176
+        0.84,
+        0.1,
+        140
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#A8DB9D"
   },
   "semantic.highDark.color.status.warning": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9411764705882353,
-        0.6666666666666666,
-        0.3843137254901961
+        0.84,
+        0.1,
+        59
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FCBB88"
   },
   "semantic.highDark.color.status.info": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.5843137254901961,
-        0.7372549019607844,
-        0.8862745098039215
+        0.84,
+        0.1,
+        248
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#96D1FF"
   },
   "semantic.highDark.color.status.onDanger": {
     "$type": "color",
@@ -2101,7 +2251,8 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "semantic.highDark.color.selection.surface": {
     "$type": "color",
@@ -2113,7 +2264,8 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "semantic.highDark.color.selection.foreground": {
     "$type": "color",
@@ -2125,7 +2277,8 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "semantic.highDark.color.depth.key": {
     "$type": "color",
@@ -2137,7 +2290,8 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "semantic.highDark.dimension.control.height": {
     "$type": "dimension",
@@ -2247,62 +2401,67 @@
   "component.light.button.primary.background": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9137254901960784,
-        0.8117647058823529,
-        0.2823529411764706
+        0.853,
+        0.1517,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#D1D856"
   },
   "component.light.button.primary.foreground": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "component.light.button.secondary.background": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9803921568627451,
-        0.9803921568627451,
-        0.9725490196078431
+        0.982,
+        0.0034,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F7FAF8"
   },
   "component.light.button.secondary.foreground": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "component.light.button.danger.background": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.7215686274509804,
-        0.19607843137254902,
-        0.2196078431372549
+        0.5,
+        0.12,
+        23
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#9C4342"
   },
   "component.light.button.danger.foreground": {
     "$type": "color",
@@ -2314,7 +2473,8 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "component.light.button.height": {
     "$type": "dimension",
@@ -2376,38 +2536,41 @@
   "component.light.input.background": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9803921568627451,
-        0.9803921568627451,
-        0.9725490196078431
+        0.982,
+        0.0034,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F7FAF8"
   },
   "component.light.input.foreground": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "component.light.input.border": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.4392156862745098,
-        0.4745098039215686,
-        0.4549019607843137
+        0.585,
+        0.007,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#787D7A"
   },
   "component.light.input.height": {
     "$type": "dimension",
@@ -2437,101 +2600,83 @@
       "unit": "px"
     }
   },
-  "component.light.surface.background": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.8980392156862745,
-        0.9019607843137255,
-        0.8901960784313725
-      ],
-      "alpha": 1
-    }
-  },
-  "component.light.surface.border": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.7686274509803922,
-        0.788235294117647,
-        0.7725490196078432
-      ],
-      "alpha": 1
-    }
-  },
   "component.dark.button.primary.background": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9137254901960784,
-        0.8117647058823529,
-        0.2823529411764706
+        0.853,
+        0.1517,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#D1D856"
   },
   "component.dark.button.primary.foreground": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "component.dark.button.secondary.background": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.20784313725490197,
-        0.22745098039215686,
-        0.24313725490196078
+        0.33,
+        0.0043,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#343635"
   },
   "component.dark.button.secondary.foreground": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9490196078431372,
-        0.9568627450980393,
-        0.9450980392156862
+        0.965,
+        0.0035,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F1F4F3"
   },
   "component.dark.button.danger.background": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        1.0,
-        0.5215686274509804,
-        0.5411764705882353
+        0.78,
+        0.11,
+        23
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F69B96"
   },
   "component.dark.button.danger.foreground": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "component.dark.button.height": {
     "$type": "dimension",
@@ -2593,38 +2738,41 @@
   "component.dark.input.background": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.20784313725490197,
-        0.22745098039215686,
-        0.24313725490196078
+        0.33,
+        0.0043,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#343635"
   },
   "component.dark.input.foreground": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9490196078431372,
-        0.9568627450980393,
-        0.9450980392156862
+        0.965,
+        0.0035,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F1F4F3"
   },
   "component.dark.input.border": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.5411764705882353,
-        0.5843137254901961,
-        0.6039215686274509
+        0.64,
+        0.0069,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#898D8B"
   },
   "component.dark.input.height": {
     "$type": "dimension",
@@ -2654,53 +2802,31 @@
       "unit": "px"
     }
   },
-  "component.dark.surface.background": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.1411764705882353,
-        0.15294117647058825,
-        0.16470588235294117
-      ],
-      "alpha": 1
-    }
-  },
-  "component.dark.surface.border": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.3333333333333333,
-        0.36470588235294116,
-        0.3843137254901961
-      ],
-      "alpha": 1
-    }
-  },
   "component.highLight.button.primary.background": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9137254901960784,
-        0.8117647058823529,
-        0.2823529411764706
+        0.853,
+        0.1517,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#D1D856"
   },
   "component.highLight.button.primary.foreground": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "component.highLight.button.secondary.background": {
     "$type": "color",
@@ -2712,7 +2838,8 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "component.highLight.button.secondary.foreground": {
     "$type": "color",
@@ -2724,19 +2851,21 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "component.highLight.button.danger.background": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.7215686274509804,
-        0.19607843137254902,
-        0.2196078431372549
+        0.44,
+        0.12,
+        23
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#893132"
   },
   "component.highLight.button.danger.foreground": {
     "$type": "color",
@@ -2748,7 +2877,8 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "component.highLight.button.height": {
     "$type": "dimension",
@@ -2817,7 +2947,8 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "component.highLight.input.foreground": {
     "$type": "color",
@@ -2829,7 +2960,8 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "component.highLight.input.border": {
     "$type": "color",
@@ -2841,7 +2973,8 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "component.highLight.input.height": {
     "$type": "dimension",
@@ -2871,53 +3004,31 @@
       "unit": "px"
     }
   },
-  "component.highLight.surface.background": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "alpha": 1
-    }
-  },
-  "component.highLight.surface.border": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "alpha": 1
-    }
-  },
   "component.highDark.button.primary.background": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9137254901960784,
-        0.8117647058823529,
-        0.2823529411764706
+        0.853,
+        0.1517,
+        112
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#D1D856"
   },
   "component.highDark.button.primary.foreground": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "component.highDark.button.secondary.background": {
     "$type": "color",
@@ -2929,7 +3040,8 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "component.highDark.button.secondary.foreground": {
     "$type": "color",
@@ -2941,31 +3053,34 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "component.highDark.button.danger.background": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        1.0,
-        0.5215686274509804,
-        0.5411764705882353
+        0.84,
+        0.1,
+        23
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFB1AC"
   },
   "component.highDark.button.danger.foreground": {
     "$type": "color",
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.0,
+        0.0,
+        0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "component.highDark.button.height": {
     "$type": "dimension",
@@ -3034,7 +3149,8 @@
         0.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#000000"
   },
   "component.highDark.input.foreground": {
     "$type": "color",
@@ -3046,7 +3162,8 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "component.highDark.input.border": {
     "$type": "color",
@@ -3058,7 +3175,8 @@
         1.0
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#FFFFFF"
   },
   "component.highDark.input.height": {
     "$type": "dimension",
@@ -3086,30 +3204,6 @@
     "$value": {
       "value": 8,
       "unit": "px"
-    }
-  },
-  "component.highDark.surface.background": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "alpha": 1
-    }
-  },
-  "component.highDark.surface.border": {
-    "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "alpha": 1
     }
   },
   "density.standard.controlHeight": {
@@ -3258,31 +3352,34 @@
         0.36470588235294116
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#59615D"
   },
   "perforation.color.light.active": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.12549019607843137,
-        0.1411764705882353,
-        0.14901960784313725
+        0.265,
+        0.0037,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#242625"
   },
   "perforation.color.light.rim": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.4392156862745098,
-        0.4745098039215686,
-        0.4549019607843137
+        0.585,
+        0.007,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#787D7A"
   },
   "perforation.color.dark.default": {
     "$type": "color",
@@ -3294,31 +3391,34 @@
         0.047058823529411764
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#090B0C"
   },
   "perforation.color.dark.active": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.9490196078431372,
-        0.9568627450980393,
-        0.9450980392156862
+        0.965,
+        0.0035,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#F1F4F3"
   },
   "perforation.color.dark.rim": {
     "$type": "color",
     "$value": {
-      "colorSpace": "srgb",
+      "colorSpace": "oklch",
       "components": [
-        0.5411764705882353,
-        0.5843137254901961,
-        0.6039215686274509
+        0.64,
+        0.0069,
+        160
       ],
       "alpha": 1
-    }
+    },
+    "$hex": "#898D8B"
   },
   "perforation.grip.hole": {
     "$type": "dimension",

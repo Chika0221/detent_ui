@@ -78,9 +78,8 @@ class _DetentButtonState extends State<DetentButton> {
     final bg = switch (widget.variant) {
       DetentButtonVariant.primary => hovered ? t.accentHover : t.accent,
       DetentButtonVariant.danger => t.danger,
-      DetentButtonVariant.quiet =>
-        hovered ? t.surface : DetentColors.transparent,
-      DetentButtonVariant.secondary => hovered ? t.surface : t.raised,
+      DetentButtonVariant.quiet => hovered ? t.hover : DetentColors.transparent,
+      DetentButtonVariant.secondary => hovered ? t.hover : t.raised,
     };
     final fg = widget.variant == DetentButtonVariant.primary
         ? t.accentInk
@@ -571,7 +570,7 @@ class _DetentSegmentedControlState<T> extends State<DetentSegmentedControl<T>> {
       opacity: w.onChanged == null ? .45 : 1,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: t.surface,
+          color: t.inset,
           borderRadius: BorderRadius.circular(DetentRadius.menu),
         ),
         child: Padding(
