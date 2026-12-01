@@ -1,0 +1,201 @@
+import 'package:detent_ui/detent_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+// Run from the package root as well as the standalone example.
+// ignore: avoid_relative_lib_imports
+import '../lib/patterns/destructive_pattern.dart';
+// ignore: avoid_relative_lib_imports
+import '../lib/patterns/master_detail_pattern.dart';
+// ignore: avoid_relative_lib_imports
+import '../lib/patterns/settings_pattern.dart';
+// ignore: avoid_relative_lib_imports
+import '../lib/patterns/task_pattern.dart';
+import 'fonts.dart';
+
+void main() {
+  setUpAll(loadGalleryFonts);
+
+  Future<void> show(WidgetTester t, Widget page, {double width = 1440}) async {
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = Size(width, 1000);
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    await t.pumpWidget(
+      DetentApp(
+        motion: DetentMotion.reduced,
+        home: DetentBox(
+          body: SingleChildScrollView(
+            child: Padding(padding: const EdgeInsets.all(24), child: page),
+          ),
+        ),
+      ),
+    );
+    await t.pump(const Duration(milliseconds: 200));
+  }
+
+  String dots(WidgetTester t) =>
+      t.widget<DetentDotMatrix>(find.byType(DetentDotMatrix).last).text;
+
+  testWidgets('master–detail keeps each material and commits for comparison', (
+    t,
+  ) async {
+    await show(t, const MasterDetailPattern());
+    expect(dots(t), '64%');
+    await t.tap(find.widgetWithText(DetentTile, '波形'));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(dots(t), '50%');
+    await t.tap(find.widgetWithText(DetentTile, '同心円'));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(dots(t), '64%');
+    await t.tap(find.text('確定値'));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.bySemanticsLabel('同心円、確定値、密度 50パーセント'), findsOneWidget);
+    await t.tap(find.text('調整を確定'));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.bySemanticsLabel('同心円、確定値、密度 64パーセント'), findsOneWidget);
+    expect(
+      t
+          .widget<DetentButton>(find.widgetWithText(DetentButton, '調整を確定'))
+          .onPressed,
+      isNull,
+    );
+    await t.pump(const Duration(seconds: 6)); // Let the toast time out.
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('master–detail tells empty, filtered-empty and error apart', (
+    t,
+  ) async {
+    await show(t, const MasterDetailPattern());
+    await t.enterText(
+      find.descendant(
+        of: find.byType(DetentSearchField),
+        matching: find.byType(EditableText),
+      ),
+      '星',
+    );
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.text('一致する素材がありません'), findsOneWidget);
+    await t.tap(find.text('検索を消す'));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.text('一致する素材がありません'), findsNothing);
+    await t.tap(find.text('空'));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.text('まだ素材がありません'), findsOneWidget);
+    await t.tap(find.text('エラー'));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.text('素材を読み込めませんでした'), findsOneWidget);
+    await t.tap(find.text('再試行'));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(dots(t), '64%');
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('master–detail fits narrow widths with large text', (t) async {
+    for (final width in [390.0, 1024.0]) {
+      t.view.devicePixelRatio = 1;
+      t.view.physicalSize = Size(width, 1000);
+      addTearDown(t.view.resetPhysicalSize);
+      await t.pumpWidget(
+        DetentApp(
+          home: MediaQuery(
+            data: MediaQueryData(
+              textScaler: const TextScaler.linear(2),
+              size: Size(width, 1000),
+            ),
+            child: const DetentBox(
+              body: SingleChildScrollView(child: MasterDetailPattern()),
+            ),
+          ),
+        ),
+      );
+      await t.pump(const Duration(milliseconds: 200));
+      expect(t.takeException(), isNull, reason: 'width=$width');
+    }
+  });
+
+  testWidgets('settings form points at the first error and keeps input', (
+    t,
+  ) async {
+    await show(t, const SettingsPattern());
+    final save = find.widgetWithText(DetentButton, '保存');
+    expect(t.widget<DetentButton>(save).onPressed, isNull);
+    final field = find.descendant(
+      of: find.byType(DetentTextField).first,
+      matching: find.byType(EditableText),
+    );
+    await t.enterText(field, '');
+    await t.pump(const Duration(milliseconds: 200));
+    await t.tap(save);
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.text('名前を入力してください'), findsOneWidget);
+    expect(t.widget<EditableText>(field).focusNode.hasFocus, isTrue);
+    await t.enterText(field, 'mixdown');
+    await t.tap(save);
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.text('名前を入力してください'), findsNothing);
+    expect(find.text('変更はすべて保存済みです'), findsOneWidget);
+    await t.pump(const Duration(seconds: 6));
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('a long task runs, can be cancelled, and reports failure', (
+    t,
+  ) async {
+    await show(t, const TaskPattern());
+    await t.tap(find.widgetWithText(DetentButton, '書き出す'));
+    await t.pump();
+    expect(find.text('master_v2 の書き出し（準備中）'), findsOneWidget);
+    await t.pump(const Duration(milliseconds: 900));
+    await t.pump(const Duration(milliseconds: 240 * 3));
+    expect(find.text('3 / 25 files'), findsOneWidget);
+    await t.tap(find.text('取り消す').first);
+    await t.pump();
+    expect(find.text('取り消し中'), findsOneWidget);
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.text('取り消しました'), findsOneWidget);
+
+    // Only the 40px box takes the tap, not the label.
+    await t.tapAt(
+      t.getTopLeft(find.byType(DetentCheckbox)) + const Offset(20, 20),
+    );
+    await t.pump();
+    await t.tap(find.widgetWithText(DetentButton, '書き出す'));
+    await t.pump(const Duration(milliseconds: 900));
+    for (var i = 0; i < 14; i++) {
+      await t.pump(const Duration(milliseconds: 240));
+    }
+    expect(find.text('失敗'), findsOneWidget);
+    expect(find.text('保存先に書き込めませんでした'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('deleting asks with the target, focuses Cancel, and undoes', (
+    t,
+  ) async {
+    await show(t, const DestructivePattern());
+    await t.tap(find.widgetWithText(DetentButton, '2 件を削除'));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('2 件のファイルを削除しますか？'), findsOneWidget);
+    expect(find.text('take_01.wav'), findsWidgets);
+    // Enter on the initial focus cancels instead of deleting.
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('2 件のファイルを削除しますか？'), findsNothing);
+    expect(find.text('5 件'), findsOneWidget);
+
+    await t.tap(find.widgetWithText(DetentButton, '2 件を削除'));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(find.widgetWithText(DetentButton, '削除'));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('3 件'), findsOneWidget);
+    expect(find.text('2 件をゴミ箱に移しました'), findsOneWidget);
+    await t.tap(find.widgetWithText(DetentButton, '元に戻す'));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('5 件'), findsOneWidget);
+    await t.pump(const Duration(seconds: 6));
+    expect(t.takeException(), isNull);
+  });
+}

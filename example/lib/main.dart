@@ -1,19 +1,25 @@
-import 'package:flutter/widgets.dart';
 import 'package:detent_ui/detent_ui.dart';
 import 'package:detent_ui_omarchy/detent_ui_omarchy.dart';
+import 'package:flutter/widgets.dart';
 
+import 'pages.dart';
 import 'performance_probe.dart';
-import 'component_catalog.dart';
 
 void main() => runApp(const DetentGallery());
 
+/// The Detent UI gallery: foundations, components and screen patterns, one
+/// page at a time, with the theme axes in the toolbar.
 class DetentGallery extends StatefulWidget {
-  const DetentGallery({super.key});
+  const DetentGallery({super.key, this.initialPage = GalleryPage.color});
+
+  final GalleryPage initialPage;
+
   @override
   State<DetentGallery> createState() => _DetentGalleryState();
 }
 
 class _DetentGalleryState extends State<DetentGallery> {
+  late GalleryPage page = widget.initialPage;
   DetentThemeMode mode = DetentThemeMode.light;
   bool high = false, reduced = false;
   DetentDensity density = DetentDensity.standard;
@@ -67,84 +73,100 @@ class _DetentGalleryState extends State<DetentGallery> {
         : 'Omarchy loading…';
   }
 
+  void _open(GalleryPage next) => setState(() => page = next);
+
   @override
-  Widget build(BuildContext context) => DetentApp(
-    title: 'Detent / UI Workshop',
-    themeMode: mode,
-    density: density,
-    motion: reduced ? DetentMotion.reduced : DetentMotion.full,
-    highContrast: high,
-    palette: _omarchyPalette,
-    home: Builder(
-      builder: (context) => DetentAppShell(
-        toolbar: DetentToolbar(
-          children: [
-            const Text(
-              'Detent UI',
-              style: TextStyle(fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(width: 24),
-            DetentToggleButton(
-              label: 'Dark',
-              value: mode == DetentThemeMode.dark,
-              onChanged: _omarchyPalette != null
-                  ? null
-                  : (v) => setState(
-                      () => mode = v
-                          ? DetentThemeMode.dark
-                          : DetentThemeMode.light,
-                    ),
-            ),
-            DetentToggleButton(
-              label: 'High contrast',
-              value: high,
-              onChanged: _omarchyPalette != null
-                  ? null
-                  : (v) => setState(() => high = v),
-            ),
-            DetentToggleButton(
-              label: 'Omarchy',
-              value: _omarchy != null,
-              onChanged: _setOmarchy,
-            ),
-            DetentToggleButton(
-              label: 'Keep Detent accent',
-              value: keepDetentAccent,
-              onChanged: _omarchy == null
-                  ? null
-                  : (v) => setState(() {
-                      keepDetentAccent = v;
-                      _omarchy!.keepDetentAccent = v;
-                    }),
-            ),
-            DetentToggleButton(
-              label: 'Reduced motion',
-              value: reduced,
-              onChanged: (v) => setState(() => reduced = v),
-            ),
-            DetentDropdownMenu(
-              label: density.name,
-              items: [
-                for (final d in DetentDensity.values)
-                  DetentMenuItem(
-                    label: d.name,
-                    onPressed: () => setState(() => density = d),
-                  ),
+  Widget build(BuildContext context) {
+    final synced = _omarchyPalette != null;
+    return DetentApp(
+      title: 'Detent UI Gallery',
+      themeMode: mode,
+      density: density,
+      motion: reduced ? DetentMotion.reduced : DetentMotion.full,
+      highContrast: high,
+      palette: _omarchyPalette,
+      home: LayoutBuilder(
+        builder: (context, box) {
+          final compact = box.maxWidth < 760;
+          return DetentAppShell(
+            toolbar: DetentToolbar(
+              children: [
+                const Text(
+                  'Detent UI',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(width: 16),
+                DetentToggleButton(
+                  label: 'Dark',
+                  icon: FLucideIcons.moon,
+                  value: mode == DetentThemeMode.dark,
+                  onChanged: synced
+                      ? null
+                      : (v) => setState(
+                          () => mode = v
+                              ? DetentThemeMode.dark
+                              : DetentThemeMode.light,
+                        ),
+                ),
+                DetentToggleButton(
+                  label: 'High contrast',
+                  icon: FLucideIcons.contrast,
+                  value: high,
+                  onChanged: synced ? null : (v) => setState(() => high = v),
+                ),
+                DetentToggleButton(
+                  label: 'Reduced motion',
+                  value: reduced,
+                  onChanged: (v) => setState(() => reduced = v),
+                ),
+                DetentToggleButton(
+                  label: 'Omarchy',
+                  value: _omarchy != null,
+                  onChanged: _setOmarchy,
+                ),
+                DetentToggleButton(
+                  label: 'Keep Detent accent',
+                  value: keepDetentAccent,
+                  onChanged: _omarchy == null
+                      ? null
+                      : (v) => setState(() {
+                          keepDetentAccent = v;
+                          _omarchy!.keepDetentAccent = v;
+                        }),
+                ),
+                DetentDropdownMenu(
+                  label: density.name,
+                  items: [
+                    for (final d in DetentDensity.values)
+                      DetentMenuItem(
+                        label: d.name,
+                        checked: d == density,
+                        onPressed: () => setState(() => density = d),
+                      ),
+                  ],
+                ),
               ],
             ),
-          ],
-        ),
-        body: const GalleryBody(),
-        statusBar: DetentStatusBar(
-          children: [
-            const Text('Detent Design System'),
-            const Spacer(),
-            Text(_omarchyStatus),
-            const SizedBox(width: 16),
-            const Text('0.9'),
-          ],
-        ),
+            navigation: compact
+                ? null
+                : GalleryNavigation(page: page, onChanged: _open),
+            body: GalleryBody(page: page, onChanged: _open, compact: compact),
+            statusBar: DetentStatusBar(
+              children: [
+                Expanded(
+                  child: Text(
+                    '${page.part.title} / ${page.title}',
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Text(_omarchyStatus),
+                const SizedBox(width: 16),
+                const Text('0.9.0'),
+              ],
+            ),
+          );
+        },
       ),
-    ),
-  );
+    );
+  }
 }
