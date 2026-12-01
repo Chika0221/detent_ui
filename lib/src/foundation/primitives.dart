@@ -13,18 +13,31 @@ export 'package:flutter/widgets.dart';
 export 'theme.dart';
 export 'tokens.g.dart';
 
+/// A filled plate: `bg.raised` by default, with an 8px corner.
+///
+/// Floating plates (menus, popovers, dialogs, toasts) use it with a 1px
+/// `border.control` outline and no shadow (DESIGN_SYSTEM.md §5.11, P0).
 class DetentSurface extends StatelessWidget {
   const DetentSurface({
     super.key,
     this.color,
     this.shape,
     this.borderRadius,
+    @Deprecated(
+      'Floating plates have no shadow (DESIGN_SYSTEM.md §5.11), so '
+      'elevation has no effect. Give the plate a border.control outline '
+      'through shape instead.',
+    )
     this.elevation = 0,
     required this.child,
   });
   final Color? color;
   final ShapeBorder? shape;
   final BorderRadius? borderRadius;
+  @Deprecated(
+    'Floating plates have no shadow (DESIGN_SYSTEM.md §5.11), so elevation '
+    'has no effect.',
+  )
   final double elevation;
   final Widget child;
   @override
@@ -37,15 +50,6 @@ class DetentSurface extends StatelessWidget {
             borderRadius:
                 borderRadius ?? BorderRadius.circular(DetentRadius.menu),
           ),
-      shadows: elevation == 0
-          ? null
-          : [
-              BoxShadow(
-                color: DetentColors.black.withValues(alpha: .15),
-                blurRadius: elevation * 3,
-                offset: Offset(0, elevation),
-              ),
-            ],
     ),
     child: child,
   );
@@ -541,7 +545,6 @@ class _DetentPopupAnchorState extends State<DetentPopupAnchor>
                           data: t,
                           child: DetentSurface(
                             color: widget.surfaceColor ?? t.raised,
-                            elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(
                                 widget.radius,

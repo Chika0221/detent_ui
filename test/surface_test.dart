@@ -159,4 +159,83 @@ void main() {
       findsNothing,
     );
   });
+  testWidgets('menu bar is an unfilled window region ruled below', (t) async {
+    await t.pumpWidget(
+      host(
+        const Column(
+          children: [
+            DetentMenuBar(menus: [DetentMenuItem(label: 'ファイル')]),
+          ],
+        ),
+      ),
+    );
+    final theme = DetentTheme.of(t.element(find.byType(DetentMenuBar)));
+    final d = decorationOf(t, find.byType(DetentMenuBar));
+    expect(d.color, isNull);
+    expect(d.borderRadius, isNull);
+    final border = d.border! as Border;
+    expect(border.bottom.color, theme.border);
+    expect(border.top, BorderSide.none);
+    expect(
+      t.getSize(find.byType(DetentMenuBar)).width,
+      t.getSize(find.byType(DetentBox)).width,
+    );
+  });
+
+  testWidgets('surface draws no shadow, even with the deprecated elevation', (
+    t,
+  ) async {
+    await t.pumpWidget(
+      host(
+        const Center(
+          // ignore: deprecated_member_use_from_same_package
+          child: DetentSurface(elevation: 4, child: Text('板')),
+        ),
+      ),
+    );
+    final box = t.widget<DecoratedBox>(
+      find
+          .descendant(
+            of: find.byType(DetentSurface),
+            matching: find.byType(DecoratedBox),
+          )
+          .first,
+    );
+    expect((box.decoration as ShapeDecoration).shadows, isNull);
+  });
+
+  testWidgets('text context menu is an outlined plate without a shadow', (
+    t,
+  ) async {
+    final controller = TextEditingController(text: 'alpha beta');
+    addTearDown(controller.dispose);
+    await t.pumpWidget(
+      host(
+        Center(
+          child: SizedBox(
+            width: 320,
+            child: DetentTextField(controller: controller),
+          ),
+        ),
+      ),
+    );
+    final field = find.byType(EditableText);
+    await t.tapAt(t.getTopLeft(field) + const Offset(16, 10));
+    await t.pump(const Duration(milliseconds: 40));
+    await t.tapAt(t.getTopLeft(field) + const Offset(16, 10));
+    await t.pumpAndSettle();
+    final state = t.state<EditableTextState>(field);
+    expect(state.showToolbar(), true);
+    await t.pumpAndSettle();
+    final menu = t.widget<DetentSurface>(
+      find
+          .ancestor(of: find.text('コピー'), matching: find.byType(DetentSurface))
+          .first,
+    );
+    final theme = DetentTheme.of(t.element(find.text('コピー')));
+    final shape = menu.shape! as RoundedRectangleBorder;
+    expect(shape.side.color, theme.controlBorder);
+    expect(shape.borderRadius, BorderRadius.circular(DetentRadius.menu));
+    state.hideToolbar();
+  });
 }
