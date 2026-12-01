@@ -864,16 +864,16 @@ class _GalleryBodyState extends State<GalleryBody> {
             card(
               39,
               'DotMatrix',
-              Container(
-                width: double.infinity,
-                height: 96,
-                alignment: Alignment.centerLeft,
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: DetentTheme.of(context).display,
-                  borderRadius: BorderRadius.circular(9),
+              DetentDisplayWindow(
+                constraints: const BoxConstraints.tightFor(
+                  width: double.infinity,
+                  height: 96,
                 ),
-                child: DetentDotMatrix(text: '${value.round()}%'),
+                padding: const EdgeInsets.all(16),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: DetentDotMatrix(text: '${value.round()}%'),
+                ),
               ),
             ),
             card(40, 'Meter', DetentMeter(value: value)),

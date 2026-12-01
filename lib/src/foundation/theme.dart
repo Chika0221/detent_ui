@@ -186,10 +186,14 @@ class DetentThemeData {
           ? (dark ? 'highDark' : 'highLight')
           : (dark ? 'dark' : 'light')]![role]!;
   Color get canvas => _color('bg.canvas');
-  Color get chrome => _color('bg.chrome');
   Color get selectionSurface => _color('selection.surface');
   Color get selectionForeground => _color('selection.foreground');
-  Color get surface => _color('bg.surface');
+
+  /// `bg.inset`: a recessed ground, such as the SegmentedControl board.
+  Color get inset => _color('bg.inset');
+
+  /// `state.hover`: hover and the transient keyboard highlight.
+  Color get hover => _color('state.hover');
   Color get raised => _color('bg.raised');
   Color get display => _color('bg.display');
   Color get ink => _color('text.primary');
@@ -367,11 +371,11 @@ class DetentFocusRing extends StatelessWidget {
 const detentPalettes = <String, Map<String, Color>>{
   'light': {
     'bg.canvas': DetentTokens.semantic_light_color_bg_canvas,
-    'bg.chrome': DetentTokens.semantic_light_color_bg_chrome,
     'selection.surface': DetentTokens.semantic_light_color_selection_surface,
     'selection.foreground':
         DetentTokens.semantic_light_color_selection_foreground,
-    'bg.surface': DetentTokens.semantic_light_color_bg_surface,
+    'bg.inset': DetentTokens.semantic_light_color_bg_inset,
+    'state.hover': DetentTokens.semantic_light_color_state_hover,
     'bg.raised': DetentTokens.semantic_light_color_bg_raised,
     'bg.display': DetentTokens.semantic_light_color_bg_display,
     'text.primary': DetentTokens.semantic_light_color_text_primary,
@@ -392,11 +396,11 @@ const detentPalettes = <String, Map<String, Color>>{
   },
   'dark': {
     'bg.canvas': DetentTokens.semantic_dark_color_bg_canvas,
-    'bg.chrome': DetentTokens.semantic_dark_color_bg_chrome,
     'selection.surface': DetentTokens.semantic_dark_color_selection_surface,
     'selection.foreground':
         DetentTokens.semantic_dark_color_selection_foreground,
-    'bg.surface': DetentTokens.semantic_dark_color_bg_surface,
+    'bg.inset': DetentTokens.semantic_dark_color_bg_inset,
+    'state.hover': DetentTokens.semantic_dark_color_state_hover,
     'bg.raised': DetentTokens.semantic_dark_color_bg_raised,
     'bg.display': DetentTokens.semantic_dark_color_bg_display,
     'text.primary': DetentTokens.semantic_dark_color_text_primary,
@@ -416,12 +420,12 @@ const detentPalettes = <String, Map<String, Color>>{
   },
   'highLight': {
     'bg.canvas': DetentTokens.semantic_highLight_color_bg_canvas,
-    'bg.chrome': DetentTokens.semantic_highLight_color_bg_chrome,
     'selection.surface':
         DetentTokens.semantic_highLight_color_selection_surface,
     'selection.foreground':
         DetentTokens.semantic_highLight_color_selection_foreground,
-    'bg.surface': DetentTokens.semantic_highLight_color_bg_surface,
+    'bg.inset': DetentTokens.semantic_highLight_color_bg_inset,
+    'state.hover': DetentTokens.semantic_highLight_color_state_hover,
     'bg.raised': DetentTokens.semantic_highLight_color_bg_raised,
     'bg.display': DetentTokens.semantic_highLight_color_bg_display,
     'text.primary': DetentTokens.semantic_highLight_color_text_primary,
@@ -442,11 +446,11 @@ const detentPalettes = <String, Map<String, Color>>{
   },
   'highDark': {
     'bg.canvas': DetentTokens.semantic_highDark_color_bg_canvas,
-    'bg.chrome': DetentTokens.semantic_highDark_color_bg_chrome,
     'selection.surface': DetentTokens.semantic_highDark_color_selection_surface,
     'selection.foreground':
         DetentTokens.semantic_highDark_color_selection_foreground,
-    'bg.surface': DetentTokens.semantic_highDark_color_bg_surface,
+    'bg.inset': DetentTokens.semantic_highDark_color_bg_inset,
+    'state.hover': DetentTokens.semantic_highDark_color_state_hover,
     'bg.raised': DetentTokens.semantic_highDark_color_bg_raised,
     'bg.display': DetentTokens.semantic_highDark_color_bg_display,
     'text.primary': DetentTokens.semantic_highDark_color_text_primary,

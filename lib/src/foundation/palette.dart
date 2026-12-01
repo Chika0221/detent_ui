@@ -13,8 +13,8 @@ class DetentPalette {
   const DetentPalette({
     required this.brightness,
     required this.canvas,
-    required this.chrome,
-    required this.surface,
+    required this.inset,
+    required this.hover,
     required this.raised,
     required this.display,
     required this.ink,
@@ -42,8 +42,8 @@ class DetentPalette {
   ) => DetentPalette(
     brightness: brightness,
     canvas: roles['bg.canvas']!,
-    chrome: roles['bg.chrome']!,
-    surface: roles['bg.surface']!,
+    inset: roles['bg.inset']!,
+    hover: roles['state.hover']!,
     raised: roles['bg.raised']!,
     display: roles['bg.display']!,
     ink: roles['text.primary']!,
@@ -83,8 +83,8 @@ class DetentPalette {
 
   final Brightness brightness;
   final Color canvas,
-      chrome,
-      surface,
+      inset,
+      hover,
       raised,
       display,
       ink,
@@ -108,8 +108,8 @@ class DetentPalette {
   /// Looks up a color by semantic role name; null for unknown roles.
   Color? role(String role) => switch (role) {
     'bg.canvas' => canvas,
-    'bg.chrome' => chrome,
-    'bg.surface' => surface,
+    'bg.inset' => inset,
+    'state.hover' => hover,
     'bg.raised' => raised,
     'bg.display' => display,
     'text.primary' => ink,
@@ -134,8 +134,8 @@ class DetentPalette {
   List<Object?> get _props => [
     brightness,
     canvas,
-    chrome,
-    surface,
+    inset,
+    hover,
     raised,
     display,
     ink,

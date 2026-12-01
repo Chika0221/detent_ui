@@ -127,6 +127,18 @@ Select はホストが値を管理する選択専用、ComboBox は文字入力�
 - `DetentPanel` は塗りをやめ、`DetentFrame` に見出しと足元を付けたものになりました。`inset` は効果がなくなったため非推奨です。
 - 窓の領域を塗らなくなりました。AppShell の navigation・inspector、`DetentToolbar`、`DetentStatusBar`、`DetentNavigationRail` は作業面と同じ `canvas` の上に置き、作業面に向いた一辺だけに罫線を引きます（navigation は右、inspector は左、Toolbar は下、StatusBar は上）。navigation と inspector の罫線は AppShell が引くので、中に置く内容で縁を描かないでください。
 - 浮く板（メニュー・Toast・Dialog など）、表示窓（Meter など）、状態の面（InlineAlert など）は今までどおり塗ります。
+- 浮く板は影を付けず、`raised` の塗りと `border.control` の輪郭だけで描きます。入力欄の右クリックメニューもこの形にそろえました。`DetentSurface.elevation` は効果がなくなったため非推奨です。
+- `DetentMenuBar` は窓の領域として塗りと角丸の枠をやめ、窓の幅に広げて下辺の罫線だけにしました。
+
+色の仕組みを作り直しました（`DESIGN_SYSTEM.md` §5.12）。互換のない変更です。
+
+- グレーは緑（H 160）の一本のスケール `primitive.color.neutral.0`〜`1000` になりました。正本はOKLCHで、`tool/generate_tokens.py` がsRGBに変換します。`python3 tool/validate_tokens.py` でコントラストを確かめられます。
+- 背景の役割を `bg.canvas`・`bg.raised`・`bg.inset`・`bg.display` と `state.hover` にしました。`bg.surface` と `bg.chrome` は廃止です。
+  - `DetentThemeData.surface` / `.chrome` と `DetentPalette.surface` / `.chrome` はなくなりました。hover や強調には `hover`、凹んだ地には `inset` を使ってください。
+  - `DetentPalette.fromRoles` の役割名も `bg.inset`・`state.hover` に変わりました。
+- 主要操作の黄色を H 112 の少し緑の見える黄色にしました。状態色は明るさと彩度をそろえ、success を黄緑寄りにずらしました。
+- 表示窓の部品 `DetentDisplayWindow` を追加しました。Meter と TaskStatus はこれを使い、角丸6で内側の上辺の影と下辺の縁で凹んで見えます。Tooltip には輪郭が付きました。
+- `detent_ui_omarchy` も新しい役割に合わせました。デスクトップテーマの `lighter_background` を `inset` と `hover` に使い、`dark_background` は使わなくなりました。
 
 ```dart
 const DetentFrame(child: Text('サンプリング条件'));
@@ -155,7 +167,7 @@ const DetentPanel(header: Text('表示設定'), child: Text('即時に反映さ�
 ## 実装内容
 
 - 全48 Widget: controls / inputs / navigation / layout / data / feedback。
-- 正本JSONから生成した365トークン。4色テーマ、3密度、OSに追従するreduced motion。
+- 正本JSONから生成した359トークン（色はOKLCHの正本からsRGBへ変換）。4色テーマ、3密度、OSに追従するreduced motion。
 - Manrope、IBM Plex Sans JP（400 / 500 / 600）をライセンスと共に同梱。
 - Lucide 16px。`forui_lucide` はアイコン資産だけを供給し、ForuiのUI部品には依存しません。
 - ボタンの配置領域は標準50px（操作面40＋底面2＋上下フォーカス余白8）。
@@ -209,6 +221,7 @@ Flutterは値・イベント・編集・Focus・Semanticsを管理します。�
 
 ```sh
 python3 tool/generate_tokens.py
+python3 tool/validate_tokens.py
 ```
 
 ## 検証

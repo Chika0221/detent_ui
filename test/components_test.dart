@@ -339,7 +339,7 @@ void main() {
           dark,
         );
         expect(theme.controlHeight, 40);
-        expect(theme.accentInk, const Color(0xFF202426));
+        expect(theme.accentInk, DetentTokens.primitive_color_neutral_850);
       }
     }
   });

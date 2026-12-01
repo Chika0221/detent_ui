@@ -13,18 +13,31 @@ export 'package:flutter/widgets.dart';
 export 'theme.dart';
 export 'tokens.g.dart';
 
+/// A filled plate: `bg.raised` by default, with an 8px corner.
+///
+/// Floating plates (menus, popovers, dialogs, toasts) use it with a 1px
+/// `border.control` outline and no shadow (DESIGN_SYSTEM.md §5.11, P0).
 class DetentSurface extends StatelessWidget {
   const DetentSurface({
     super.key,
     this.color,
     this.shape,
     this.borderRadius,
+    @Deprecated(
+      'Floating plates have no shadow (DESIGN_SYSTEM.md §5.11), so '
+      'elevation has no effect. Give the plate a border.control outline '
+      'through shape instead.',
+    )
     this.elevation = 0,
     required this.child,
   });
   final Color? color;
   final ShapeBorder? shape;
   final BorderRadius? borderRadius;
+  @Deprecated(
+    'Floating plates have no shadow (DESIGN_SYSTEM.md §5.11), so elevation '
+    'has no effect.',
+  )
   final double elevation;
   final Widget child;
   @override
@@ -37,18 +50,72 @@ class DetentSurface extends StatelessWidget {
             borderRadius:
                 borderRadius ?? BorderRadius.circular(DetentRadius.menu),
           ),
-      shadows: elevation == 0
-          ? null
-          : [
-              BoxShadow(
-                color: DetentColors.black.withValues(alpha: .15),
-                blurRadius: elevation * 3,
-                offset: Offset(0, elevation),
-              ),
-            ],
     ),
     child: child,
   );
+}
+
+/// A display window: `bg.display` with a 6px corner, recessed into the
+/// ground by a 2px shade along its inner top edge and a 1px `bg.raised` lip
+/// along its inner bottom edge (DESIGN_SYSTEM.md §5.12).
+///
+/// Readouts such as the Meter and the TaskStatus panel sit in one. High
+/// contrast drops the shading and outlines the window in `border.control`.
+class DetentDisplayWindow extends StatelessWidget {
+  const DetentDisplayWindow({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(8),
+    this.constraints,
+  });
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final BoxConstraints? constraints;
+  @override
+  Widget build(BuildContext context) {
+    final t = DetentTheme.of(context);
+    final radius = BorderRadius.circular(DetentRadius.control);
+    return CustomPaint(
+      foregroundPainter: t.highContrast
+          ? null
+          : _RecessPainter(radius: radius, lip: t.raised),
+      child: Container(
+        constraints: constraints,
+        padding: padding,
+        decoration: BoxDecoration(
+          color: t.display,
+          borderRadius: radius,
+          border: t.highContrast ? Border.all(color: t.controlBorder) : null,
+        ),
+        child: child,
+      ),
+    );
+  }
+}
+
+class _RecessPainter extends CustomPainter {
+  const _RecessPainter({required this.radius, required this.lip});
+  final BorderRadius radius;
+  final Color lip;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    canvas.save();
+    canvas.clipRRect(radius.toRRect(rect));
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, size.width, 2),
+      Paint()..color = DetentColors.black.withValues(alpha: .55),
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(0, size.height - 1, size.width, 1),
+      Paint()..color = lip,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_RecessPainter old) =>
+      old.radius != radius || old.lip != lip;
 }
 
 class DetentBox extends StatelessWidget {
@@ -132,7 +199,7 @@ class _DetentInkState extends State<DetentInk> {
             decoration: BoxDecoration(
               // Hover never hides the selection surface.
               color: hover && !widget.selected
-                  ? widget.hoverColor ?? DetentTheme.of(context).surface
+                  ? widget.hoverColor ?? DetentTheme.of(context).hover
                   : widget.color ?? DetentColors.transparent,
               borderRadius: BorderRadius.circular(DetentRadius.control),
             ),
@@ -289,7 +356,7 @@ class DetentTile extends StatelessWidget {
   /// selection paints no surface.
   ///
   /// Without it, [selected] is a transient highlight (e.g. the active command
-  /// in a palette) filled with [selectedTileColor] or `bg.surface`.
+  /// in a palette) filled with [selectedTileColor] or `state.hover`.
   final bool lamp;
   final EdgeInsetsGeometry contentPadding;
   final double? minTileHeight;
@@ -300,7 +367,7 @@ class DetentTile extends StatelessWidget {
     onTap: enabled ? onTap : null,
     selected: selected,
     color: selected && !lamp
-        ? selectedTileColor ?? DetentTheme.of(context).surface
+        ? selectedTileColor ?? DetentTheme.of(context).hover
         : tileColor,
     hoverColor: hoverColor,
     child: ConstrainedBox(
@@ -541,7 +608,6 @@ class _DetentPopupAnchorState extends State<DetentPopupAnchor>
                           data: t,
                           child: DetentSurface(
                             color: widget.surfaceColor ?? t.raised,
-                            elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(
                                 widget.radius,
@@ -749,7 +815,8 @@ class _DetentHintState extends State<DetentHint> {
   Widget build(BuildContext context) => DetentPopupAnchor(
     controller: controller,
     surfaceColor: DetentTheme.of(context).display,
-    borderColor: DetentColors.transparent,
+    // A floating plate: outlined like the others (DESIGN_SYSTEM.md §5.11).
+    borderColor: DetentTheme.of(context).controlBorder,
     radius: DetentRadius.menu,
     padding: const EdgeInsets.all(8),
     menuChildren: [

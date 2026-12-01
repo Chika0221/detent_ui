@@ -15,6 +15,7 @@ export 'src/feedback/feedback.dart';
 export 'src/foundation/primitives.dart'
     show
         DetentBox,
+        DetentDisplayWindow,
         DetentSurface,
         DetentPlainButton,
         DetentIconAction,

@@ -1,6 +1,6 @@
 {
-  "tokens": 360,
-  "aliases": 138,
+  "tokens": 359,
+  "aliases": 182,
   "unresolvedAliases": 0,
   "cycles": 0,
   "contrastPairs": [
@@ -8,15 +8,7 @@
       "mode": "light",
       "foreground": "text.primary",
       "background": "bg.canvas",
-      "ratio": 14.087,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "light",
-      "foreground": "text.secondary",
-      "background": "bg.surface",
-      "ratio": 4.637,
+      "ratio": 13.825,
       "minimum": 4.5,
       "pass": true
     },
@@ -24,7 +16,47 @@
       "mode": "light",
       "foreground": "text.primary",
       "background": "bg.raised",
-      "ratio": 14.976,
+      "ratio": 14.528,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "text.secondary",
+      "background": "bg.canvas",
+      "ratio": 5.895,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "text.secondary",
+      "background": "bg.raised",
+      "ratio": 6.195,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "text.secondary",
+      "background": "bg.inset",
+      "ratio": 5.182,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "text.secondary",
+      "background": "state.hover",
+      "ratio": 5.182,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "text.inverse",
+      "background": "bg.display",
+      "ratio": 15.832,
       "minimum": 4.5,
       "pass": true
     },
@@ -32,23 +64,47 @@
       "mode": "light",
       "foreground": "action.onPrimary",
       "background": "action.primary",
-      "ratio": 10.049,
+      "ratio": 9.971,
       "minimum": 4.5,
       "pass": true
     },
     {
       "mode": "light",
-      "foreground": "border.control",
-      "background": "bg.raised",
-      "ratio": 4.297,
+      "foreground": "action.primary",
+      "background": "bg.display",
+      "ratio": 11.418,
       "minimum": 3,
       "pass": true
     },
     {
       "mode": "light",
       "foreground": "border.control",
-      "background": "bg.surface",
-      "ratio": 3.584,
+      "background": "bg.canvas",
+      "ratio": 3.783,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "border.control",
+      "background": "bg.raised",
+      "ratio": 3.975,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "border.control",
+      "background": "bg.inset",
+      "ratio": 3.325,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "focus.ring",
+      "background": "bg.canvas",
+      "ratio": 5.895,
       "minimum": 3,
       "pass": true
     },
@@ -56,15 +112,63 @@
       "mode": "light",
       "foreground": "focus.ring",
       "background": "bg.raised",
-      "ratio": 5.559,
+      "ratio": 6.195,
       "minimum": 3,
       "pass": true
     },
     {
       "mode": "light",
       "foreground": "status.danger",
+      "background": "bg.canvas",
+      "ratio": 5.771,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "status.danger",
       "background": "bg.raised",
-      "ratio": 5.658,
+      "ratio": 6.065,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "status.success",
+      "background": "bg.canvas",
+      "ratio": 5.171,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "status.warning",
+      "background": "bg.canvas",
+      "ratio": 5.639,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "status.warning",
+      "background": "bg.raised",
+      "ratio": 5.926,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "status.info",
+      "background": "bg.canvas",
+      "ratio": 5.404,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "foreground": "status.onDanger",
+      "background": "status.danger",
+      "ratio": 6.38,
       "minimum": 4.5,
       "pass": true
     },
@@ -72,15 +176,7 @@
       "mode": "dark",
       "foreground": "text.primary",
       "background": "bg.canvas",
-      "ratio": 16.248,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "dark",
-      "foreground": "text.secondary",
-      "background": "bg.surface",
-      "ratio": 7.289,
+      "ratio": 16.849,
       "minimum": 4.5,
       "pass": true
     },
@@ -88,7 +184,47 @@
       "mode": "dark",
       "foreground": "text.primary",
       "background": "bg.raised",
-      "ratio": 10.397,
+      "ratio": 11.03,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "text.secondary",
+      "background": "bg.canvas",
+      "ratio": 9.655,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "text.secondary",
+      "background": "bg.raised",
+      "ratio": 6.321,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "text.secondary",
+      "background": "bg.inset",
+      "ratio": 7.922,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "text.secondary",
+      "background": "state.hover",
+      "ratio": 7.922,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "text.inverse",
+      "background": "bg.display",
+      "ratio": 17.787,
       "minimum": 4.5,
       "pass": true
     },
@@ -96,23 +232,47 @@
       "mode": "dark",
       "foreground": "action.onPrimary",
       "background": "action.primary",
-      "ratio": 10.049,
+      "ratio": 9.971,
       "minimum": 4.5,
       "pass": true
     },
     {
       "mode": "dark",
-      "foreground": "border.control",
-      "background": "bg.raised",
-      "ratio": 3.749,
+      "foreground": "action.primary",
+      "background": "bg.display",
+      "ratio": 12.828,
       "minimum": 3,
       "pass": true
     },
     {
       "mode": "dark",
       "foreground": "border.control",
-      "background": "bg.surface",
-      "ratio": 4.895,
+      "background": "bg.canvas",
+      "ratio": 5.556,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "border.control",
+      "background": "bg.raised",
+      "ratio": 3.637,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "border.control",
+      "background": "bg.inset",
+      "ratio": 4.558,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "focus.ring",
+      "background": "bg.canvas",
+      "ratio": 11.236,
       "minimum": 3,
       "pass": true
     },
@@ -120,21 +280,85 @@
       "mode": "dark",
       "foreground": "focus.ring",
       "background": "bg.raised",
-      "ratio": 6.962,
+      "ratio": 7.356,
       "minimum": 3,
       "pass": true
     },
     {
       "mode": "dark",
       "foreground": "status.danger",
+      "background": "bg.canvas",
+      "ratio": 8.898,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "status.danger",
       "background": "bg.raised",
-      "ratio": 4.914,
+      "ratio": 5.825,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "status.success",
+      "background": "bg.canvas",
+      "ratio": 9.661,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "status.warning",
+      "background": "bg.canvas",
+      "ratio": 9.069,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "status.warning",
+      "background": "bg.raised",
+      "ratio": 5.937,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "status.info",
+      "background": "bg.canvas",
+      "ratio": 9.378,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "foreground": "status.onDanger",
+      "background": "status.danger",
+      "ratio": 7.301,
       "minimum": 4.5,
       "pass": true
     },
     {
       "mode": "highLight",
       "foreground": "text.primary",
+      "background": "bg.canvas",
+      "ratio": 21.0,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
+      "foreground": "text.primary",
+      "background": "bg.raised",
+      "ratio": 21.0,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
+      "foreground": "text.secondary",
       "background": "bg.canvas",
       "ratio": 21.0,
       "minimum": 4.5,
@@ -143,14 +367,6 @@
     {
       "mode": "highLight",
       "foreground": "text.secondary",
-      "background": "bg.surface",
-      "ratio": 21.0,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "highLight",
-      "foreground": "text.primary",
       "background": "bg.raised",
       "ratio": 21.0,
       "minimum": 4.5,
@@ -158,10 +374,50 @@
     },
     {
       "mode": "highLight",
+      "foreground": "text.secondary",
+      "background": "bg.inset",
+      "ratio": 21.0,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
+      "foreground": "text.secondary",
+      "background": "state.hover",
+      "ratio": 21.0,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
+      "foreground": "text.inverse",
+      "background": "bg.display",
+      "ratio": 15.832,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
       "foreground": "action.onPrimary",
       "background": "action.primary",
-      "ratio": 10.049,
+      "ratio": 9.971,
       "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
+      "foreground": "action.primary",
+      "background": "bg.display",
+      "ratio": 11.418,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
+      "foreground": "border.control",
+      "background": "bg.canvas",
+      "ratio": 21.0,
+      "minimum": 3,
       "pass": true
     },
     {
@@ -175,7 +431,15 @@
     {
       "mode": "highLight",
       "foreground": "border.control",
-      "background": "bg.surface",
+      "background": "bg.inset",
+      "ratio": 21.0,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
+      "foreground": "focus.ring",
+      "background": "bg.canvas",
       "ratio": 21.0,
       "minimum": 3,
       "pass": true
@@ -191,14 +455,78 @@
     {
       "mode": "highLight",
       "foreground": "status.danger",
+      "background": "bg.canvas",
+      "ratio": 8.263,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
+      "foreground": "status.danger",
       "background": "bg.raised",
-      "ratio": 5.913,
+      "ratio": 8.263,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
+      "foreground": "status.success",
+      "background": "bg.canvas",
+      "ratio": 7.404,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
+      "foreground": "status.warning",
+      "background": "bg.canvas",
+      "ratio": 8.047,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
+      "foreground": "status.warning",
+      "background": "bg.raised",
+      "ratio": 8.047,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
+      "foreground": "status.info",
+      "background": "bg.canvas",
+      "ratio": 7.738,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highLight",
+      "foreground": "status.onDanger",
+      "background": "status.danger",
+      "ratio": 8.263,
       "minimum": 4.5,
       "pass": true
     },
     {
       "mode": "highDark",
       "foreground": "text.primary",
+      "background": "bg.canvas",
+      "ratio": 21.0,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highDark",
+      "foreground": "text.primary",
+      "background": "bg.raised",
+      "ratio": 21.0,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highDark",
+      "foreground": "text.secondary",
       "background": "bg.canvas",
       "ratio": 21.0,
       "minimum": 4.5,
@@ -207,14 +535,6 @@
     {
       "mode": "highDark",
       "foreground": "text.secondary",
-      "background": "bg.surface",
-      "ratio": 21.0,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "highDark",
-      "foreground": "text.primary",
       "background": "bg.raised",
       "ratio": 21.0,
       "minimum": 4.5,
@@ -222,10 +542,50 @@
     },
     {
       "mode": "highDark",
+      "foreground": "text.secondary",
+      "background": "bg.inset",
+      "ratio": 21.0,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highDark",
+      "foreground": "text.secondary",
+      "background": "state.hover",
+      "ratio": 21.0,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highDark",
+      "foreground": "text.inverse",
+      "background": "bg.display",
+      "ratio": 18.997,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highDark",
       "foreground": "action.onPrimary",
       "background": "action.primary",
-      "ratio": 10.049,
+      "ratio": 9.971,
       "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highDark",
+      "foreground": "action.primary",
+      "background": "bg.display",
+      "ratio": 13.701,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "mode": "highDark",
+      "foreground": "border.control",
+      "background": "bg.canvas",
+      "ratio": 21.0,
+      "minimum": 3,
       "pass": true
     },
     {
@@ -239,7 +599,15 @@
     {
       "mode": "highDark",
       "foreground": "border.control",
-      "background": "bg.surface",
+      "background": "bg.inset",
+      "ratio": 21.0,
+      "minimum": 3,
+      "pass": true
+    },
+    {
+      "mode": "highDark",
+      "foreground": "focus.ring",
+      "background": "bg.canvas",
       "ratio": 21.0,
       "minimum": 3,
       "pass": true
@@ -255,152 +623,24 @@
     {
       "mode": "highDark",
       "foreground": "status.danger",
+      "background": "bg.canvas",
+      "ratio": 12.121,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "mode": "highDark",
+      "foreground": "status.danger",
       "background": "bg.raised",
-      "ratio": 8.974,
+      "ratio": 12.121,
       "minimum": 4.5,
       "pass": true
     },
     {
-      "mode": "light",
-      "foreground": "status.warning",
+      "mode": "highDark",
+      "foreground": "status.success",
       "background": "bg.canvas",
-      "ratio": 5.234,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "light",
-      "foreground": "status.warning",
-      "background": "bg.surface",
-      "ratio": 4.641,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "light",
-      "foreground": "status.warning",
-      "background": "bg.raised",
-      "ratio": 5.564,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "light",
-      "foreground": "status.info",
-      "background": "bg.canvas",
-      "ratio": 6.309,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "light",
-      "foreground": "status.info",
-      "background": "bg.surface",
-      "ratio": 5.594,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "light",
-      "foreground": "status.onDanger",
-      "background": "status.danger",
-      "ratio": 5.913,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "dark",
-      "foreground": "status.warning",
-      "background": "bg.canvas",
-      "ratio": 8.347,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "dark",
-      "foreground": "status.warning",
-      "background": "bg.surface",
-      "ratio": 6.974,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "dark",
-      "foreground": "status.warning",
-      "background": "bg.raised",
-      "ratio": 5.341,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "dark",
-      "foreground": "status.info",
-      "background": "bg.canvas",
-      "ratio": 8.439,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "dark",
-      "foreground": "status.info",
-      "background": "bg.surface",
-      "ratio": 7.05,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "dark",
-      "foreground": "status.onDanger",
-      "background": "status.danger",
-      "ratio": 6.688,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "highLight",
-      "foreground": "status.warning",
-      "background": "bg.canvas",
-      "ratio": 6.39,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "highLight",
-      "foreground": "status.warning",
-      "background": "bg.surface",
-      "ratio": 6.39,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "highLight",
-      "foreground": "status.warning",
-      "background": "bg.raised",
-      "ratio": 6.39,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "highLight",
-      "foreground": "status.info",
-      "background": "bg.canvas",
-      "ratio": 7.009,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "highLight",
-      "foreground": "status.info",
-      "background": "bg.surface",
-      "ratio": 7.009,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "highLight",
-      "foreground": "status.onDanger",
-      "background": "status.danger",
-      "ratio": 5.913,
+      "ratio": 13.281,
       "minimum": 4.5,
       "pass": true
     },
@@ -408,15 +648,7 @@
       "mode": "highDark",
       "foreground": "status.warning",
       "background": "bg.canvas",
-      "ratio": 10.631,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "highDark",
-      "foreground": "status.warning",
-      "background": "bg.surface",
-      "ratio": 10.631,
+      "ratio": 12.581,
       "minimum": 4.5,
       "pass": true
     },
@@ -424,7 +656,7 @@
       "mode": "highDark",
       "foreground": "status.warning",
       "background": "bg.raised",
-      "ratio": 10.631,
+      "ratio": 12.581,
       "minimum": 4.5,
       "pass": true
     },
@@ -432,15 +664,7 @@
       "mode": "highDark",
       "foreground": "status.info",
       "background": "bg.canvas",
-      "ratio": 10.569,
-      "minimum": 4.5,
-      "pass": true
-    },
-    {
-      "mode": "highDark",
-      "foreground": "status.info",
-      "background": "bg.surface",
-      "ratio": 10.569,
+      "ratio": 12.819,
       "minimum": 4.5,
       "pass": true
     },
@@ -448,7 +672,7 @@
       "mode": "highDark",
       "foreground": "status.onDanger",
       "background": "status.danger",
-      "ratio": 8.974,
+      "ratio": 12.121,
       "minimum": 4.5,
       "pass": true
     }

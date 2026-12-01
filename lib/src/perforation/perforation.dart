@@ -310,7 +310,7 @@ class _HolePainter extends CustomPainter {
         final lit = state == DetentHoleState.active;
         var fill = lit ? theme.ink : inactive;
         if (state == DetentHoleState.disabled) {
-          fill = Color.lerp(fill, theme.surface, .65)!;
+          fill = Color.lerp(fill, theme.canvas, .65)!;
         }
         final rect = Rect.fromCircle(center: center, radius: radius);
         // The lower lip of the hole catches light.

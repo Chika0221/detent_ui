@@ -189,8 +189,18 @@ class _DetentTextFieldState extends State<DetentTextField>
                                                       .contextMenuAnchors
                                                       .primaryAnchor,
                                             ),
+                                        // A floating plate: outlined, no
+                                        // shadow (DESIGN_SYSTEM.md §5.11).
                                         child: DetentSurface(
-                                          elevation: 4,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              DetentRadius.menu,
+                                            ),
+                                            side: BorderSide(
+                                              color: DetentTheme.of(ctx)
+                                                  .controlBorder,
+                                            ),
+                                          ),
                                           child: Padding(
                                             padding: const EdgeInsets.all(8),
                                             child: Column(
@@ -675,7 +685,7 @@ class _DetentOptionPickerState<T> extends State<_DetentOptionPicker<T>> {
                                               horizontal: 8,
                                             ),
                                         tileColor: highlighted == i
-                                            ? theme.surface
+                                            ? theme.hover
                                             : theme.raised,
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(

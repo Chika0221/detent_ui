@@ -57,7 +57,7 @@ Nothingの構造美、AULAの操作モジュール、提示されたUI作例の�
 正本は `design_tokens.json`。`design_tokens.resolved.json` は参照を解決した確認用スナップショット。部品の見た目の正本はFlutter実装とギャラリー（`example/`）とする。
 
 ```text
-primitive.color.yellow
+primitive.color.yellow.base
        ↓
 semantic.light.color.action.primary
        ↓
@@ -68,7 +68,7 @@ DS/Button/Primary → Settings / Task / Workspace
 
 | 名前空間 | 役割 | 例 |
 |---|---|---|
-| primitive | 素材となる値 | space.s8、font.latin、color.yellow |
+| primitive | 素材となる値 | space.s8、font.latin、color.neutral.500、color.yellow.base |
 | semantic.light / dark | 標準テーマの用途 | color.text.primary、color.border.control |
 | semantic.highLight / highDark | 高コントラストテーマの用途 | color.bg.raised、color.focus.ring |
 | component | 部品に適用する役割 | button.primary.background、input.padding |
@@ -76,14 +76,15 @@ DS/Button/Primary → Settings / Task / Workspace
 | motion | 動きを減らす場合を含む方針 | reduced.duration、full.loopWhenVisible |
 | layer | 重なりの相対順序 | popover、menu、dialog、tooltip |
 
-`$type`・`$value`・`{path.to.token}` の参照にはDTCG 2025.10の語彙を用いる。色はsRGBオブジェクト、寸法は値とpx、時間は値とmsで保持する。テーマの切り替えは本プロジェクトの明示的な名前空間による。外部ツールのテーマ解決や仕様の全機能を実装したと主張しない。
+`$type`・`$value`・`{path.to.token}` の参照にはDTCG 2025.10の語彙を用いる。色はsRGBまたはOKLCHのオブジェクト（色の原色はOKLCH、§5.12）、寸法は値とpx、時間は値とmsで保持する。テーマの切り替えは本プロジェクトの明示的な名前空間による。外部ツールのテーマ解決や仕様の全機能を実装したと主張しない。
 
 値の変更は次の順で行う。
 
 1. `design_tokens.json` を編集する。
-2. `python3 tool/generate_tokens.py` で `tokens.g.dart` と確認用スナップショットを再生成する。
-3. 部品・ギャラリーを修正し、`flutter analyze` とテストを通す。
-4. `tool/update_screenshots.sh` でギャラリーのスクリーンショットを撮り直し、変更前（`build/screenshots/before/`）と比較する。
+2. `python3 tool/generate_tokens.py` で `tokens.g.dart` と確認用スナップショットを再生成する。OKLCHの色はここでsRGBに変換する。
+3. `python3 tool/validate_tokens.py` で参照の解決と代表的な色の組み合わせのコントラストを確かめ、`token_validation.json` を書き直す。基準を割る組があると失敗する。
+4. 部品・ギャラリーを修正し、`flutter analyze` とテストを通す。
+5. `tool/update_screenshots.sh` でギャラリーのスクリーンショットを撮り直し、変更前（`build/screenshots/before/`）と比較する。
 5. README・仕様・registryの記述を同じ版へ更新する。
 
 自動同期のCIはなく、スクリーンショットとレポートを更新する運用とする。生成物（`tokens.g.dart`）だけを直接変更して正本へ戻さない変更を避ける。
@@ -92,7 +93,7 @@ DS/Button/Primary → Settings / Task / Workspace
 
 ### 5.1 色とコントラスト
 
-- canvas / surface / raised / displayで背景の役割を分ける。入れ物と窓の領域は塗らない（§5.11）。
+- canvas / raised / inset / displayで背景の役割を分け、hoverと一時的な強調には `state.hover` を使う（§5.12）。入れ物と窓の領域は塗らない（§5.11）。
 - border.subtleは非操作の区切り。入力枠や選択の識別にはborder.controlを使う。
 - text.primary / secondary / inverseを用途で選ぶ。disabled用の低コントラスト文字を補足本文へ流用しない。
 - primaryの黄色上には濃色の文字を使う。黄色だけの線をフォーカス表示にしない。
@@ -101,7 +102,7 @@ DS/Button/Primary → Settings / Task / Workspace
 
 - 警告は `status.warning`（light #9A5300 / dark #E8A25C）、情報は `status.info` を使う。主要操作の黄色を警告へ流用しない。危険色の面の上の文字は `status.onDanger` とする。（0.9.0）
 
-32組の代表的な前景／背景の組み合わせを計算し、`token_validation.json` に記録した。これは指定した色の組み合わせの確認であり、全画面のWCAG適合やスクリーンリーダー対応の認証ではない。標準の補足文字色を#5F6765、操作境界を#707974へ調整し、面の色との組み合わせを確保する。
+代表的な前景／背景の組み合わせ（4テーマ×21組）のコントラストを `tool/validate_tokens.py` で計算し、`token_validation.json` に記録する。これは指定した色の組み合わせの確認であり、全画面のWCAG適合やスクリーンリーダー対応の認証ではない。
 
 ### 5.2 文字
 
@@ -151,7 +152,7 @@ Flutterでは `DetentTypography` の `page`・`section`・`componentTitle`・`bo
 
 `component.*.button.height` は配置高さ50pxを表し、操作面には `button.surfaceHeight`、本体には `button.physicalHeight` を使う。`semantic.*.dimension.control.height` は既存の操作面・入力の40pxとして保持する。
 
-ノブとスライダーは、底面・目盛り・つまみの実外形の和集合を取り、フォーカス領域を加える。将来blur shadowを追加するときも、操作面だけの寸法でclip・配置を決めない。装飾の影をhit test領域として扱うかは入力契約と分離する。
+ノブとスライダーは、底面・目盛り・つまみの実外形の和集合を取り、フォーカス領域を加える。浮く板を含めblur shadowは使わない（§5.11）。底面を描く部品でも、操作面だけの寸法でclip・配置を決めない。装飾の影をhit test領域として扱うかは入力契約と分離する。
 
 DS08に、上の部品→厚み付きボタン→下の部品をgap 8pxで縦積みした確認用パターンを追加した。3状態とも子要素のy位置は8 / 56 / 114px、高さは40 / 50 / 40pxを想定する。Flutter実装での検証は別途必要である。
 
@@ -266,7 +267,41 @@ A は、ギャラリーとは別の見比べで11案を並べて決めた。領�
 - これで窓の中で塗りを持つのは操作部品と例外 B〜D だけになり、厚みを持つのは操作部品の底面だけになる（§5.7 の製図台を窓全体に広げた形）。
 - 領域の罫線は AppShell が引く。navigation・inspector に置く内容は自分で縁を描かない。NavigationRail も塗りをやめ、縁は AppShell に任せる。
 - 採らなかった案：塗りの色だけで分ける案はライトで境目が読めない（chromeで1.05:1）。surface で塗る案は StatusBar と色がつながって作業面を囲む太い枠に見える。作業面だけ枠で囲む案と板を並べる案は、中の Frame と枠が入れ子になる。境目を Grip にする案は、幅を変えられない境目では誤った手掛かりになる。
-- `bg.chrome` は SplitView の取っ手などに残る。`DetentSurface` の blur の影は浮く板の扱いと合わせて別に見直す。
+- `bg.chrome` はこのとき SplitView の取っ手に残したが、§5.12 で廃止し、取っ手も塗らないことにした。
+
+浮く板の影（2026-12-01）：Menu・Select の候補・Dialog・Toast は影なしで、`raised` の塗りと `border.control` の輪郭だけで描いていた。blur の影（`DetentSurface.elevation`）を使うのは入力欄の右クリックメニューだけで、そこには輪郭がなかった。同じ場面（同じ raised の入力欄とボタンの上に候補を重ねる）で6案を比べ、P0 輪郭だけを採った。
+
+- 浮く板は影を付けない。`raised` の塗り、1pxの `border.control` の輪郭、角丸（Menu系 `menu`、Dialog `panel`）で描く。後ろが同じ raised でも、`border.control` は raised に対して3:1以上ある。
+- 右クリックメニューも同じ形にそろえた。`DetentSurface.elevation` は効果をなくして非推奨とした。
+- 厚みを持つのは操作部品の底面だけ、という上の規則を浮く板にも通す。Dialog の後ろの幕（黒40%）は重なりの順序を示すものとして残す。
+- 採らなかった案：底面の段差（P1）は板が押せるキーに見える。柔らかい影（P2）はダークで沈み、テーマごとに影の濃さのトークンが要る。硬い影（P3）は製図の語彙には合うが、板ごとに右下へ重さが寄る。影だけ（P4）は他の板と作りがそろわない。地色の縁取り（P5）は重なりの縁ははっきりするが、輪郭だけで足りる場面で線が一本増える。
+- `DetentMenuBar` は窓の領域（例外 A）なので、塗りと角丸の枠をやめ、窓の幅に広げて下辺の罫線だけにした（§5.11 の当初の変更から漏れていた）。
+
+### 5.12 色の仕組み：緑の一本のスケール（2026-12-01）
+
+面の扱いを変えたあと（§5.11）、背景の5段のうち `bg.surface` は hover・一時的な強調・凹んだ地・穴を薄める先の4役を兼ね、`bg.chrome` は SplitView の取っ手の1か所だけになっていた。原色は物の名前（shell・key・line）と `dark〜`・`high〜` の別名が混ざり、OKLCHで測ると色相が明るい所でH 106〜122、中間でH 152〜179、暗い所でH 229〜248とばらけていた。色を足すたびに場当たりで値を決めるしかなかった。
+
+互換は守らず、`detent_ui` と `detent_ui_omarchy` を一緒に作り直した。値はギャラリーとは別の見比べで決めた。
+
+- 原色のグレーは一本のスケール `primitive.color.neutral.0`〜`1000`（50刻みの21段）とし、ライトもダークもここから段を選ぶ。正本はOKLCHで書き、`tool/generate_tokens.py` がsRGBに変換する。
+- 色相はH 160（緑）にそろえた。明るさに沿って色相を流す案（暖→緑→青）と、青（H 240）にそろえる案も比べ、規則の単純さで緑を採った。
+- 彩度は低く抑え、中間の段で0.007、両端で0.003に向かって細くする（`C = 0.003 + 0.004·exp(−(L−0.6)²/(2·0.18²))`）。
+- 背景の役割は `bg.canvas`・`bg.raised`・`bg.inset`（凹んだ地：SegmentedControlの板）・`bg.display` と、状態の `state.hover`（hoverとキーボードでの一時的な強調）にした。`bg.surface` と `bg.chrome` は廃止し、SplitViewの取っ手も窓の領域と同じく塗らない。inset と hover は今は同じ段（ライト200 / ダーク850）だが、役割が違うので名前を分けた。
+
+| 役割 | ライト | ダーク |
+|---|---|---|
+| bg.canvas | neutral.100 | neutral.950 |
+| bg.raised | neutral.50 | neutral.800 |
+| bg.inset / state.hover | neutral.200 | neutral.850 |
+| bg.display | neutral.900 | neutral.1000 |
+| text.primary / secondary | neutral.850 / 650 | neutral.100 / 350 |
+| border.subtle / control | neutral.300 / 550 | neutral.650 / 500 |
+
+- 主要操作の黄色はH 112（L 0.853・C 0.15、少し緑の見える黄色）とした。今のH 98、レモン（H 106）、山吹（H 86）、さらに緑寄りのH 118・125と比べた。H 125まで寄せると success の緑に近づく。最初に挙げた「黄色がライトの地に埋もれる」は見立て違いだった：Primaryボタンの縁は黄色ではなく `border.control` の輪郭（地に3.78:1）が担っている。
+- 状態色は赤（H 23）・緑・琥珀（H 59）・青（H 248）の明るさと彩度をそろえ、ライトの文字（L 0.50・C 0.12）・ダークの文字（L 0.78・C 0.11）・高コントラストの3段を持つ（`primitive.color.red.light` など）。success は H 162 でグレーとほぼ同じ色相だったため、H 140（黄緑寄り）にずらした。
+- 表示窓（Meter・TaskStatus・ギャラリーのDotMatrix）は `DetentDisplayWindow` にまとめ、角丸6（操作部品と同じ。Frameの中で外の枠より小さく収まる）、内側の上辺に2pxの暗い影、下辺に1pxの `bg.raised` の縁で、地から凹んで見せる。ダークでは display と canvas の差が1.05しかなく、色だけでは縁が読めない。輪郭を回す案、display をさらに暗くする案、ダークの地を明るくする案と比べ、凹みを採った。高コントラストでは影を使わず `border.control` の輪郭にする。
+- Tooltip は浮く板なので、P0（§5.11）にそろえて `border.control` の輪郭を付けた。
+- `tool/validate_tokens.py` で4テーマ×21組のコントラストを計算し、`token_validation.json` に記録する。ライトの raised と canvas の差（1.05）は今のままで、操作面は輪郭と底面で浮かせる。
 
 ## 6. テーマ・密度・重なり
 
@@ -424,7 +459,7 @@ Draft → Design reviewed → Implemented → Verified → Deprecated。
 | SPECIFICATION.md | 既存48部品の詳細な初期仕様 |
 | design_tokens.json | primitive / semantic / componentの正本 |
 | design_tokens.resolved.json | 参照を解決した確認用の値 |
-| token_validation.json | aliasと代表色の計算結果 |
+| token_validation.json | aliasと代表色の計算結果（`tool/validate_tokens.py` が書く） |
 | component_registry.json | 部品・patternの対応と成熟度 |
 | example/ / example/screenshots | 見た目の確認用ギャラリーとスクリーンショット |
 | tool/update_screenshots.sh | ギャラリーのスクリーンショット更新 |

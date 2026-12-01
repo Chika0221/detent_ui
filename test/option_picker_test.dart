@@ -49,7 +49,8 @@ void main() {
         final menu = t.widget<DetentSurface>(
           find.ancestor(of: list, matching: find.byType(DetentSurface)).first,
         );
-        expect(menu.elevation, 0);
+        final outline = menu.shape! as RoundedRectangleBorder;
+        expect(outline.side.width, 1);
         await t.sendKeyEvent(LogicalKeyboardKey.escape);
         await t.pumpAndSettle();
         expect(find.byType(ListView), findsNothing);

@@ -105,8 +105,8 @@ void main() {
   test('uses the semantic keys other Omarchy apps use', () {
     final palette = OmarchyTheme.parse(_flexoki).toPalette();
     expect(palette.canvas, const Color(0xFFFFFCF0));
-    expect(palette.chrome, const Color(0xFFF2EFE4)); // dark_background
-    expect(palette.surface, const Color(0xFFE6E4D9)); // lighter_background
+    expect(palette.inset, const Color(0xFFE6E4D9)); // lighter_background
+    expect(palette.hover, const Color(0xFFE6E4D9)); // lighter_background
     expect(palette.border, const Color(0xFFB7B5AC)); // muted
     expect(palette.selectionSurface, const Color(0xFFCECDC3)); // selection
     expect(palette.selectionForeground, const Color(0xFF100F0F));

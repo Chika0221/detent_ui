@@ -361,11 +361,11 @@ class _DetentSplitViewState extends State<DetentSplitView> {
                       : () => widget.onCollapsedChanged!(!widget.collapsed),
                   // P1 Grip (DESIGN_SYSTEM.md §5.8): the holes fill while
                   // the boundary is hovered, dragged or focused; focus also
-                  // draws 2px edges in the focus colour.
+                  // draws 2px edges in the focus colour. The strip is unfilled,
+                  // like every window region (DESIGN_SYSTEM.md §5.11).
                   child: Container(
                     width: _handle,
                     decoration: BoxDecoration(
-                      color: DetentTheme.of(context).chrome,
                       border: Border.symmetric(
                         vertical: BorderSide(
                           color: focused

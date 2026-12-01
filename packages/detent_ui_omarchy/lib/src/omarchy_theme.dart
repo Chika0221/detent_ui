@@ -49,8 +49,9 @@ class OmarchyTheme {
 
   /// Maps the Omarchy palette onto Detent roles.
   ///
-  /// Roles use the same semantic keys other Omarchy apps use (`dark_background`
-  /// for chrome, `lighter_background` for panels, `muted` for borders,
+  /// Roles use the same semantic keys other Omarchy apps use
+  /// (`lighter_background` for the recessed ground and hover, `muted` for
+  /// borders,
   /// `dark_foreground` for secondary text, `selection`, ...). Each one is
   /// checked for legibility and falls back to a color mixed from `background`
   /// and `foreground` (or a Detent default) when the theme value would be
@@ -79,10 +80,12 @@ class OmarchyTheme {
     Color tone(Color? themed, Color fallback) =>
         themed != null && contrastRatio(ink, themed) >= 4.5 ? themed : fallback;
 
-    final chrome = tone(c('dark_background'), _mix(canvas, ink, 0.04));
-    final surface = tone(c('lighter_background'), _mix(canvas, ink, 0.08));
+    // Detent's recessed ground and its hover share one value, as in the
+    // built-in palettes (DESIGN_SYSTEM.md §5.12).
+    final inset = tone(c('lighter_background'), _mix(canvas, ink, 0.08));
+    final hover = inset;
     final raised = dark
-        ? _mix(surface, ink, 0.08)
+        ? _mix(inset, ink, 0.08)
         : _mix(canvas, DetentColors.white, 0.6);
     final display = dark
         ? tone(c('darker_background'), _mix(canvas, DetentColors.black, 0.4))
@@ -174,8 +177,8 @@ class OmarchyTheme {
     return DetentPalette(
       brightness: mode,
       canvas: canvas,
-      chrome: chrome,
-      surface: surface,
+      inset: inset,
+      hover: hover,
       raised: raised,
       display: display,
       ink: ink,

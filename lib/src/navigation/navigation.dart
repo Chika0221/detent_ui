@@ -409,10 +409,12 @@ class DetentMenuBar extends StatelessWidget {
   const DetentMenuBar({super.key, required this.menus});
   final List<DetentMenuItem> menus;
   @override
-  Widget build(BuildContext context) => DetentSurface(
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(DetentRadius.control),
-      side: BorderSide(color: DetentTheme.of(context).border),
+  // A window region: unfilled, spanning the window, ruled on the side facing
+  // the workspace (DESIGN_SYSTEM.md §5.11).
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    decoration: BoxDecoration(
+      border: Border(bottom: BorderSide(color: DetentTheme.of(context).border)),
     ),
     child: ConstrainedBox(
       constraints: BoxConstraints(

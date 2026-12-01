@@ -1,280 +1,486 @@
 {
   "primitive": {
     "color": {
-      "canvas": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9529411764705882,
-            0.9529411764705882,
-            0.9450980392156862
-          ],
-          "alpha": 1
-        }
-      },
-      "shell": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.8980392156862745,
-            0.9019607843137255,
-            0.8901960784313725
-          ],
-          "alpha": 1
-        }
-      },
-      "key": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9803921568627451,
-            0.9803921568627451,
-            0.9725490196078431
-          ],
-          "alpha": 1
-        }
-      },
-      "ink": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.12549019607843137,
-            0.1411764705882353,
-            0.14901960784313725
-          ],
-          "alpha": 1
-        }
-      },
-      "muted": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.37254901960784315,
-            0.403921568627451,
-            0.396078431372549
-          ],
-          "alpha": 1
-        }
-      },
-      "line": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.7686274509803922,
-            0.788235294117647,
-            0.7725490196078432
-          ],
-          "alpha": 1
-        }
-      },
-      "controlBorder": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.4392156862745098,
-            0.4745098039215686,
-            0.4549019607843137
-          ],
-          "alpha": 1
+      "neutral": {
+        "$description": "One neutral scale for every theme (DESIGN_SYSTEM.md §5.12): OKLCH, hue 160, low chroma.",
+        "0": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.995,
+              0.0034,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.982,
+              0.0034,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "100": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.965,
+              0.0035,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "150": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.945,
+              0.0036,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "200": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.922,
+              0.0038,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "250": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.88,
+              0.0042,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.835,
+              0.0047,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "350": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.79,
+              0.0053,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "400": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.74,
+              0.006,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "450": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.69,
+              0.0065,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "500": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.64,
+              0.0069,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "550": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.585,
+              0.007,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.53,
+              0.0067,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "650": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.48,
+              0.0062,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.43,
+              0.0056,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "750": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.375,
+              0.0048,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "800": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.33,
+              0.0043,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "850": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.265,
+              0.0037,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "900": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.215,
+              0.0034,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.185,
+              0.0033,
+              160
+            ],
+            "alpha": 1
+          }
+        },
+        "1000": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.15,
+              0.0032,
+              160
+            ],
+            "alpha": 1
+          }
         }
       },
       "yellow": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9137254901960784,
-            0.8117647058823529,
-            0.2823529411764706
-          ],
-          "alpha": 1
-        }
-      },
-      "yellowHover": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9607843137254902,
-            0.8627450980392157,
-            0.36470588235294116
-          ],
-          "alpha": 1
+        "base": {
+          "$type": "color",
+          "$description": "Primary action.",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.853,
+              0.1517,
+              112
+            ],
+            "alpha": 1
+          }
+        },
+        "hover": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.892,
+              0.1471,
+              112
+            ],
+            "alpha": 1
+          }
         }
       },
       "red": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.7215686274509804,
-            0.19607843137254902,
-            0.2196078431372549
-          ],
-          "alpha": 1
+        "light": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5,
+              0.12,
+              23
+            ],
+            "alpha": 1
+          }
+        },
+        "dark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.78,
+              0.11,
+              23
+            ],
+            "alpha": 1
+          }
+        },
+        "highLight": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.44,
+              0.12,
+              23
+            ],
+            "alpha": 1
+          }
+        },
+        "highDark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.84,
+              0.1,
+              23
+            ],
+            "alpha": 1
+          }
         }
       },
       "green": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.1803921568627451,
-            0.4196078431372549,
-            0.3137254901960784
-          ],
-          "alpha": 1
+        "light": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5,
+              0.12,
+              140
+            ],
+            "alpha": 1
+          }
+        },
+        "dark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.78,
+              0.11,
+              140
+            ],
+            "alpha": 1
+          }
+        },
+        "highLight": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.44,
+              0.12,
+              140
+            ],
+            "alpha": 1
+          }
+        },
+        "highDark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.84,
+              0.1,
+              140
+            ],
+            "alpha": 1
+          }
         }
       },
-      "focus": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.37254901960784315,
-            0.403921568627451,
-            0.396078431372549
-          ],
-          "alpha": 1
+      "amber": {
+        "light": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5,
+              0.12,
+              59
+            ],
+            "alpha": 1
+          }
+        },
+        "dark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.78,
+              0.11,
+              59
+            ],
+            "alpha": 1
+          }
+        },
+        "highLight": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.44,
+              0.12,
+              59
+            ],
+            "alpha": 1
+          }
+        },
+        "highDark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.84,
+              0.1,
+              59
+            ],
+            "alpha": 1
+          }
         }
       },
-      "darkCanvas": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.08235294117647059,
-            0.09019607843137255,
-            0.09803921568627451
-          ],
-          "alpha": 1
-        }
-      },
-      "darkShell": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.1411764705882353,
-            0.15294117647058825,
-            0.16470588235294117
-          ],
-          "alpha": 1
-        }
-      },
-      "darkKey": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.20784313725490197,
-            0.22745098039215686,
-            0.24313725490196078
-          ],
-          "alpha": 1
-        }
-      },
-      "darkDisplay": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.043137254901960784,
-            0.050980392156862744,
-            0.058823529411764705
-          ],
-          "alpha": 1
-        }
-      },
-      "darkInk": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9490196078431372,
-            0.9568627450980393,
-            0.9450980392156862
-          ],
-          "alpha": 1
-        }
-      },
-      "darkMuted": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.6784313725490196,
-            0.7137254901960784,
-            0.7372549019607844
-          ],
-          "alpha": 1
-        }
-      },
-      "darkBorder": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.5411764705882353,
-            0.5843137254901961,
-            0.6039215686274509
-          ],
-          "alpha": 1
-        }
-      },
-      "darkLine": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.3333333333333333,
-            0.36470588235294116,
-            0.3843137254901961
-          ],
-          "alpha": 1
-        }
-      },
-      "darkRed": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            1.0,
-            0.5215686274509804,
-            0.5411764705882353
-          ],
-          "alpha": 1
-        }
-      },
-      "darkGreen": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.5529411764705883,
-            0.8235294117647058,
-            0.6705882352941176
-          ],
-          "alpha": 1
-        }
-      },
-      "darkFocus": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.7686274509803922,
-            0.796078431372549,
-            0.7803921568627451
-          ],
-          "alpha": 1
+      "blue": {
+        "light": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.5,
+              0.12,
+              248
+            ],
+            "alpha": 1
+          }
+        },
+        "dark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.78,
+              0.11,
+              248
+            ],
+            "alpha": 1
+          }
+        },
+        "highLight": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.44,
+              0.12,
+              248
+            ],
+            "alpha": 1
+          }
+        },
+        "highDark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.84,
+              0.1,
+              248
+            ],
+            "alpha": 1
+          }
         }
       },
       "white": {
@@ -297,174 +503,6 @@
             0.0,
             0.0,
             0.0
-          ],
-          "alpha": 1
-        }
-      },
-      "display": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.09019607843137255,
-            0.10196078431372549,
-            0.10980392156862745
-          ],
-          "alpha": 1
-        }
-      },
-      "chrome": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9294117647058824,
-            0.9333333333333333,
-            0.9215686274509803
-          ],
-          "alpha": 1
-        }
-      },
-      "selection": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.7098039215686275,
-            0.7411764705882353,
-            0.7215686274509804
-          ],
-          "alpha": 1
-        }
-      },
-      "keyDepth": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.6470588235294118,
-            0.6784313725490196,
-            0.6588235294117647
-          ],
-          "alpha": 1
-        }
-      },
-      "darkChrome": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.12549019607843137,
-            0.1450980392156863,
-            0.1568627450980392
-          ],
-          "alpha": 1
-        }
-      },
-      "darkSelection": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.33725490196078434,
-            0.3803921568627451,
-            0.3568627450980392
-          ],
-          "alpha": 1
-        }
-      },
-      "darkKeyDepth": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.34901960784313724,
-            0.38823529411764707,
-            0.3686274509803922
-          ],
-          "alpha": 1
-        }
-      },
-      "amber": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.6039215686274509,
-            0.3254901960784314,
-            0.0
-          ],
-          "alpha": 1
-        }
-      },
-      "darkAmber": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9098039215686274,
-            0.6352941176470588,
-            0.3607843137254902
-          ],
-          "alpha": 1
-        }
-      },
-      "highAmber": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.5607843137254902,
-            0.30980392156862746,
-            0.0
-          ],
-          "alpha": 1
-        }
-      },
-      "highDarkAmber": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9411764705882353,
-            0.6666666666666666,
-            0.3843137254901961
-          ],
-          "alpha": 1
-        }
-      },
-      "blue": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.1843137254901961,
-            0.3607843137254902,
-            0.5254901960784314
-          ],
-          "alpha": 1
-        }
-      },
-      "darkBlue": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.5490196078431373,
-            0.7137254901960784,
-            0.8705882352941177
-          ],
-          "alpha": 1
-        }
-      },
-      "highDarkBlue": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.5843137254901961,
-            0.7372549019607844,
-            0.8862745098039215
           ],
           "alpha": 1
         }
@@ -795,85 +833,87 @@
         "bg": {
           "canvas": {
             "$type": "color",
-            "$value": "{primitive.color.canvas}"
-          },
-          "surface": {
-            "$type": "color",
-            "$value": "{primitive.color.shell}"
+            "$value": "{primitive.color.neutral.100}"
           },
           "raised": {
             "$type": "color",
-            "$value": "{primitive.color.key}"
+            "$value": "{primitive.color.neutral.50}"
+          },
+          "inset": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.200}"
           },
           "display": {
             "$type": "color",
-            "$value": "{primitive.color.display}"
-          },
-          "chrome": {
+            "$value": "{primitive.color.neutral.900}"
+          }
+        },
+        "state": {
+          "hover": {
             "$type": "color",
-            "$value": "{primitive.color.chrome}"
+            "$value": "{primitive.color.neutral.200}"
           }
         },
         "text": {
           "primary": {
             "$type": "color",
-            "$value": "{primitive.color.ink}"
+            "$value": "{primitive.color.neutral.850}"
           },
           "secondary": {
             "$type": "color",
-            "$value": "{primitive.color.muted}"
+            "$value": "{primitive.color.neutral.650}"
           },
           "inverse": {
             "$type": "color",
-            "$value": "{primitive.color.darkInk}"
+            "$value": "{primitive.color.neutral.100}"
           }
         },
         "border": {
           "subtle": {
             "$type": "color",
-            "$value": "{primitive.color.line}"
+            "$value": "{primitive.color.neutral.300}"
           },
           "control": {
             "$type": "color",
-            "$value": "{primitive.color.controlBorder}"
+            "$value": "{primitive.color.neutral.550}"
           }
         },
         "action": {
           "primary": {
             "$type": "color",
-            "$value": "{primitive.color.yellow}"
+            "$value": "{primitive.color.yellow.base}"
           },
           "primaryHover": {
             "$type": "color",
-            "$value": "{primitive.color.yellowHover}"
+            "$value": "{primitive.color.yellow.hover}"
           },
           "onPrimary": {
             "$type": "color",
-            "$value": "{primitive.color.ink}"
+            "$value": "{primitive.color.neutral.850}"
           }
         },
         "focus": {
           "ring": {
             "$type": "color",
-            "$value": "{primitive.color.focus}"
+            "$value": "{primitive.color.neutral.650}"
           }
         },
         "status": {
           "danger": {
             "$type": "color",
-            "$value": "{primitive.color.red}"
+            "$value": "{primitive.color.red.light}"
           },
           "success": {
             "$type": "color",
-            "$value": "{primitive.color.green}"
+            "$value": "{primitive.color.green.light}"
           },
           "warning": {
             "$type": "color",
-            "$value": "{primitive.color.amber}"
+            "$value": "{primitive.color.amber.light}"
           },
           "info": {
             "$type": "color",
-            "$value": "{primitive.color.blue}"
+            "$value": "{primitive.color.blue.light}"
           },
           "onDanger": {
             "$type": "color",
@@ -883,17 +923,17 @@
         "selection": {
           "surface": {
             "$type": "color",
-            "$value": "{primitive.color.selection}"
+            "$value": "{primitive.color.neutral.350}"
           },
           "foreground": {
             "$type": "color",
-            "$value": "{primitive.color.ink}"
+            "$value": "{primitive.color.neutral.850}"
           }
         },
         "depth": {
           "key": {
             "$type": "color",
-            "$value": "{primitive.color.keyDepth}"
+            "$value": "{primitive.color.neutral.400}"
           }
         }
       },
@@ -1018,105 +1058,107 @@
         "bg": {
           "canvas": {
             "$type": "color",
-            "$value": "{primitive.color.darkCanvas}"
-          },
-          "surface": {
-            "$type": "color",
-            "$value": "{primitive.color.darkShell}"
+            "$value": "{primitive.color.neutral.950}"
           },
           "raised": {
             "$type": "color",
-            "$value": "{primitive.color.darkKey}"
+            "$value": "{primitive.color.neutral.800}"
+          },
+          "inset": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.850}"
           },
           "display": {
             "$type": "color",
-            "$value": "{primitive.color.darkDisplay}"
-          },
-          "chrome": {
+            "$value": "{primitive.color.neutral.1000}"
+          }
+        },
+        "state": {
+          "hover": {
             "$type": "color",
-            "$value": "{primitive.color.darkChrome}"
+            "$value": "{primitive.color.neutral.850}"
           }
         },
         "text": {
           "primary": {
             "$type": "color",
-            "$value": "{primitive.color.darkInk}"
+            "$value": "{primitive.color.neutral.100}"
           },
           "secondary": {
             "$type": "color",
-            "$value": "{primitive.color.darkMuted}"
+            "$value": "{primitive.color.neutral.350}"
           },
           "inverse": {
             "$type": "color",
-            "$value": "{primitive.color.darkInk}"
+            "$value": "{primitive.color.neutral.100}"
           }
         },
         "border": {
           "subtle": {
             "$type": "color",
-            "$value": "{primitive.color.darkLine}"
+            "$value": "{primitive.color.neutral.650}"
           },
           "control": {
             "$type": "color",
-            "$value": "{primitive.color.darkBorder}"
+            "$value": "{primitive.color.neutral.500}"
           }
         },
         "action": {
           "primary": {
             "$type": "color",
-            "$value": "{primitive.color.yellow}"
+            "$value": "{primitive.color.yellow.base}"
           },
           "primaryHover": {
             "$type": "color",
-            "$value": "{primitive.color.yellowHover}"
+            "$value": "{primitive.color.yellow.hover}"
           },
           "onPrimary": {
             "$type": "color",
-            "$value": "{primitive.color.ink}"
+            "$value": "{primitive.color.neutral.850}"
           }
         },
         "focus": {
           "ring": {
             "$type": "color",
-            "$value": "{primitive.color.darkFocus}"
+            "$value": "{primitive.color.neutral.300}"
           }
         },
         "status": {
           "danger": {
             "$type": "color",
-            "$value": "{primitive.color.darkRed}"
+            "$value": "{primitive.color.red.dark}"
           },
           "success": {
             "$type": "color",
-            "$value": "{primitive.color.darkGreen}"
+            "$value": "{primitive.color.green.dark}"
           },
           "warning": {
             "$type": "color",
-            "$value": "{primitive.color.darkAmber}"
+            "$value": "{primitive.color.amber.dark}"
           },
           "info": {
             "$type": "color",
-            "$value": "{primitive.color.darkBlue}"
+            "$value": "{primitive.color.blue.dark}"
           },
           "onDanger": {
             "$type": "color",
-            "$value": "{primitive.color.ink}"
+            "$value": "{primitive.color.neutral.850}"
           }
         },
         "selection": {
           "surface": {
             "$type": "color",
-            "$value": "{primitive.color.darkSelection}"
+            "$value": "{primitive.color.neutral.650}"
           },
           "foreground": {
             "$type": "color",
-            "$value": "{primitive.color.darkInk}"
+            "$value": "{primitive.color.neutral.100}"
           }
         },
         "depth": {
           "key": {
             "$type": "color",
-            "$value": "{primitive.color.darkKeyDepth}"
+            "$value": "{primitive.color.neutral.650}"
           }
         }
       },
@@ -1243,21 +1285,23 @@
             "$type": "color",
             "$value": "{primitive.color.white}"
           },
-          "surface": {
+          "raised": {
             "$type": "color",
             "$value": "{primitive.color.white}"
           },
-          "raised": {
+          "inset": {
             "$type": "color",
             "$value": "{primitive.color.white}"
           },
           "display": {
             "$type": "color",
-            "$value": "{primitive.color.display}"
-          },
-          "chrome": {
+            "$value": "{primitive.color.neutral.900}"
+          }
+        },
+        "state": {
+          "hover": {
             "$type": "color",
-            "$value": "{semantic.highLight.color.bg.surface}"
+            "$value": "{primitive.color.white}"
           }
         },
         "text": {
@@ -1271,7 +1315,7 @@
           },
           "inverse": {
             "$type": "color",
-            "$value": "{primitive.color.darkInk}"
+            "$value": "{primitive.color.neutral.100}"
           }
         },
         "border": {
@@ -1287,15 +1331,15 @@
         "action": {
           "primary": {
             "$type": "color",
-            "$value": "{primitive.color.yellow}"
+            "$value": "{primitive.color.yellow.base}"
           },
           "primaryHover": {
             "$type": "color",
-            "$value": "{primitive.color.yellowHover}"
+            "$value": "{primitive.color.yellow.hover}"
           },
           "onPrimary": {
             "$type": "color",
-            "$value": "{primitive.color.ink}"
+            "$value": "{primitive.color.neutral.850}"
           }
         },
         "focus": {
@@ -1307,19 +1351,19 @@
         "status": {
           "danger": {
             "$type": "color",
-            "$value": "{primitive.color.red}"
+            "$value": "{primitive.color.red.highLight}"
           },
           "success": {
             "$type": "color",
-            "$value": "{primitive.color.green}"
+            "$value": "{primitive.color.green.highLight}"
           },
           "warning": {
             "$type": "color",
-            "$value": "{primitive.color.highAmber}"
+            "$value": "{primitive.color.amber.highLight}"
           },
           "info": {
             "$type": "color",
-            "$value": "{primitive.color.blue}"
+            "$value": "{primitive.color.blue.highLight}"
           },
           "onDanger": {
             "$type": "color",
@@ -1466,21 +1510,23 @@
             "$type": "color",
             "$value": "{primitive.color.black}"
           },
-          "surface": {
+          "raised": {
             "$type": "color",
             "$value": "{primitive.color.black}"
           },
-          "raised": {
+          "inset": {
             "$type": "color",
             "$value": "{primitive.color.black}"
           },
           "display": {
             "$type": "color",
             "$value": "{primitive.color.black}"
-          },
-          "chrome": {
+          }
+        },
+        "state": {
+          "hover": {
             "$type": "color",
-            "$value": "{semantic.highDark.color.bg.surface}"
+            "$value": "{primitive.color.black}"
           }
         },
         "text": {
@@ -1494,7 +1540,7 @@
           },
           "inverse": {
             "$type": "color",
-            "$value": "{primitive.color.darkInk}"
+            "$value": "{primitive.color.neutral.100}"
           }
         },
         "border": {
@@ -1510,15 +1556,15 @@
         "action": {
           "primary": {
             "$type": "color",
-            "$value": "{primitive.color.yellow}"
+            "$value": "{primitive.color.yellow.base}"
           },
           "primaryHover": {
             "$type": "color",
-            "$value": "{primitive.color.yellowHover}"
+            "$value": "{primitive.color.yellow.hover}"
           },
           "onPrimary": {
             "$type": "color",
-            "$value": "{primitive.color.ink}"
+            "$value": "{primitive.color.neutral.850}"
           }
         },
         "focus": {
@@ -1530,19 +1576,19 @@
         "status": {
           "danger": {
             "$type": "color",
-            "$value": "{primitive.color.darkRed}"
+            "$value": "{primitive.color.red.highDark}"
           },
           "success": {
             "$type": "color",
-            "$value": "{primitive.color.darkGreen}"
+            "$value": "{primitive.color.green.highDark}"
           },
           "warning": {
             "$type": "color",
-            "$value": "{primitive.color.highDarkAmber}"
+            "$value": "{primitive.color.amber.highDark}"
           },
           "info": {
             "$type": "color",
-            "$value": "{primitive.color.highDarkBlue}"
+            "$value": "{primitive.color.blue.highDark}"
           },
           "onDanger": {
             "$type": "color",
@@ -1713,7 +1759,7 @@
           },
           "foreground": {
             "$type": "color",
-            "$value": "{primitive.color.white}"
+            "$value": "{semantic.light.color.status.onDanger}"
           }
         },
         "height": {
@@ -1779,16 +1825,6 @@
           "$type": "dimension",
           "$value": "{semantic.light.dimension.control.paddingBlock}"
         }
-      },
-      "surface": {
-        "background": {
-          "$type": "color",
-          "$value": "{semantic.light.color.bg.surface}"
-        },
-        "border": {
-          "$type": "color",
-          "$value": "{semantic.light.color.border.subtle}"
-        }
       }
     },
     "dark": {
@@ -1820,7 +1856,7 @@
           },
           "foreground": {
             "$type": "color",
-            "$value": "{primitive.color.ink}"
+            "$value": "{semantic.dark.color.status.onDanger}"
           }
         },
         "height": {
@@ -1886,16 +1922,6 @@
           "$type": "dimension",
           "$value": "{semantic.dark.dimension.control.paddingBlock}"
         }
-      },
-      "surface": {
-        "background": {
-          "$type": "color",
-          "$value": "{semantic.dark.color.bg.surface}"
-        },
-        "border": {
-          "$type": "color",
-          "$value": "{semantic.dark.color.border.subtle}"
-        }
       }
     },
     "highLight": {
@@ -1927,7 +1953,7 @@
           },
           "foreground": {
             "$type": "color",
-            "$value": "{primitive.color.white}"
+            "$value": "{semantic.highLight.color.status.onDanger}"
           }
         },
         "height": {
@@ -1993,16 +2019,6 @@
           "$type": "dimension",
           "$value": "{semantic.highLight.dimension.control.paddingBlock}"
         }
-      },
-      "surface": {
-        "background": {
-          "$type": "color",
-          "$value": "{semantic.highLight.color.bg.surface}"
-        },
-        "border": {
-          "$type": "color",
-          "$value": "{semantic.highLight.color.border.subtle}"
-        }
       }
     },
     "highDark": {
@@ -2034,7 +2050,7 @@
           },
           "foreground": {
             "$type": "color",
-            "$value": "{primitive.color.ink}"
+            "$value": "{semantic.highDark.color.status.onDanger}"
           }
         },
         "height": {
@@ -2099,16 +2115,6 @@
         "paddingBlock": {
           "$type": "dimension",
           "$value": "{semantic.highDark.dimension.control.paddingBlock}"
-        }
-      },
-      "surface": {
-        "background": {
-          "$type": "color",
-          "$value": "{semantic.highDark.color.bg.surface}"
-        },
-        "border": {
-          "$type": "color",
-          "$value": "{semantic.highDark.color.border.subtle}"
         }
       }
     }
