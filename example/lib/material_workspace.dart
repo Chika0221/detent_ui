@@ -101,7 +101,7 @@ class _MaterialWorkspaceState extends State<MaterialWorkspace> {
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: t.raised,
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(DetentRadius.control),
               border: Border.all(color: t.border),
             ),
             child: CustomPaint(
