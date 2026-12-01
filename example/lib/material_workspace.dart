@@ -40,10 +40,12 @@ class _MaterialWorkspaceState extends State<MaterialWorkspace> {
       for (var i = 0; i < names.length; i++)
         if (names[i].contains(query)) i,
     ];
-    final library = DetentSurface(
-      color: t.chrome,
+    // The library and inspector are window regions: unfilled, ruled on the
+    // side facing the preview (DESIGN_SYSTEM.md §5.11).
+    final library = Padding(
+      padding: const EdgeInsetsDirectional.only(end: 16),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.symmetric(vertical: 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -123,13 +125,10 @@ class _MaterialWorkspaceState extends State<MaterialWorkspace> {
         ),
       ],
     );
-    final inspector = DetentSurface(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-        side: BorderSide(color: t.border),
-      ),
+    final inspector = Padding(
+      padding: const EdgeInsetsDirectional.only(start: 16),
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.symmetric(vertical: 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -194,13 +193,9 @@ class _MaterialWorkspaceState extends State<MaterialWorkspace> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final inset = constraints.maxWidth < 640 ? 16.0 : 32.0;
-        return Container(
+        // The miniature window gets the outline-only frame (§5.11).
+        return DetentFrame(
           padding: EdgeInsets.all(inset),
-          decoration: BoxDecoration(
-            color: t.raised,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: t.border),
-          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -238,21 +233,36 @@ class _MaterialWorkspaceState extends State<MaterialWorkspace> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         library,
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 16),
+                        const DetentDivider(),
+                        const SizedBox(height: 16),
                         preview,
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 16),
+                        const DetentDivider(),
+                        const SizedBox(height: 16),
                         inspector,
                       ],
                     );
                   }
+                  final rule = BorderSide(color: t.border);
                   return Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(width: 216, child: library),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: BorderDirectional(end: rule),
+                        ),
+                        child: SizedBox(width: 216, child: library),
+                      ),
                       const SizedBox(width: 24),
                       Expanded(child: preview),
                       const SizedBox(width: 24),
-                      SizedBox(width: 264, child: inspector),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: BorderDirectional(start: rule),
+                        ),
+                        child: SizedBox(width: 264, child: inspector),
+                      ),
                     ],
                   );
                 },

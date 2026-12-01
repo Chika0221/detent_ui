@@ -1,7 +1,7 @@
 {
   "version": "0.4",
   "designSource": "Flutter implementation and example gallery",
-  "scope": "50 WidgetsApp-compatible Flutter widgets; interactive motion and processing feedback use Flutter; shared Select/ComboBox popup and keycap units; design v0.4; OS verification pending; Perforation limited to C49 Grip (SplitView, ListRow reorder) and C50 ChassisMark (StatusBar), drawn with shared Flutter canvas primitives",
+  "scope": "51 WidgetsApp-compatible Flutter widgets; interactive motion and processing feedback use Flutter; shared Select/ComboBox popup and keycap units; design v0.4; OS verification pending; Perforation limited to C49 Grip (SplitView, ListRow reorder) and C50 ChassisMark (StatusBar), drawn with shared Flutter canvas primitives",
   "reviewSets": [
     {
       "id": "C01",
@@ -382,6 +382,19 @@
       "implementationSource": "lib/src/layout/layout.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter"
+    },
+    {
+      "id": "C51",
+      "name": "DetentFrame",
+      "kind": "state_review_set",
+      "designStatus": "draft_visual_checked",
+      "implementationStatus": "implemented_initial",
+      "widget": "DetentFrame",
+      "priority": "P0",
+      "implementationSource": "lib/src/layout/layout.dart",
+      "verificationStatus": "automated_tests_and_gallery; OS verification pending",
+      "motionRenderer": "flutter",
+      "surface": "outline only (DESIGN_SYSTEM.md §5.11)"
     },
     {
       "id": "C29",

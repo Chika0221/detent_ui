@@ -54,6 +54,7 @@ abstract final class DetentTokens {
   static const double primitive_radius_input = 6.0;
   static const double primitive_radius_button = 6.0;
   static const double primitive_radius_menu = 8.0;
+  static const double primitive_radius_frame = 8.0;
   static const double primitive_radius_panel = 10.0;
   static const double primitive_radius_shell = 14.0;
   static const double primitive_radius_pill = 999.0;

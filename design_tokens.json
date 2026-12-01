@@ -557,6 +557,14 @@
           "unit": "px"
         }
       },
+      "frame": {
+        "$type": "dimension",
+        "$description": "DetentFrame: the outline-only container (DESIGN_SYSTEM.md §5.11).",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
       "panel": {
         "$type": "dimension",
         "$value": {

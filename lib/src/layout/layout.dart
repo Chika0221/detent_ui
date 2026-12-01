@@ -9,6 +9,14 @@ import 'package:flutter/services.dart';
 
 import 'package:forui_lucide/forui_lucide.dart';
 
+/// The window's layout: toolbar, navigation, workspace, inspector and status
+/// bar.
+///
+/// No region is filled (DESIGN_SYSTEM.md §5.11): every region sits on
+/// `bg.canvas`, and each is separated from the workspace by one 1px
+/// `border.subtle` rule on the side that faces it. The navigation gets its
+/// rule here, so content placed in [navigation] or [inspector] should not
+/// draw its own edge.
 class DetentAppShell extends StatelessWidget {
   const DetentAppShell({
     super.key,
@@ -35,28 +43,37 @@ class DetentAppShell extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (navigation != null)
-                    SizedBox(
-                      width: c.maxWidth < 800 ? 200 : 240,
-                      child: navigation,
+                    _RegionEdge(
+                      end: true,
+                      child: SizedBox(
+                        width: c.maxWidth < 800 ? 200 : 240,
+                        child: navigation,
+                      ),
                     ),
                   Expanded(child: body),
                   if (inspector != null && c.maxWidth >= 1100)
-                    SizedBox(width: 288, child: inspector),
+                    _RegionEdge(
+                      end: false,
+                      child: SizedBox(width: 288, child: inspector),
+                    ),
                   if (inspector != null && c.maxWidth < 1100)
-                    SizedBox(
-                      width: 40,
-                      child: Align(
-                        alignment: Alignment.topCenter,
-                        child: DetentIconAction(
-                          tooltip: '補助パネルを開く',
-                          icon: const Icon(
-                            FLucideIcons.slidersHorizontal,
-                            size: 16,
-                          ),
-                          onPressed: () => showDetentDialog<void>(
-                            context: context,
-                            builder: (_) =>
-                                SizedBox(height: 440, child: inspector),
+                    _RegionEdge(
+                      end: false,
+                      child: SizedBox(
+                        width: 40,
+                        child: Align(
+                          alignment: Alignment.topCenter,
+                          child: DetentIconAction(
+                            tooltip: '補助パネルを開く',
+                            icon: const Icon(
+                              FLucideIcons.slidersHorizontal,
+                              size: 16,
+                            ),
+                            onPressed: () => showDetentDialog<void>(
+                              context: context,
+                              builder: (_) =>
+                                  SizedBox(height: 440, child: inspector),
+                            ),
                           ),
                         ),
                       ),
@@ -72,42 +89,89 @@ class DetentAppShell extends StatelessWidget {
   );
 }
 
+/// Draws a 1px `border.subtle` rule on one side of a window region: the
+/// trailing side ([end]) for the navigation, the leading side for the
+/// inspector (DESIGN_SYSTEM.md §5.11).
+class _RegionEdge extends StatelessWidget {
+  const _RegionEdge({required this.end, required this.child});
+  final bool end;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    final side = BorderSide(color: DetentTheme.of(context).border);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: end
+            ? BorderDirectional(end: side)
+            : BorderDirectional(start: side),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// The basic container: no fill, an 8px corner and a 1px `border.subtle`
+/// outline (DESIGN_SYSTEM.md §5.11).
+///
+/// It groups content in the flow of a page and shows whatever is behind it,
+/// so it reads the same on every background. It does not react to the
+/// pointer; use [DetentTile] or a button for something to press. Do not nest
+/// frames: split the inside with [DetentDivider] instead. Window regions,
+/// floating plates, displays and status messages have their own surfaces.
+class DetentFrame extends StatelessWidget {
+  const DetentFrame({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+  });
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(DetentRadius.frame),
+      border: Border.all(color: DetentTheme.of(context).border),
+    ),
+    child: Padding(padding: padding, child: child),
+  );
+}
+
+/// A [DetentFrame] with an optional [header] and [footer], each separated
+/// from the content by a [DetentDivider].
 class DetentPanel extends StatelessWidget {
   const DetentPanel({
     super.key,
     required this.child,
     this.header,
     this.footer,
+    @Deprecated(
+      'Panels are no longer filled (DESIGN_SYSTEM.md §5.11), so inset has '
+      'no effect. Remove the argument.',
+    )
     this.inset = false,
     this.padding = const EdgeInsets.all(16),
   });
   final Widget child;
   final Widget? header, footer;
+  @Deprecated(
+    'Panels are no longer filled (DESIGN_SYSTEM.md §5.11), so inset has '
+    'no effect.',
+  )
   final bool inset;
   final EdgeInsetsGeometry padding;
   @override
-  Widget build(BuildContext context) {
-    final t = DetentTheme.of(context);
-    return DetentSurface(
-      color: inset ? t.canvas : t.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(DetentRadius.panel),
-        side: BorderSide(color: t.border),
-      ),
-      child: Padding(
-        padding: padding,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (header != null) ...[header!, const DetentDivider()],
-            child,
-            if (footer != null) ...[const DetentDivider(), footer!],
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => DetentFrame(
+    padding: padding,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (header != null) ...[header!, const DetentDivider()],
+        child,
+        if (footer != null) ...[const DetentDivider(), footer!],
+      ],
+    ),
+  );
 }
 
 class DetentToolbar extends StatelessWidget {
@@ -121,8 +185,9 @@ class DetentToolbar extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: double.infinity,
     padding: const EdgeInsets.all(8),
+    // A window region: unfilled, ruled on the side facing the workspace
+    // (DESIGN_SYSTEM.md §5.11).
     decoration: BoxDecoration(
-      color: DetentTheme.of(context).raised,
       border: Border(bottom: BorderSide(color: DetentTheme.of(context).border)),
     ),
     child: Wrap(
@@ -342,7 +407,11 @@ class DetentStatusBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(8),
-    color: DetentTheme.of(context).surface,
+    // A window region: unfilled, ruled on the side facing the workspace
+    // (DESIGN_SYSTEM.md §5.11).
+    decoration: BoxDecoration(
+      border: Border(top: BorderSide(color: DetentTheme.of(context).border)),
+    ),
     child: DefaultTextStyle.merge(
       style: DetentTheme.of(context).textTheme.caption,
       child: showMark
