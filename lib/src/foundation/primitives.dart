@@ -55,6 +55,69 @@ class DetentSurface extends StatelessWidget {
   );
 }
 
+/// A display window: `bg.display` with a 6px corner, recessed into the
+/// ground by a 2px shade along its inner top edge and a 1px `bg.raised` lip
+/// along its inner bottom edge (DESIGN_SYSTEM.md §5.12).
+///
+/// Readouts such as the Meter and the TaskStatus panel sit in one. High
+/// contrast drops the shading and outlines the window in `border.control`.
+class DetentDisplayWindow extends StatelessWidget {
+  const DetentDisplayWindow({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(8),
+    this.constraints,
+  });
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final BoxConstraints? constraints;
+  @override
+  Widget build(BuildContext context) {
+    final t = DetentTheme.of(context);
+    final radius = BorderRadius.circular(DetentRadius.control);
+    return CustomPaint(
+      foregroundPainter: t.highContrast
+          ? null
+          : _RecessPainter(radius: radius, lip: t.raised),
+      child: Container(
+        constraints: constraints,
+        padding: padding,
+        decoration: BoxDecoration(
+          color: t.display,
+          borderRadius: radius,
+          border: t.highContrast ? Border.all(color: t.controlBorder) : null,
+        ),
+        child: child,
+      ),
+    );
+  }
+}
+
+class _RecessPainter extends CustomPainter {
+  const _RecessPainter({required this.radius, required this.lip});
+  final BorderRadius radius;
+  final Color lip;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    canvas.save();
+    canvas.clipRRect(radius.toRRect(rect));
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, size.width, 2),
+      Paint()..color = DetentColors.black.withValues(alpha: .55),
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(0, size.height - 1, size.width, 1),
+      Paint()..color = lip,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_RecessPainter old) =>
+      old.radius != radius || old.lip != lip;
+}
+
 class DetentBox extends StatelessWidget {
   const DetentBox({super.key, required this.body, this.backgroundColor});
   final Widget body;
@@ -752,7 +815,8 @@ class _DetentHintState extends State<DetentHint> {
   Widget build(BuildContext context) => DetentPopupAnchor(
     controller: controller,
     surfaceColor: DetentTheme.of(context).display,
-    borderColor: DetentColors.transparent,
+    // A floating plate: outlined like the others (DESIGN_SYSTEM.md §5.11).
+    borderColor: DetentTheme.of(context).controlBorder,
     radius: DetentRadius.menu,
     padding: const EdgeInsets.all(8),
     menuChildren: [

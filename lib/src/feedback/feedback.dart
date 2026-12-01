@@ -280,9 +280,7 @@ class DetentMeter extends StatelessWidget {
     return Semantics(
       label: label,
       value: '$value',
-      child: Container(
-        padding: const EdgeInsets.all(8),
-        color: t.display,
+      child: DetentDisplayWindow(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -729,13 +727,9 @@ class DetentTaskStatus extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
+          DetentDisplayWindow(
             constraints: const BoxConstraints(minHeight: 82),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
-              color: t.display,
-              borderRadius: BorderRadius.circular(DetentRadius.panel),
-            ),
             child: DefaultTextStyle(
               style: t.textTheme.body.copyWith(color: foreground),
               child: Row(
