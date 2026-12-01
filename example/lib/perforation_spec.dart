@@ -347,8 +347,9 @@ class _PerforationSpecState extends State<PerforationSpec> {
           initialExtent: 120,
           minLeading: 80,
           minTrailing: 100,
-          leading: _pane(t, 'BROWSER', t.surface),
-          trailing: _pane(t, 'ARRANGE', t.raised),
+          // Window regions are unfilled (DESIGN_SYSTEM.md §5.11).
+          leading: _pane(t, 'BROWSER', t.canvas),
+          trailing: _pane(t, 'ARRANGE', t.canvas),
         ),
       ),
     ),
@@ -385,8 +386,8 @@ class _PerforationSpecState extends State<PerforationSpec> {
     children: [
       DecoratedBox(
         decoration: BoxDecoration(
-          color: t.surface,
-          borderRadius: BorderRadius.circular(DetentRadius.control),
+          border: Border.all(color: t.border),
+          borderRadius: BorderRadius.circular(DetentRadius.frame),
         ),
         child: const Padding(
           padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -412,7 +413,7 @@ class _PerforationSpecState extends State<PerforationSpec> {
         borderRadius: BorderRadius.circular(DetentRadius.panel),
         child: DetentAppShell(
           navigation: ColoredBox(
-            color: t.chrome,
+            color: t.canvas,
             child: SingleChildScrollView(
               primary: false,
               padding: const EdgeInsets.all(10),

@@ -154,13 +154,8 @@ class _MaterialWorkspaceState extends State<MaterialWorkspace> {
               ),
             ),
             const SizedBox(height: 16),
-            Container(
+            DetentDisplayWindow(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
-                color: t.display,
-                borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: t.controlBorder),
-              ),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
