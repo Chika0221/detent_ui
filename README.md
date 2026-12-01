@@ -127,6 +127,8 @@ Select はホストが値を管理する選択専用、ComboBox は文字入力�
 - `DetentPanel` は塗りをやめ、`DetentFrame` に見出しと足元を付けたものになりました。`inset` は効果がなくなったため非推奨です。
 - 窓の領域を塗らなくなりました。AppShell の navigation・inspector、`DetentToolbar`、`DetentStatusBar`、`DetentNavigationRail` は作業面と同じ `canvas` の上に置き、作業面に向いた一辺だけに罫線を引きます（navigation は右、inspector は左、Toolbar は下、StatusBar は上）。navigation と inspector の罫線は AppShell が引くので、中に置く内容で縁を描かないでください。
 - 浮く板（メニュー・Toast・Dialog など）、表示窓（Meter など）、状態の面（InlineAlert など）は今までどおり塗ります。
+- 浮く板は影を付けず、`raised` の塗りと `border.control` の輪郭だけで描きます。入力欄の右クリックメニューもこの形にそろえました。`DetentSurface.elevation` は効果がなくなったため非推奨です。
+- `DetentMenuBar` は窓の領域として塗りと角丸の枠をやめ、窓の幅に広げて下辺の罫線だけにしました。
 
 ```dart
 const DetentFrame(child: Text('サンプリング条件'));
