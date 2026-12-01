@@ -691,6 +691,11 @@ class _GalleryBodyState extends State<GalleryBody> {
               ),
             ),
             card(
+              51,
+              'Frame',
+              const DetentFrame(child: Text('塗らずに輪郭だけで内容をまとめる。')),
+            ),
+            card(
               30,
               'Toolbar',
               DetentToolbar(
@@ -1029,8 +1034,12 @@ class _GalleryBodyState extends State<GalleryBody> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              ColoredBox(
-                color: theme.chrome,
+              // Window regions are unfilled and ruled toward the content
+              // (DESIGN_SYSTEM.md §5.11).
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border(bottom: BorderSide(color: theme.border)),
+                ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 16,
@@ -1061,7 +1070,6 @@ class _GalleryBodyState extends State<GalleryBody> {
               width: constraints.maxWidth < 1280 ? 208 : 224,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: theme.chrome,
                   border: Border(right: BorderSide(color: theme.border)),
                 ),
                 child: SingleChildScrollView(
