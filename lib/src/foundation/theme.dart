@@ -28,6 +28,9 @@ abstract final class DetentRadius {
   /// Menus, popovers, tooltips, and toasts.
   static const menu = DetentTokens.primitive_radius_menu;
 
+  /// [DetentFrame]: the outline-only container (DESIGN_SYSTEM.md §5.11).
+  static const frame = DetentTokens.primitive_radius_frame;
+
   /// Panels, cards, dialogs, and displays.
   static const panel = DetentTokens.primitive_radius_panel;
 
