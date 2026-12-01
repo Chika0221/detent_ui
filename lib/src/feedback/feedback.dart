@@ -128,8 +128,9 @@ class DetentProgress extends StatelessWidget {
             phase: phase,
             color: ink,
             // On a coloured host, such as a loading button, the track is
-            // a faint version of the given colour.
-            track: color?.withValues(alpha: .3) ?? t.controlBorder,
+            // a faint version of the given colour, faint enough that the
+            // moving arc reads first.
+            track: color?.withValues(alpha: .12) ?? t.controlBorder,
             sheen: t.inverse,
             pulse: pulse,
             circular: !linear,

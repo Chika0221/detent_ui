@@ -96,6 +96,21 @@ class _DetentButtonState extends State<DetentButton> {
       transform: Matrix4.translationValues(0, pressed ? 2 : 0, 0),
       child: child,
     );
+    // The key's resting face; its bottom face sinks from it, and a coloured
+    // key takes its outline from it too (DESIGN_SYSTEM.md §5.13).
+    final restingFace = switch (widget.variant) {
+      DetentButtonVariant.primary => t.accent,
+      DetentButtonVariant.danger => t.danger,
+      _ => t.raised,
+    };
+    final coloured =
+        widget.variant == DetentButtonVariant.primary ||
+        widget.variant == DetentButtonVariant.danger;
+    final outline = widget.variant == DetentButtonVariant.quiet
+        ? DetentColors.transparent
+        : coloured && !t.highContrast
+        ? detentKeyBase(restingFace)
+        : t.controlBorder;
     final fallback = Stack(
       children: [
         if (widget.variant != DetentButtonVariant.quiet && !t.highContrast)
@@ -103,7 +118,7 @@ class _DetentButtonState extends State<DetentButton> {
             top: 2,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: t.controlBorder,
+                color: detentKeyBase(restingFace),
                 borderRadius: BorderRadius.circular(DetentRadius.control),
               ),
             ),
@@ -117,11 +132,7 @@ class _DetentButtonState extends State<DetentButton> {
               decoration: BoxDecoration(
                 color: bg,
                 borderRadius: BorderRadius.circular(DetentRadius.control),
-                border: Border.all(
-                  color: widget.variant == DetentButtonVariant.quiet
-                      ? DetentColors.transparent
-                      : t.controlBorder,
-                ),
+                border: Border.all(color: outline),
               ),
             ),
           ),
@@ -378,7 +389,7 @@ class DetentKeycap extends StatelessWidget {
                     top: 2,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: t.controlBorder,
+                        color: detentKeyBase(t.raised),
                         borderRadius: BorderRadius.circular(
                           DetentRadius.control,
                         ),
@@ -1383,7 +1394,7 @@ class _KnobPainter extends CustomPainter {
     c.drawCircle(
       center + const Offset(1, 2),
       disc,
-      Paint()..color = t.controlBorder,
+      Paint()..color = detentKeyBase(t.raised),
     );
     c.drawCircle(center, disc, Paint()..color = t.raised);
     c.drawCircle(center, disc, line);

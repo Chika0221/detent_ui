@@ -368,6 +368,11 @@ class DetentFocusRing extends StatelessWidget {
   );
 }
 
+/// The bottom face of a key: its face colour sunk 35% toward black
+/// (DESIGN_SYSTEM.md §5.13). It is always darker than the face, so a key reads
+/// as lit from above in every theme, and a coloured key keeps its colour.
+Color detentKeyBase(Color face) => Color.lerp(face, DetentColors.black, .35)!;
+
 const detentPalettes = <String, Map<String, Color>>{
   'light': {
     'bg.canvas': DetentTokens.semantic_light_color_bg_canvas,
