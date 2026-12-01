@@ -126,7 +126,7 @@ Nothingからは、構造を見せる考え方、モノクロを中心とした�
 | C26 | DetentContextMenu | 右クリック／Shift+F10、選択に対応 | P1 |
 | C27 | DetentCommandPalette | コマンド検索、分類、キー表示 | P1 |
 | C28 | DetentAppShell | メニュー、ナビ、本文、補助領域、status | P0 |
-| C29 | DetentPanel | header / content / footer、inset / raised | P0 |
+| C29 | DetentPanel | header / content / footer。DetentFrame に見出しと足元を付けたもの（§5.11）。`inset` は非推奨 | P0 |
 | C30 | DetentToolbar | 操作群、区切り、overflow | P0 |
 | C31 | DetentSplitView | リサイズ、最小幅、折り畳み。境界はGrip（§5.8） | P1 |
 | C32 | DetentStatusBar | 保存・接続・処理状態、クリック可能項目。右端にChassisMark | P1 |
@@ -148,6 +148,7 @@ Nothingからは、構造を見せる考え方、モノクロを中心とした�
 | C48 | DetentScrollArea | 常時／自動スクロールバー、大量データ | P0 |
 | C49 | DetentGrip | 境界・行を掴んで動かせる印（Perforation P1） | P1 |
 | C50 | DetentChassisMark | ウィンドウの筐体の刻印、1ウィンドウに1つ（Perforation P3） | P2 |
+| C51 | DetentFrame | 基本の入れ物。塗りなし、角丸8、1pxの border.subtle の輪郭。触れられず、入れ子にしない（§5.11） | P0 |
 
 Theme、Typography、Icon、Divider、FocusRing、MotionPolicyは共通基盤とし、上記48部品を支える。業務固有のチャット、エディター、再生エンジン、ファイル管理は追加層で構成する。
 

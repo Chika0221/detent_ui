@@ -1,6 +1,6 @@
 # Detent Design System
 
-Flutter デスクトップ向けの UI パッケージ。50部品（C01–C50）を
+Flutter デスクトップ向けの UI パッケージ。51部品（C01–C51）を
 `Detent` 接頭辞の Widget として実装しています。デザイン版は0.4、実装版は0.9.0です。描画とアニメーションはすべてFlutterで実装しています。
 
 ## ギャラリー
@@ -119,6 +119,20 @@ Select はホストが値を管理する選択専用、ComboBox は文字入力�
 
 [ComboBoxの候補面](example/screenshots/combobox.png)も確認できます。
 
+## 次の版の変更点
+
+面の扱いを `DESIGN_SYSTEM.md` §5.11 に揃えました。
+
+- 基本の入れ物 `DetentFrame`（C51）を追加しました。塗りなし、角丸8（`DetentRadius.frame`）、1pxの `border.subtle` の輪郭だけです。触れられない部品で、入れ子にはしません。中は `DetentDivider` で区切ります。
+- `DetentPanel` は塗りをやめ、`DetentFrame` に見出しと足元を付けたものになりました。`inset` は効果がなくなったため非推奨です。
+- 窓の領域を塗らなくなりました。AppShell の navigation・inspector、`DetentToolbar`、`DetentStatusBar`、`DetentNavigationRail` は作業面と同じ `canvas` の上に置き、作業面に向いた一辺だけに罫線を引きます（navigation は右、inspector は左、Toolbar は下、StatusBar は上）。navigation と inspector の罫線は AppShell が引くので、中に置く内容で縁を描かないでください。
+- 浮く板（メニュー・Toast・Dialog など）、表示窓（Meter など）、状態の面（InlineAlert など）は今までどおり塗ります。
+
+```dart
+const DetentFrame(child: Text('サンプリング条件'));
+const DetentPanel(header: Text('表示設定'), child: Text('即時に反映されます'));
+```
+
 ## 0.9.0 の変更点
 
 - 文字の役割を `DESIGN_SYSTEM.md` §5.2 に揃えました：`page`・`section`・`componentTitle`・`control`・`body`・`caption`・`label`・`readout`。旧名（`bodyMedium`・`bodySmall`・`labelLarge`・`sectionTitle`・`title`）は非推奨で、0.10 の後に削除します。
@@ -141,7 +155,7 @@ Select はホストが値を管理する選択専用、ComboBox は文字入力�
 ## 実装内容
 
 - 全48 Widget: controls / inputs / navigation / layout / data / feedback。
-- 正本JSONから生成した364トークン。4色テーマ、3密度、OSに追従するreduced motion。
+- 正本JSONから生成した365トークン。4色テーマ、3密度、OSに追従するreduced motion。
 - Manrope、IBM Plex Sans JP（400 / 500 / 600）をライセンスと共に同梱。
 - Lucide 16px。`forui_lucide` はアイコン資産だけを供給し、ForuiのUI部品には依存しません。
 - ボタンの配置領域は標準50px（操作面40＋底面2＋上下フォーカス余白8）。
