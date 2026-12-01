@@ -1,211 +1,188 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:flutter/widgets.dart';
+import 'package:detent_ui/detent_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:detent_ui/detent_ui.dart';
 
 // Run from the package root as well as the standalone example.
 // ignore: avoid_relative_lib_imports
 import '../lib/main.dart';
-import '../lib/component_catalog.dart';
 // ignore: avoid_relative_lib_imports
-import '../lib/workshop_navigation.dart';
-
-/// Set with --dart-define=DETENT_PROPOSAL=a|b to keep proposal shots apart.
-const shotPrefix = bool.hasEnvironment('DETENT_PROPOSAL')
-    ? '${String.fromEnvironment('DETENT_PROPOSAL')}-'
-    : '';
+import '../lib/pages.dart';
+import 'fonts.dart';
 
 void main() {
-  setUpAll(() async {
-    final icons = FontLoader('packages/forui_lucide/ForuiLucideIcons')
-      ..addFont(rootBundle.load('packages/forui_lucide/assets/lucide.ttf'));
-    await icons.load();
-    for (final family in ['Manrope', 'IBM Plex Sans JP']) {
-      final loader = FontLoader('packages/detent_ui/$family');
-      loader.addFont(
-        rootBundle.load(
-          'packages/detent_ui/assets/fonts/${family == 'Manrope' ? 'Manrope.ttf' : 'IBMPlexSansJP-Regular.ttf'}',
-        ),
-      );
-      // Load the bundled Japanese weights too, so 500/600 text is drawn
-      // with the real font instead of a synthesized bold.
-      if (family != 'Manrope') {
-        for (final weight in ['Medium', 'SemiBold']) {
-          loader.addFont(
-            rootBundle.load(
-              'packages/detent_ui/assets/fonts/IBMPlexSansJP-$weight.ttf',
+  setUpAll(loadGalleryFonts);
+
+  void desktop(WidgetTester t, [Size size = const Size(1440, 1000)]) {
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = size;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+  }
+
+  testWidgets('every page renders in the four themes with 200% text', (
+    t,
+  ) async {
+    desktop(t);
+    final numbers = <String>{};
+    for (final page in GalleryPage.values) {
+      for (final dark in [false, true]) {
+        for (final high in [false, true]) {
+          await t.pumpWidget(
+            DetentApp(
+              home: MediaQuery(
+                data: const MediaQueryData(
+                  size: Size(1440, 1000),
+                  textScaler: TextScaler.linear(2),
+                ),
+                child: DetentTheme(
+                  data: DetentThemeData(
+                    brightness: dark ? Brightness.dark : Brightness.light,
+                    highContrast: high,
+                    motion: DetentMotion.reduced,
+                  ),
+                  child: DetentBox(
+                    body: GalleryBody(
+                      page: page,
+                      onChanged: (_) {},
+                      compact: false,
+                    ),
+                  ),
+                ),
+              ),
             ),
+          );
+          await t.pump(const Duration(milliseconds: 200));
+          expect(
+            t.takeException(),
+            isNull,
+            reason: '${page.title} dark=$dark high=$high',
           );
         }
       }
-      await loader.load();
-    }
-  });
-  testWidgets('all 51 component cards render across themes and large text', (
-    t,
-  ) async {
-    t.view.devicePixelRatio = 1;
-    t.view.physicalSize = const Size(1440, 1000);
-    addTearDown(t.view.resetPhysicalSize);
-    addTearDown(t.view.resetDevicePixelRatio);
-    for (final dark in [false, true]) {
-      for (final high in [false, true]) {
-        final theme = DetentThemeData(
-          brightness: dark ? Brightness.dark : Brightness.light,
-          highContrast: high,
-          motion: DetentMotion.reduced,
-        );
-        await t.pumpWidget(
-          DetentApp(
-            home: MediaQuery(
-              data: const MediaQueryData(
-                size: Size(1440, 1000),
-                textScaler: TextScaler.linear(2),
-              ),
-              child: DetentTheme(
-                data: theme,
-                child: const DetentBox(body: GalleryBody()),
-              ),
-            ),
-          ),
-        );
-        await t.pump(const Duration(milliseconds: 200));
-        expect(find.byType(DetentButton), findsWidgets);
-        for (var i = 1; i <= 51; i++) {
-          expect(find.text('C${i.toString().padLeft(2, '0')}'), findsOneWidget);
+      for (var i = 1; i <= 51; i++) {
+        final id = 'C${i.toString().padLeft(2, '0')}';
+        if (find.text(id).evaluate().isNotEmpty) {
+          expect(numbers.add(id), isTrue, reason: '$id appears on one page');
+          expect(find.text(id), findsOneWidget, reason: '$id on ${page.title}');
         }
-        expect(
-          t.takeException(),
-          isNull,
-          reason: 'dark=$dark high=$high scale=2',
-        );
       }
+    }
+    expect(numbers, hasLength(51), reason: 'all 51 components have a card');
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('pages open from the sidebar and the compact menu', (t) async {
+    for (final width in [390.0, 1024.0, 1920.0]) {
+      desktop(t, Size(width, 1000));
+      await t.pumpWidget(const DetentGallery());
+      await t.pump(const Duration(milliseconds: 300));
+      expect(t.takeException(), isNull, reason: 'width=$width');
+      expect(find.text('色'), findsWidgets);
+      if (width == 390) {
+        expect(find.byType(DetentSidebarItem), findsNothing);
+        await t.tap(find.widgetWithText(DetentDropdownMenu, '色'));
+        await t.pump(const Duration(milliseconds: 300));
+        await t.tap(find.text('画面作例 / 一覧と詳細'));
+        await t.pump(const Duration(milliseconds: 300));
+        expect(find.widgetWithText(DetentDropdownMenu, '一覧と詳細'), findsOne);
+      } else {
+        await t.tap(find.widgetWithText(DetentSidebarItem, '一覧と詳細'));
+        await t.pump(const Duration(milliseconds: 300));
+      }
+      expect(find.text('素材編集ワークスペース').hitTestable(), findsOneWidget);
+      expect(t.takeException(), isNull, reason: 'width=$width');
     }
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 2));
   });
-  testWidgets('gallery navigation works at compact and desktop widths', (
-    t,
-  ) async {
-    t.view.devicePixelRatio = 1;
-    addTearDown(t.view.resetPhysicalSize);
-    addTearDown(t.view.resetDevicePixelRatio);
-    for (final width in [390.0, 1024.0, 1440.0, 1920.0]) {
-      t.view.physicalSize = Size(width, 1000);
-      final boundary = GlobalKey();
-      await t.pumpWidget(
-        RepaintBoundary(key: boundary, child: const DetentGallery()),
-      );
-      await t.pump(const Duration(seconds: 1));
-      expect(t.takeException(), isNull, reason: 'width=$width');
-      for (final type in [
-        DetentIconButton,
-        DetentToggleButton,
-        DetentKeycap,
-        DetentCheckbox,
-        DetentSwitch,
-        DetentSlider,
-        DetentRangeSlider,
-        DetentRotaryKnob,
-        DetentSegmentedControl<int>,
-        DetentRadioGroup<int>,
-        DetentTabs<String>,
-        DetentTreeView<String>,
-      ]) {
-        expect(find.byType(type), findsWidgets, reason: '$type is covered');
-      }
-      if (width == 390) {
-        await t.tap(find.widgetWithText(DetentDropdownMenu, '操作部品'));
-        await t.pump(const Duration(milliseconds: 300));
-        await t.tap(find.text('素材ワークスペース'));
-        await t.pump(const Duration(milliseconds: 300));
-        expect(
-          find.widgetWithText(DetentDropdownMenu, '素材ワークスペース'),
-          findsOneWidget,
-        );
-        expect(find.text('素材編集ワークスペース').hitTestable(), findsOneWidget);
-        expect(t.takeException(), isNull);
-      }
-      Future<void> capture(String name) async {
-        await t.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 100)),
-        );
-        await t.pump();
-        await t.pump(const Duration(milliseconds: 400));
-        await t.runAsync(() async {
-          final render =
-              boundary.currentContext!.findRenderObject()!
-                  as RenderRepaintBoundary;
-          final img = await render.toImage();
-          final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
-          File('/tmp/detent-gallery-$shotPrefix$name.png')
-              .writeAsBytesSync(bytes!.buffer.asUint8List());
-          img.dispose();
-        });
-      }
 
-      if (width == 1024) await capture('narrow');
-      if (width == 1440) {
-        await capture('light');
-        await t.ensureVisible(find.text('C16'));
-        await t.pump();
-        await t.tap(
-          find.descendant(
-            of: find.byType(DetentSelect<int>),
-            matching: find.byType(EditableText),
-          ),
-        );
-        await t.pump();
-        await capture('select');
-        await t.sendKeyEvent(LogicalKeyboardKey.escape);
-        await t.pump();
-        await t.tap(
-          find.descendant(
-            of: find.byType(DetentComboBox<int>),
-            matching: find.byType(EditableText),
-          ),
-        );
-        await t.pump();
-        await capture('combobox');
-        await t.sendKeyEvent(LogicalKeyboardKey.escape);
-        await t.pump();
-        await t.ensureVisible(find.text('C20'));
-        await t.pump();
-        await capture('navigation');
-        await t.drag(
-          find.byType(DetentScrollArea).first,
-          const Offset(0, 5000),
-        );
+  testWidgets('screenshots of the gallery', (t) async {
+    desktop(t);
+    final boundary = GlobalKey();
+    await t.pumpWidget(
+      RepaintBoundary(key: boundary, child: const DetentGallery()),
+    );
+    await t.pump(const Duration(milliseconds: 300));
+
+    Future<void> capture(String name) async {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
+      await t.runAsync(() async {
+        final render =
+            boundary.currentContext!.findRenderObject()!
+                as RenderRepaintBoundary;
+        final img = await render.toImage();
+        final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+        File('/tmp/detent-gallery-$name.png')
+            .writeAsBytesSync(bytes!.buffer.asUint8List());
+        img.dispose();
+      });
+    }
+
+    Future<void> open(String title) async {
+      await t.tap(find.widgetWithText(DetentSidebarItem, title));
+      await t.pump(const Duration(milliseconds: 300));
+      expect(t.takeException(), isNull, reason: title);
+    }
+
+    Future<void> setDark(bool on) async {
+      final toggle = find.widgetWithText(DetentToggleButton, 'Dark');
+      if (t.widget<DetentToggleButton>(toggle).value != on) {
+        await t.tap(toggle);
         await t.pump(const Duration(seconds: 1));
-        await t.tap(find.text('Dark'));
-        await t.pump();
-        await t.pump(const Duration(seconds: 1));
-        await t.pump(const Duration(seconds: 1));
-        await t.pump(const Duration(seconds: 1));
-        await capture('dark');
-        final workspace = find.widgetWithText(WorkshopNavigationItem, '作業領域');
-        await t.tap(workspace);
-        await t.pump(const Duration(milliseconds: 300));
-        expect(t.widget<WorkshopNavigationItem>(workspace).selected, isTrue);
-        expect(find.text('C28').hitTestable(), findsOneWidget);
-        await capture('workspace');
-        final feedback = find.widgetWithText(WorkshopNavigationItem, '状態と通知');
-        await t.tap(feedback);
-        await t.pump(const Duration(milliseconds: 300));
-        expect(t.widget<WorkshopNavigationItem>(feedback).selected, isTrue);
-        await capture('feedback');
-        await t.tap(find.text('Dark'));
-        await t.pump();
-        await t.tap(find.widgetWithText(WorkshopNavigationItem, '素材ワークスペース'));
-        await t.pump(const Duration(milliseconds: 300));
-        expect(find.text('素材編集ワークスペース').hitTestable(), findsOneWidget);
-        await capture('material');
       }
     }
+
+    await capture('colors');
+    await open('面と窓の領域');
+    await capture('surface');
+    await open('操作部品');
+    await capture('light');
+    await open('入力');
+    final select = find.descendant(
+      of: find.byType(DetentSelect<int>).first,
+      matching: find.byType(EditableText),
+    );
+    await t.ensureVisible(select);
+    await t.pump();
+    await t.tap(select);
+    await t.pump();
+    await capture('select');
+    await t.sendKeyEvent(LogicalKeyboardKey.escape);
+    await t.pump();
+    await t.tap(
+      find.descendant(
+        of: find.byType(DetentComboBox<int>).first,
+        matching: find.byType(EditableText),
+      ),
+    );
+    await t.pump();
+    await capture('combobox');
+    await t.sendKeyEvent(LogicalKeyboardKey.escape);
+    await t.pump();
+    await open('ナビゲーション');
+    await capture('navigation');
+    await setDark(true);
+    await open('操作部品');
+    await capture('dark');
+    await open('作業領域');
+    await capture('workspace');
+    await open('状態と通知');
+    await capture('feedback');
+    await setDark(false);
+    await open('設定フォーム');
+    await capture('settings');
+    await open('一覧と詳細');
+    await capture('material');
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 2));
   });

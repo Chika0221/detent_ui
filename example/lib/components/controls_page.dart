@@ -1,0 +1,445 @@
+import 'package:detent_ui/detent_ui.dart';
+import 'package:flutter/widgets.dart';
+
+import '../spec/sheet.dart';
+
+const componentLead = '上の段は触れる例、罫線の下は状態を止めて並べたもの。hover・押下・フォーカスは触って確かめる。';
+
+const viewOptions = [
+  DetentOption(0, '一覧', icon: FLucideIcons.list),
+  DetentOption(1, 'グリッド', icon: FLucideIcons.layoutGrid),
+  DetentOption(2, '比較', icon: FLucideIcons.columns2),
+];
+
+/// C01–C12: buttons, keys, toggles and value controls.
+class ControlsPage extends StatefulWidget {
+  const ControlsPage({super.key});
+
+  @override
+  State<ControlsPage> createState() => _ControlsPageState();
+}
+
+class _ControlsPageState extends State<ControlsPage> {
+  bool bold = true, autosave = true, grid = false;
+  bool? check = true;
+  int view = 0;
+  double value = 68, step = 12.5;
+  RangeValues range = const RangeValues(25, 80);
+
+  @override
+  Widget build(BuildContext context) {
+    void tap() => showSaved(context);
+    return SpecPage(
+      part: '部品',
+      number: 8,
+      title: '操作部品',
+      lead:
+          'ボタン・キー・切り替え・値の調整。厚みを持つのはこれらの操作部品だけで、底面は面の色を黒へ 35% 寄せた影になる（§5.13）。'
+          '$componentLead',
+      children: [
+        SpecGroup(
+          title: 'ボタンとキー',
+          children: [
+            SpecCell(
+              id: 1,
+              label: 'Button',
+              example: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  DetentButton(
+                    label: '保存',
+                    icon: FLucideIcons.save,
+                    variant: DetentButtonVariant.primary,
+                    onPressed: tap,
+                  ),
+                  DetentButton(label: '書き出し', onPressed: tap),
+                  DetentButton(
+                    label: '削除',
+                    variant: DetentButtonVariant.danger,
+                    onPressed: tap,
+                  ),
+                ],
+              ),
+              states: [
+                Specimen(
+                  'Secondary',
+                  DetentButton(label: '取消', onPressed: () {}),
+                ),
+                Specimen(
+                  'Primary',
+                  DetentButton(
+                    label: '保存',
+                    variant: DetentButtonVariant.primary,
+                    onPressed: () {},
+                  ),
+                ),
+                Specimen(
+                  'Quiet',
+                  DetentButton(
+                    label: '詳細',
+                    variant: DetentButtonVariant.quiet,
+                    onPressed: () {},
+                  ),
+                ),
+                Specimen(
+                  'Danger',
+                  DetentButton(
+                    label: '削除',
+                    variant: DetentButtonVariant.danger,
+                    onPressed: () {},
+                  ),
+                ),
+                const Specimen(
+                  '読み込み中',
+                  DetentButton(label: '処理中', loading: true),
+                ),
+                const Specimen('無効', DetentButton(label: '保存')),
+                Specimen(
+                  '切り替え（オン）',
+                  DetentButton(label: 'グリッド', selected: true, onPressed: () {}),
+                ),
+                Specimen(
+                  '切り替え（オフ）',
+                  DetentButton(
+                    label: 'グリッド',
+                    selected: false,
+                    onPressed: () {},
+                  ),
+                ),
+              ],
+              note: 'Secondary の輪郭は灰色の border.control、Primary・Danger は輪郭も底面も面の色から作る。',
+            ),
+            SpecCell(
+              id: 2,
+              label: 'IconButton',
+              example: Wrap(
+                spacing: 8,
+                children: [
+                  DetentIconButton(
+                    icon: FLucideIcons.plus,
+                    tooltip: '新規作成',
+                    onPressed: tap,
+                  ),
+                  DetentIconButton(
+                    icon: FLucideIcons.ellipsis,
+                    tooltip: 'その他',
+                    onPressed: tap,
+                  ),
+                ],
+              ),
+              states: [
+                Specimen(
+                  '通常',
+                  DetentIconButton(
+                    icon: FLucideIcons.search,
+                    tooltip: '検索',
+                    onPressed: () {},
+                  ),
+                ),
+                const Specimen(
+                  '無効',
+                  DetentIconButton(icon: FLucideIcons.trash2, tooltip: '削除'),
+                ),
+              ],
+              note: 'アイコンだけの操作は tooltip と読み上げの名前を必ず持つ。',
+            ),
+            SpecCell(
+              id: 3,
+              label: 'ToggleButton',
+              example: DetentToggleButton(
+                label: '太字',
+                icon: FLucideIcons.bold,
+                value: bold,
+                onChanged: (v) => setState(() => bold = v),
+              ),
+              states: [
+                Specimen(
+                  'オフ',
+                  DetentToggleButton(
+                    label: '斜体',
+                    value: false,
+                    onChanged: (_) {},
+                  ),
+                ),
+                Specimen(
+                  'オン',
+                  DetentToggleButton(
+                    label: '斜体',
+                    value: true,
+                    onChanged: (_) {},
+                  ),
+                ),
+                const Specimen(
+                  '無効',
+                  DetentToggleButton(label: '斜体', value: true),
+                ),
+              ],
+            ),
+            SpecCell(
+              id: 4,
+              label: 'Keycap',
+              example: const Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  DetentKeycap(label: 'Ctrl'),
+                  DetentKeycap(label: 'Shift', units: 1.5),
+                  DetentKeycap(label: 'K'),
+                ],
+              ),
+              states: const [
+                Specimen('1u', DetentKeycap(label: 'A')),
+                Specimen('1.5u', DetentKeycap(label: 'Tab', units: 1.5)),
+                Specimen('2u', DetentKeycap(label: 'Enter', units: 2)),
+                Specimen('押下', DetentKeycap(label: 'K', pressed: true)),
+              ],
+              note: '表示用のキー。押せる操作には Button を使う。',
+            ),
+          ],
+        ),
+        SpecGroup(
+          title: '切り替えと選択',
+          children: [
+            SpecCell(
+              id: 5,
+              label: 'SegmentedControl',
+              example: DetentSegmentedControl(
+                options: viewOptions,
+                value: view,
+                onChanged: (v) => setState(() => view = v),
+              ),
+              states: [
+                Specimen(
+                  '選べない選択肢',
+                  DetentSegmentedControl(
+                    options: const [
+                      DetentOption(0, '前'),
+                      DetentOption(1, '後', enabled: false),
+                    ],
+                    value: 0,
+                    onChanged: (_) {},
+                  ),
+                ),
+                const Specimen(
+                  '無効',
+                  DetentSegmentedControl(
+                    options: [DetentOption(0, '前'), DetentOption(1, '後')],
+                    value: 1,
+                  ),
+                ),
+              ],
+            ),
+            SpecCell(
+              id: 6,
+              label: 'Checkbox',
+              example: DetentCheckbox(
+                value: check,
+                tristate: true,
+                label: 'すべて選択',
+                onChanged: (v) => setState(() => check = v),
+              ),
+              states: [
+                Specimen('オフ', DetentCheckbox(value: false, onChanged: (_) {})),
+                Specimen('オン', DetentCheckbox(value: true, onChanged: (_) {})),
+                Specimen(
+                  '一部',
+                  DetentCheckbox(
+                    value: null,
+                    tristate: true,
+                    onChanged: (_) {},
+                  ),
+                ),
+                const Specimen('無効', DetentCheckbox(value: true)),
+              ],
+            ),
+            SpecCell(
+              id: 7,
+              label: 'RadioGroup',
+              example: DetentRadioGroup(
+                options: viewOptions,
+                value: view,
+                onChanged: (v) => setState(() => view = v),
+              ),
+              states: [
+                Specimen(
+                  '選べない選択肢',
+                  DetentRadioGroup(
+                    options: const [
+                      DetentOption(0, '標準'),
+                      DetentOption(1, '高画質（要ライセンス）', enabled: false),
+                    ],
+                    value: 0,
+                    onChanged: (_) {},
+                  ),
+                ),
+              ],
+            ),
+            SpecCell(
+              id: 8,
+              label: 'Switch',
+              example: Wrap(
+                spacing: 24,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  DetentSwitch(
+                    value: autosave,
+                    label: '自動保存',
+                    onChanged: (v) => setState(() => autosave = v),
+                  ),
+                  DetentSwitch(
+                    value: grid,
+                    axis: Axis.horizontal,
+                    label: 'グリッド',
+                    onChanged: (v) => setState(() => grid = v),
+                  ),
+                ],
+              ),
+              states: [
+                Specimen('オフ', DetentSwitch(value: false, onChanged: (_) {})),
+                Specimen('オン', DetentSwitch(value: true, onChanged: (_) {})),
+                const Specimen('無効', DetentSwitch(value: true)),
+              ],
+              note: '既定は縦のスライドスイッチ。状態はつまみの位置と刻印の濃さで示し、色に頼らない。',
+            ),
+          ],
+        ),
+        SpecGroup(
+          title: '値の調整',
+          children: [
+            SpecCell(
+              id: 9,
+              label: 'Slider',
+              example: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 8,
+                children: [
+                  DetentSlider(
+                    value: value,
+                    max: 100,
+                    label: '出力品質',
+                    onChanged: (v) => setState(() => value = v),
+                  ),
+                  Text('${value.round()}%'),
+                ],
+              ),
+              states: [
+                Specimen(
+                  '刻み（5段）',
+                  DetentSlider(
+                    value: 50,
+                    max: 100,
+                    divisions: 4,
+                    length: 120,
+                    onChanged: (_) {},
+                  ),
+                ),
+                const Specimen(
+                  '無効',
+                  DetentSlider(value: 30, max: 100, length: 120),
+                ),
+                Specimen(
+                  '縦',
+                  DetentSlider(
+                    value: value,
+                    max: 100,
+                    axis: Axis.vertical,
+                    length: 120,
+                    label: '出力品質（縦）',
+                    onChanged: (v) => setState(() => value = v),
+                  ),
+                ),
+              ],
+            ),
+            SpecCell(
+              id: 10,
+              label: 'RangeSlider',
+              example: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 8,
+                children: [
+                  DetentRangeSlider(
+                    values: range,
+                    max: 100,
+                    label: '範囲',
+                    onChanged: (v) => setState(() => range = v),
+                  ),
+                  Text('${range.start.round()} – ${range.end.round()}'),
+                ],
+              ),
+              states: [
+                const Specimen(
+                  '無効',
+                  DetentRangeSlider(
+                    values: RangeValues(20, 60),
+                    max: 100,
+                    length: 120,
+                  ),
+                ),
+                Specimen(
+                  '縦',
+                  DetentRangeSlider(
+                    values: range,
+                    max: 100,
+                    axis: Axis.vertical,
+                    length: 120,
+                    label: '範囲（縦）',
+                    onChanged: (v) => setState(() => range = v),
+                  ),
+                ),
+              ],
+            ),
+            SpecCell(
+              id: 11,
+              label: 'RotaryKnob',
+              example: DetentRotaryKnob(
+                value: value,
+                label: 'ズーム',
+                valueLabel: '${value.round()}%',
+                onChanged: (v) => setState(() => value = v),
+              ),
+              states: const [
+                Specimen(
+                  '無効',
+                  DetentRotaryKnob(value: 40, label: '音量', size: 64),
+                ),
+              ],
+              note: '外周の弧が値まで濃く埋まる。ドラッグ・ホイール・矢印キーで回す。',
+            ),
+            SpecCell(
+              id: 12,
+              label: 'NumberStepper',
+              example: DetentNumberStepper(
+                value: step,
+                min: 0,
+                max: 100,
+                step: .5,
+                fractionDigits: 1,
+                unit: '%',
+                label: '余白',
+                onChanged: (v) => setState(() => step = v),
+              ),
+              states: [
+                Specimen(
+                  '下限',
+                  DetentNumberStepper(
+                    value: 0,
+                    min: 0,
+                    max: 10,
+                    label: '下限の例',
+                    onChanged: (_) {},
+                  ),
+                ),
+                const Specimen(
+                  '無効',
+                  DetentNumberStepper(value: 4, unit: 'px', label: '無効の例'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
