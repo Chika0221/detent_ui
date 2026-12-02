@@ -3446,5 +3446,54 @@
       "value": 1,
       "unit": "px"
     }
+  },
+  "hatch.stroke": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1,
+      "unit": "px"
+    }
+  },
+  "hatch.spacing": {
+    "$type": "dimension",
+    "$value": {
+      "value": 7,
+      "unit": "px"
+    }
+  },
+  "hatch.band.height": {
+    "$type": "dimension",
+    "$value": {
+      "value": 28,
+      "unit": "px"
+    }
+  },
+  "hatch.band.radius": {
+    "$type": "dimension",
+    "$value": {
+      "value": 2,
+      "unit": "px"
+    }
+  },
+  "hatch.knockout.paddingX": {
+    "$type": "dimension",
+    "$value": {
+      "value": 6,
+      "unit": "px"
+    }
+  },
+  "hatch.knockout.paddingY": {
+    "$type": "dimension",
+    "$value": {
+      "value": 2,
+      "unit": "px"
+    }
+  },
+  "hatch.knockout.radius": {
+    "$type": "dimension",
+    "$value": {
+      "value": 4,
+      "unit": "px"
+    }
   }
 }

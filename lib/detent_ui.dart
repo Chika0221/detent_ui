@@ -18,6 +18,7 @@ export 'src/foundation/primitives.dart'
     show
         DetentBox,
         DetentDisplayWindow,
+        DetentHatch,
         DetentSurface,
         DetentPlainButton,
         DetentIconAction,
