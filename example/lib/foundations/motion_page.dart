@@ -14,7 +14,7 @@ class MotionPage extends StatefulWidget {
 class _MotionPageState extends State<MotionPage> {
   bool moved = false;
   bool open = true;
-  double level = 64;
+  double level = 64, notch = 40, dial = 50;
   DetentTaskState task = DetentTaskState.running;
 
   @override
@@ -158,6 +158,66 @@ class _MotionPageState extends State<MotionPage> {
                 ],
               ),
               note: 'DetentReveal：selection 160ms で伸縮する。',
+            ),
+          ],
+        ),
+        SpecGroup(
+          title: '刻みの手応え',
+          lead:
+              '段を持つ Slider・RangeSlider・RotaryKnob は、新しい段に移るたびその段の目盛りを光らせ、つまみと数値を 1px 沈める（§5.15）。'
+              '音を使わず目で「コッ」を返す。',
+          children: [
+            SpecCell(
+              label: '段を越える',
+              tag: '§5.15',
+              example: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 8,
+                children: [
+                  DetentSlider(
+                    value: notch,
+                    max: 100,
+                    divisions: 10,
+                    label: '刻み（10段）',
+                    onChanged: (v) => setState(() => notch = v),
+                  ),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      DetentButton(
+                        label: '0 へ飛ぶ',
+                        onPressed: () => setState(() => notch = 0),
+                      ),
+                      DetentButton(
+                        label: '100 へ飛ぶ',
+                        onPressed: () => setState(() => notch = 100),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    '${notch.round()}',
+                    style: t.textTheme.caption.copyWith(color: t.muted),
+                  ),
+                ],
+              ),
+              note:
+                  '目盛りは即座に text.primary で伸び、hover 90ms 留まり selection 160ms で戻る。'
+                  'つまみは press 60ms で沈み release 120ms で戻る。飛ぶときは行き先の一本だけ光る。',
+            ),
+            SpecCell(
+              label: '段のあるつまみ',
+              tag: '→ C11',
+              example: Center(
+                child: DetentRotaryKnob(
+                  value: dial,
+                  divisions: 8,
+                  label: '段（8段）',
+                  valueLabel: '${dial.round()}',
+                  onChanged: (v) => setState(() => dial = v),
+                ),
+              ),
+              note: 'reduced motion では伸びと沈みを止め、色だけを同じ時間点けて消す。段のない値には付けない。',
             ),
           ],
         ),
