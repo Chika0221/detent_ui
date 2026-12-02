@@ -132,6 +132,22 @@ DetentJoinedFrames(
 ```
 
 `direction: Axis.vertical` で縦に、`variant: DetentJoinedFramesVariant.inset` で `bg.inset` の塗りを付けます。
+
+### 空きと選べない範囲（斜線）
+
+`DetentHatch` は、まだ何も無い空きを 45° の斜線で示します。`label` を渡すと、文字の下だけ地の色で抜きます。Slider・RangeSlider の `unavailable` に渡した範囲は斜線の帯になり、値がその中に入りません。部品の無効や読み込み中の骨組みには使いません（`DESIGN_SYSTEM.md` §5.16）。
+
+```dart
+const DetentHatch(label: '比べる案をここへ');
+
+DetentRangeSlider(
+  values: booking,
+  min: 9,
+  max: 18,
+  unavailable: const [DetentRangeValues(13.5, 15)],
+  onChanged: (v) => setState(() => booking = v),
+);
+```
 ## ギャラリー
 
 `example/` に、全部品と画面の作例を見られるギャラリーがあります。`DESIGN_SYSTEM.md` と同じ順に、**基礎・部品・画面作例**の3部19ページで構成しています。上のツールバーで、ダーク・高コントラスト・動きの抑制・Omarchy 連動・密度を切り替えられます。
