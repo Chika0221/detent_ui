@@ -3595,5 +3595,61 @@
       "value": 240,
       "unit": "px"
     }
+  },
+  "revision.stroke": {
+    "$description": "△ の輪郭の太さ（1px 強）。",
+    "$type": "dimension",
+    "$value": {
+      "value": 1.5,
+      "unit": "px"
+    }
+  },
+  "revision.width": {
+    "$description": "△ の幅。",
+    "$type": "dimension",
+    "$value": {
+      "value": 24,
+      "unit": "px"
+    }
+  },
+  "revision.height": {
+    "$description": "△ の高さ。",
+    "$type": "dimension",
+    "$value": {
+      "value": 22,
+      "unit": "px"
+    }
+  },
+  "revision.wideWidth": {
+    "$description": "番号が2桁のときの △ の幅。押せる範囲（左右2px）ごと余白の列 34px に収まる。",
+    "$type": "dimension",
+    "$value": {
+      "value": 30,
+      "unit": "px"
+    }
+  },
+  "revision.radius": {
+    "$description": "△ の角の丸め。",
+    "$type": "dimension",
+    "$value": {
+      "value": 2,
+      "unit": "px"
+    }
+  },
+  "revision.gutter": {
+    "$description": "欄の左に取る余白の列の幅。印が出ていなくても取り、印の出入りで欄が動かない。",
+    "$type": "dimension",
+    "$value": {
+      "value": 34,
+      "unit": "px"
+    }
+  },
+  "revision.slide": {
+    "$description": "出入りで印が横に寄る距離。",
+    "$type": "dimension",
+    "$value": {
+      "value": 4,
+      "unit": "px"
+    }
   }
 }
