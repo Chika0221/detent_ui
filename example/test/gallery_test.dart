@@ -145,6 +145,9 @@ void main() {
     await capture('colors');
     await open('面と窓の領域');
     await capture('surface');
+    await t.ensureVisible(find.text('斜線：空きと選べない範囲'));
+    await t.pump();
+    await capture('hatch');
     await open('操作部品');
     await capture('light');
     await open('入力');

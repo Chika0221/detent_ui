@@ -215,6 +215,12 @@ void main() {
         find.descendant(of: window, matching: find.text(text));
     expect(inWindow('案 A'), findsOneWidget);
     expect(inWindow('案 C'), findsNothing);
+    // An empty, hatched place waits for the next proposal (§5.16).
+    final slot = find.descendant(
+      of: window,
+      matching: find.widgetWithText(DetentHatch, '比べる案をここへ'),
+    );
+    expect(slot, findsOneWidget);
     await t.tap(find.widgetWithText(DetentButton, '案を足す'));
     await t.pump(const Duration(milliseconds: 50));
     expect(inWindow('案 C'), findsOneWidget);
@@ -236,6 +242,13 @@ void main() {
       t.getTopLeft(inWindow('案 C')).dy,
       greaterThan(t.getTopLeft(inWindow('案 A')).dy),
     );
+    // With every proposal open there is no empty place left.
+    await t.tap(find.widgetWithText(DetentButton, '案を足す'));
+    await t.pump(const Duration(milliseconds: 50));
+    await t.tap(find.widgetWithText(DetentButton, '案を足す'));
+    await t.pump(const Duration(milliseconds: 600));
+    await t.pump();
+    expect(slot, findsNothing);
     // Narrow windows still lay out.
     await show(t, const JoinedFramesPattern(), width: 390);
     expect(t.takeException(), isNull);

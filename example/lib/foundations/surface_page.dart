@@ -200,6 +200,84 @@ class SurfacePage extends StatelessWidget {
           ],
         ),
         SpecGroup(
+          title: '斜線：空きと選べない範囲',
+          lead:
+              '製図の断面線と同じ 45° の斜線（DetentHatch）。1px の border.subtle を 7px おきに引き、塗らずに線だけで示す。'
+              '意味は「まだ何も無い空き」と「選べない値の範囲」の二つだけ。高コントラストでは border.control に上げる。',
+          children: [
+            SpecCell(
+              label: '空き（Hatch）',
+              example: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 112),
+                child: DetentJoinedFrames(
+                  padding: EdgeInsets.zero,
+                  children: [
+                    Padding(
+                      key: const ValueKey('a'),
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('案 A', style: t.textTheme.label),
+                          Text(
+                            '露出 +0.3 / 彩度 0.92',
+                            style: t.textTheme.caption.copyWith(color: t.muted),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Padding(
+                      key: ValueKey('slot'),
+                      padding: EdgeInsets.all(1),
+                      child: DetentHatch(
+                        label: '比べる案をここへ',
+                        borderRadius: BorderRadius.all(Radius.circular(7)),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              note: '輪郭は Frame と同じ実線。文字の下だけ置かれた地の色で抜く。',
+            ),
+            SpecCell(
+              label: '選べない範囲',
+              tag: '→ C10',
+              example: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  DetentRangeSlider(
+                    values: const RangeValues(9, 11.5),
+                    min: 9,
+                    max: 18,
+                    divisions: 18,
+                    unavailable: const [RangeValues(13.5, 15)],
+                    label: '会議室の予約',
+                    onChanged: (_) {},
+                  ),
+                  Text(
+                    '13:30〜15:00 は予約済み',
+                    style: t.textTheme.caption.copyWith(color: t.muted),
+                  ),
+                ],
+              ),
+              note: 'つまみより少し高い帯に斜線。選んだ範囲は帯を含まず、つまみは帯の端で止まる。',
+            ),
+            const SpecCell(
+              label: '寸法',
+              example: SpecTable(
+                widths: {0: FixedColumnWidth(96), 1: FlexColumnWidth(1)},
+                rows: [
+                  ['項目', '値'],
+                  ['線', '1px・border.subtle（高コントラスト border.control）'],
+                  ['間隔', '7px（線に直交して測る）・右上がり 45°'],
+                  ['文字の抜き', '左右 6px・上下 2px・角丸 4、置かれた地の色'],
+                  ['帯', '高さ 28px（つまみ 24px ＋ 上下 2px）・角丸 2'],
+                ],
+              ),
+            ),
+          ],
+        ),
+        SpecGroup(
           title: '使わない場面',
           maxColumns: 4,
           minCellWidth: 240,
@@ -223,6 +301,16 @@ class SurfacePage extends StatelessWidget {
               '触れる Frame',
               'アウトラインのボタンと見分けがつかなくなる。',
               'DetentTile や DetentButton',
+            ),
+            SpecDont(
+              '無効な部品の斜線',
+              '部品の無効は今の表し方（薄める）のまま。斜線は空きと選べない範囲だけの印にする。',
+              'onChanged / onPressed を null にする',
+            ),
+            SpecDont(
+              '読み込み中の斜線',
+              '骨組み（skeleton）に斜線を引くと、まだ無い形を描くことになる。',
+              'DetentSkeleton か DetentProgress',
             ),
           ],
         ),

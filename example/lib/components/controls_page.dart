@@ -23,9 +23,10 @@ class _ControlsPageState extends State<ControlsPage> {
   bool bold = true, autosave = true, grid = false;
   bool? check = true;
   int view = 0;
-  double value = 68, step = 12.5, notch = 60, dial = 50;
+  double value = 68, step = 12.5, notch = 60, dial = 50, start = 30;
   RangeValues range = const RangeValues(25, 80),
-      notchRange = const RangeValues(20, 70);
+      notchRange = const RangeValues(20, 70),
+      booking = const RangeValues(9, 11.5);
 
   @override
   Widget build(BuildContext context) {
@@ -337,6 +338,17 @@ class _ControlsPageState extends State<ControlsPage> {
                     onChanged: (v) => setState(() => notch = v),
                   ),
                 ),
+                Specimen(
+                  '選べない範囲',
+                  DetentSlider(
+                    value: start,
+                    max: 100,
+                    divisions: 10,
+                    unavailable: const [RangeValues(40, 60)],
+                    label: '選べない範囲',
+                    onChanged: (v) => setState(() => start = v),
+                  ),
+                ),
                 const Specimen(
                   '無効',
                   DetentSlider(value: 30, max: 100, length: 120),
@@ -354,7 +366,8 @@ class _ControlsPageState extends State<ControlsPage> {
                 ),
               ],
               note:
-                  '段（divisions）を持つと、新しい段に移るたびその段の目盛りが光って伸び、つまみが 1px 沈む（§5.15）。',
+                  '段（divisions）を持つと、新しい段に移るたびその段の目盛りが光って伸び、つまみが 1px 沈む（§5.15）。'
+                  'unavailable の範囲は斜線の帯になり、中に入ろうとすると近い端へ、キーでは向こうの端へ飛ぶ（§5.16）。',
             ),
             SpecCell(
               id: 10,
@@ -383,6 +396,18 @@ class _ControlsPageState extends State<ControlsPage> {
                     onChanged: (v) => setState(() => notchRange = v),
                   ),
                 ),
+                Specimen(
+                  '選べない範囲',
+                  DetentRangeSlider(
+                    values: booking,
+                    min: 9,
+                    max: 18,
+                    divisions: 18,
+                    unavailable: const [RangeValues(13.5, 15)],
+                    label: '予約（13:30〜15:00 は予約済み）',
+                    onChanged: (v) => setState(() => booking = v),
+                  ),
+                ),
                 const Specimen(
                   '無効',
                   DetentRangeSlider(
@@ -403,6 +428,7 @@ class _ControlsPageState extends State<ControlsPage> {
                   ),
                 ),
               ],
+              note: '選べない範囲（unavailable）は選んだ範囲に含めず、つまみは帯の端で止まる（§5.16）。',
             ),
             SpecCell(
               id: 11,
