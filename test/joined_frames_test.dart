@@ -14,8 +14,8 @@ Widget host(
   home: DetentBox(
     body: Center(
       child: SizedBox(
-        width: direction == Axis.horizontal ? 616 : 200,
-        height: direction == Axis.horizontal ? 120 : 616,
+        width: direction == Axis.horizontal ? 608 : 200,
+        height: direction == Axis.horizontal ? 120 : 608,
         child: DetentJoinedFrames(
           direction: direction,
           children: [for (final i in ids) Text('cell $i', key: ValueKey(i))],
@@ -42,12 +42,12 @@ void main() {
     final r = renderOf(t);
     final cells = r.cells;
     expect(cells, hasLength(3));
-    // (616 - 2 * 8) / 3 = 200 each, 8px apart.
+    // (608 - 2 * 4) / 3 = 200 each, 4px apart.
     for (final c in cells) {
       expect(c.width, moreOrLessEquals(200));
       expect(c.height, moreOrLessEquals(120));
     }
-    expect(cells[1].left - cells[0].right, moreOrLessEquals(8));
+    expect(cells[1].left - cells[0].right, moreOrLessEquals(4));
     final outline = r.outline;
     final gapX = (cells[0].right + cells[1].left) / 2;
     expect(outline.contains(Offset(gapX, 60)), isTrue, reason: 'bridge');
@@ -60,7 +60,7 @@ void main() {
     await t.pumpWidget(host([1, 2], direction: Axis.vertical));
     final r = renderOf(t);
     final cells = r.cells;
-    expect(cells[1].top - cells[0].bottom, moreOrLessEquals(8));
+    expect(cells[1].top - cells[0].bottom, moreOrLessEquals(4));
     final gapY = (cells[0].bottom + cells[1].top) / 2;
     expect(r.outline.contains(Offset(100, gapY)), isTrue);
     expect(r.outline.contains(Offset(3, gapY)), isFalse);
@@ -76,7 +76,7 @@ void main() {
     // Small, shorter than its neighbours, already held at bridge distance.
     expect(mid[2].width, lessThan(mid[1].width));
     expect(mid[2].height, lessThan(mid[1].height));
-    expect(mid[2].left - mid[1].right, moreOrLessEquals(8, epsilon: 0.5));
+    expect(mid[2].left - mid[1].right, moreOrLessEquals(4, epsilon: 0.5));
     await t.pump(DetentDuration.join);
     final end = r.cells;
     expect(end[2].width, moreOrLessEquals(200));
@@ -111,14 +111,14 @@ void main() {
     await t.pumpWidget(host([1, 2]));
     await t.pump(const Duration(milliseconds: 600));
     expect(find.text('cell 2'), findsOneWidget);
-    expect(renderOf(t).cells[1].width, moreOrLessEquals(304));
+    expect(renderOf(t).cells[1].width, moreOrLessEquals(302));
   });
 
   testWidgets('reduced motion shows the final arrangement at once', (t) async {
     await t.pumpWidget(host([1], motion: DetentMotion.reduced));
     await t.pumpWidget(host([1, 2], motion: DetentMotion.reduced));
     await t.pump();
-    expect(renderOf(t).cells[1].width, moreOrLessEquals(304));
+    expect(renderOf(t).cells[1].width, moreOrLessEquals(302));
     await t.pumpWidget(host([2], motion: DetentMotion.reduced));
     await t.pump();
     await t.pump();

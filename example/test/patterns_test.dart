@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 // ignore: avoid_relative_lib_imports
 import '../lib/patterns/destructive_pattern.dart';
 // ignore: avoid_relative_lib_imports
+import '../lib/patterns/joined_frames_pattern.dart';
+// ignore: avoid_relative_lib_imports
 import '../lib/patterns/master_detail_pattern.dart';
 // ignore: avoid_relative_lib_imports
 import '../lib/patterns/settings_pattern.dart';
@@ -196,6 +198,46 @@ void main() {
     await t.pump(const Duration(milliseconds: 300));
     expect(find.text('5 件'), findsOneWidget);
     await t.pump(const Duration(seconds: 6));
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('joined frames: proposals are added, closed and laid out', (
+    t,
+  ) async {
+    await show(t, const JoinedFramesPattern());
+    final window = find
+        .ancestor(
+          of: find.text('master_v2 のミックス案'),
+          matching: find.byType(Column),
+        )
+        .first;
+    Finder inWindow(String text) =>
+        find.descendant(of: window, matching: find.text(text));
+    expect(inWindow('案 A'), findsOneWidget);
+    expect(inWindow('案 C'), findsNothing);
+    await t.tap(find.widgetWithText(DetentButton, '案を足す'));
+    await t.pump(const Duration(milliseconds: 50));
+    expect(inWindow('案 C'), findsOneWidget);
+    expect(find.text('3 案を開いています。閉じた案は「案を足す」で戻せます。'), findsOneWidget);
+    await t.tap(
+      find.descendant(
+        of: find
+            .ancestor(of: inWindow('案 B'), matching: find.byType(Row))
+            .first,
+        matching: find.byType(DetentIconButton),
+      ),
+    );
+    await t.pump(const Duration(milliseconds: 50));
+    await t.pump();
+    expect(inWindow('案 B'), findsNothing);
+    await t.tap(find.text('縦').first);
+    await t.pump(const Duration(milliseconds: 200));
+    expect(
+      t.getTopLeft(inWindow('案 C')).dy,
+      greaterThan(t.getTopLeft(inWindow('案 A')).dy),
+    );
+    // Narrow windows still lay out.
+    await show(t, const JoinedFramesPattern(), width: 390);
     expect(t.takeException(), isNull);
   });
 }

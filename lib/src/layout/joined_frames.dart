@@ -9,6 +9,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/theme.dart';
+import '../foundation/tokens.g.dart';
 
 /// How the joined outline is drawn.
 enum DetentJoinedFramesVariant {
@@ -43,7 +44,7 @@ class DetentJoinedFrames extends StatefulWidget {
     super.key,
     required this.children,
     this.direction = Axis.horizontal,
-    this.gap = DetentSpace.gap,
+    this.gap = DetentTokens.primitive_space_s4,
     this.padding = const EdgeInsets.all(16),
     this.variant = DetentJoinedFramesVariant.outline,
     this.expand = true,
@@ -61,7 +62,8 @@ class DetentJoinedFrames extends StatefulWidget {
   /// column.
   final Axis direction;
 
-  /// Space between two cells, spanned by the bridge.
+  /// Space between two cells, spanned by the bridge. 4px by default, so the
+  /// cells read as one body (DESIGN_SYSTEM.md §5.14).
   final double gap;
 
   /// Inner padding of every cell.
@@ -521,7 +523,8 @@ class RenderJoinedFrames extends RenderBox
     final centre = (c(a) + c(b)) / 2;
     // A full bridge sags by about half the gap at its middle; a thin one
     // keeps at least half its own width there.
-    final sag = 4 / 3 * (x2 - x1) / 2;
+    // A narrow gap still gets a notch deep enough to read (at least 3px).
+    final sag = 4 / 3 * math.max((x2 - x1) / 2, 3);
     final kA = math.min(sag, sA), kB = math.min(sag, sB);
     // Overlap each cell slightly so the union leaves no seam.
     final eA = math.min(1.0, (m1(a) - m0(a)) / 2);

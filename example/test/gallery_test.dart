@@ -183,6 +183,8 @@ void main() {
     await capture('settings');
     await open('一覧と詳細');
     await capture('material');
+    await open('つながった入れ物');
+    await capture('joined');
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 2));
   });
