@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 
 import '../foundation/primitives.dart';
 import '../perforation/perforation.dart';
+import 'dimension_line.dart';
 
 import 'package:flutter/services.dart';
 
@@ -210,6 +212,13 @@ class DetentToolbar extends StatelessWidget {
   );
 }
 
+/// Two panels side by side with a boundary that can be dragged, or focused
+/// and moved with ← → Home End, to change the leading panel's width.
+///
+/// While the width is being changed, a [DetentDimensionLine] spans the
+/// leading panel and shows its width (DESIGN_SYSTEM.md §5.17). It appears
+/// when the drag starts or a key moves the boundary, and fades out
+/// [DetentDimensionLine.hold] after the pointer lifts or the last key press.
 class DetentSplitView extends StatefulWidget {
   const DetentSplitView({
     super.key,
@@ -221,12 +230,24 @@ class DetentSplitView extends StatefulWidget {
     this.onExtentChanged,
     this.collapsed = false,
     this.onCollapsedChanged,
+    this.extentLabel,
+    this.showDimension = true,
   });
   final Widget leading, trailing;
   final double initialExtent, minLeading, minTrailing;
   final ValueChanged<double>? onExtentChanged;
   final bool collapsed;
   final ValueChanged<bool>? onCollapsedChanged;
+
+  /// Turns the leading panel's width into text, for the dimension line and
+  /// the boundary's semantic value alike. Defaults to the rounded number of
+  /// logical pixels; pass one when pixels mean nothing to the user (for
+  /// example a column count or a percentage).
+  final String Function(double extent)? extentLabel;
+
+  /// Whether the dimension line appears while the width changes. Turn it
+  /// off when the panel already shows its own size.
+  final bool showDimension;
   @override
   State<DetentSplitView> createState() => _DetentSplitViewState();
 }
@@ -235,11 +256,55 @@ class _DetentSplitViewState extends State<DetentSplitView> {
   late double extent = widget.initialExtent;
   bool focused = false, hovered = false, dragging = false;
 
+  /// Whether the dimension line is shown (it may still be fading out after
+  /// this turns false).
+  bool measuring = false;
+  Timer? _hold;
+
   /// Handle width: the P1 grip plus 2px on each side for the focus edge.
   static final double _handle = DetentGrip.thickness + 4;
   void resize(double v, double max) {
     setState(() => extent = v.clamp(widget.minLeading, max));
     widget.onExtentChanged?.call(extent);
+    if (!dragging) _measure();
+  }
+
+  String _label(double v) => widget.extentLabel?.call(v) ?? '${v.round()}';
+
+  /// Shows the dimension line. Unless the boundary is held, it goes again
+  /// [DetentDimensionLine.hold] later; each further change restarts that.
+  void _measure() {
+    _hold?.cancel();
+    if (!widget.showDimension) return;
+    if (!measuring) setState(() => measuring = true);
+    if (!dragging) _hold = Timer(DetentDimensionLine.hold, _settle);
+  }
+
+  void _settle() {
+    _hold?.cancel();
+    if (mounted && measuring) setState(() => measuring = false);
+  }
+
+  void _startDrag() {
+    setState(() => dragging = true);
+    _measure();
+  }
+
+  void _endDrag() {
+    setState(() => dragging = false);
+    _measure();
+  }
+
+  @override
+  void didUpdateWidget(DetentSplitView old) {
+    super.didUpdateWidget(old);
+    if (!widget.showDimension || widget.collapsed) _settle();
+  }
+
+  @override
+  void dispose() {
+    _hold?.cancel();
+    super.dispose();
   }
 
   @override
@@ -292,26 +357,45 @@ class _DetentSplitViewState extends State<DetentSplitView> {
             builder: (context, open, leading) {
               if (open == 0) return const SizedBox.shrink();
               final width = extent.clamp(widget.minLeading, max);
-              return ClipRect(
-                child: SizedBox(
-                  width: width * open,
-                  child: OverflowBox(
-                    alignment: AlignmentDirectional.centerEnd,
-                    minWidth: width,
-                    maxWidth: width,
-                    child: leading,
+              return Stack(
+                children: [
+                  ClipRect(
+                    child: SizedBox(
+                      width: width * open,
+                      child: OverflowBox(
+                        alignment: AlignmentDirectional.centerEnd,
+                        minWidth: width,
+                        maxWidth: width,
+                        child: leading,
+                      ),
+                    ),
                   ),
-                ),
+                  // The dimension line (DESIGN_SYSTEM.md §5.17) lies over
+                  // the panel's content; it ignores the pointer and is left
+                  // out of semantics, since the boundary below reads the
+                  // same value.
+                  Positioned.fill(
+                    child: _DimensionOverlay(
+                      visible: measuring && !widget.collapsed,
+                      builder: () => DetentDimensionLine(
+                        label: _label(width),
+                        limit: width <= widget.minLeading
+                            ? DetentDimensionLimit.min
+                            : width >= max
+                            ? DetentDimensionLimit.max
+                            : DetentDimensionLimit.none,
+                      ),
+                    ),
+                  ),
+                ],
               );
             },
           ),
           Semantics(
             label: 'パネルの幅',
-            value: '${extent.round()}',
-            increasedValue:
-                '${(extent + 16).clamp(widget.minLeading, max).round()}',
-            decreasedValue:
-                '${(extent - 16).clamp(widget.minLeading, max).round()}',
+            value: _label(extent.clamp(widget.minLeading, max)),
+            increasedValue: _label((extent + 16).clamp(widget.minLeading, max)),
+            decreasedValue: _label((extent - 16).clamp(widget.minLeading, max)),
             onIncrease: () => resize(extent + 16, max),
             onDecrease: () => resize(extent - 16, max),
             child: Focus(
@@ -349,10 +433,9 @@ class _DetentSplitViewState extends State<DetentSplitView> {
                   behavior: HitTestBehavior.opaque,
                   onHorizontalDragStart: widget.collapsed
                       ? null
-                      : (_) => setState(() => dragging = true),
-                  onHorizontalDragEnd: (_) => setState(() => dragging = false),
-                  onHorizontalDragCancel: () =>
-                      setState(() => dragging = false),
+                      : (_) => _startDrag(),
+                  onHorizontalDragEnd: (_) => _endDrag(),
+                  onHorizontalDragCancel: _endDrag,
                   onHorizontalDragUpdate: widget.collapsed
                       ? null
                       : (e) => resize(extent + e.delta.dx, max),
@@ -390,6 +473,47 @@ class _DetentSplitViewState extends State<DetentSplitView> {
       );
     },
   );
+}
+
+/// Fades the dimension line in and out over `hover` (at once under reduced
+/// motion), and drops it from the tree once it has faded out.
+class _DimensionOverlay extends StatefulWidget {
+  const _DimensionOverlay({required this.visible, required this.builder});
+  final bool visible;
+  final Widget Function() builder;
+  @override
+  State<_DimensionOverlay> createState() => _DimensionOverlayState();
+}
+
+class _DimensionOverlayState extends State<_DimensionOverlay> {
+  late bool built = widget.visible;
+
+  @override
+  void didUpdateWidget(_DimensionOverlay old) {
+    super.didUpdateWidget(old);
+    if (widget.visible) built = true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final duration = DetentTheme.of(context)
+        .motionDuration(context, DetentDuration.hover);
+    if (!widget.visible && duration == Duration.zero) built = false;
+    // Kept in the tree while hidden so the next appearance fades in from 0.
+    return AnimatedOpacity(
+      opacity: widget.visible ? 1 : 0,
+      duration: duration,
+      curve: DetentEasing.standard,
+      onEnd: () {
+        // Under reduced motion the line was already dropped in build, and
+        // this runs inside that build; only a finished fade drops it here.
+        if (!widget.visible && built && mounted) {
+          setState(() => built = false);
+        }
+      },
+      child: built ? Center(child: widget.builder()) : null,
+    );
+  }
 }
 
 class DetentStatusBar extends StatelessWidget {

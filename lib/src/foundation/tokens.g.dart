@@ -381,4 +381,10 @@ abstract final class DetentTokens {
   static const double hatch_knockout_paddingX = 6.0;
   static const double hatch_knockout_paddingY = 2.0;
   static const double hatch_knockout_radius = 4.0;
+  static const double dimensionLine_stroke = 1.0;
+  static const double dimensionLine_terminal = 11.0;
+  static const double dimensionLine_hold = 600.0;
+  static const double dimensionLine_knockout_paddingX = 6.0;
+  static const double dimensionLine_knockout_paddingY = 2.0;
+  static const double dimensionLine_knockout_radius = 4.0;
 }
