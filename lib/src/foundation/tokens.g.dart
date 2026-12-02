@@ -387,4 +387,11 @@ abstract final class DetentTokens {
   static const double dimensionLine_knockout_paddingX = 6.0;
   static const double dimensionLine_knockout_paddingY = 2.0;
   static const double dimensionLine_knockout_radius = 4.0;
+  static const double annotation_stroke = 1.0;
+  static const double annotation_dot = 5.0;
+  static const double annotation_leader = 36.0;
+  static const double annotation_badge = 20.0;
+  static const double annotation_gap = 8.0;
+  static const double annotation_noteWidth = 176.0;
+  static const double annotation_fieldMinWidth = 240.0;
 }

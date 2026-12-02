@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../spec/sheet.dart';
 import 'controls_page.dart';
 
-/// C13–C19: text entry, choosing and forms.
+/// C13–C19, C53: text entry, choosing, forms and their notes.
 class InputsPage extends StatefulWidget {
   const InputsPage({super.key});
 
@@ -249,7 +249,110 @@ class _InputsPageState extends State<InputsPage> {
             ),
           ],
         ),
+        const SpecGroup(
+          title: '引き出し線の注記',
+          maxColumns: 1,
+          children: [
+            SpecCell(
+              id: 53,
+              label: 'Annotations',
+              example: AnnotationsDemo(),
+              states: [
+                Specimen(
+                  '幅 480 未満では欄の下に回し、線を消す',
+                  SizedBox(
+                    width: 300,
+                    child: DetentAnnotated(
+                      number: 2,
+                      note: '空にすると既定の書き出し先を使います',
+                      child: DetentTextField(hintText: '保存先'),
+                    ),
+                  ),
+                ),
+                Specimen('表示灯・Badge と並べて：丸は輪郭だけで、中に番号', _LampBadgeAndCallout()),
+              ],
+              note:
+                  '出す・隠すはアプリが持つ。注記は「知っていると便利」な補足だけで、必須の説明は FormField の説明に書く（§11）。'
+                  '出入りは 160ms で、出している間は全部が同時に読める（§5.18）。',
+            ),
+          ],
+        ),
       ],
     );
   }
+}
+
+/// C53: the notes switched by a lamp button, as a screen would do it.
+class AnnotationsDemo extends StatefulWidget {
+  const AnnotationsDemo({super.key});
+
+  @override
+  State<AnnotationsDemo> createState() => _AnnotationsDemoState();
+}
+
+class _AnnotationsDemoState extends State<AnnotationsDemo> {
+  bool notes = true;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: 16,
+    children: [
+      DetentButton(
+        label: '注記',
+        icon: FLucideIcons.messageSquareText,
+        selected: notes,
+        onPressed: () => setState(() => notes = !notes),
+      ),
+      ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 640),
+        child: DetentAnnotations(
+          visible: notes,
+          child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 20,
+            children: [
+              DetentFormField(
+                label: '名前',
+                required: true,
+                description: '書き出すファイルの名前になります。',
+                child: DetentAnnotated(
+                  number: 1,
+                  note: '拡張子は形式から付きます',
+                  child: DetentTextField(hintText: '例：master_v2'),
+                ),
+              ),
+              DetentFormField(
+                label: 'サンプルレート',
+                child: DetentAnnotated(
+                  number: 2,
+                  note: '元の素材より高くしても音は良くなりません',
+                  child: DetentTextField(hintText: '48000'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+class _LampBadgeAndCallout extends StatelessWidget {
+  const _LampBadgeAndCallout();
+
+  @override
+  Widget build(BuildContext context) => const Row(
+    mainAxisSize: MainAxisSize.min,
+    spacing: 16,
+    children: [
+      DetentSelectionLamp(lit: true),
+      DetentSelectionLamp(lit: false),
+      DetentBadge(label: '保存済み', tone: DetentTone.success),
+      SizedBox(
+        width: 120,
+        child: DetentAnnotated(number: 3, note: '注記', child: SizedBox()),
+      ),
+    ],
+  );
 }

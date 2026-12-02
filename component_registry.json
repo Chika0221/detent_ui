@@ -1,7 +1,7 @@
 {
   "version": "0.4",
   "designSource": "Flutter implementation and example gallery",
-  "scope": "52 WidgetsApp-compatible Flutter widgets; interactive motion and processing feedback use Flutter; shared Select/ComboBox popup and keycap units; design v0.4; OS verification pending; Perforation limited to C49 Grip (SplitView, ListRow reorder) and C50 ChassisMark (StatusBar), drawn with shared Flutter canvas primitives; hatching (DetentHatch primitive, DESIGN_SYSTEM.md §5.16) only for empty places and the unavailable ranges of C09/C10; dimension line (DetentDimensionLine primitive, DESIGN_SYSTEM.md §5.17) only while C31 is being resized",
+  "scope": "53 WidgetsApp-compatible Flutter widgets; interactive motion and processing feedback use Flutter; shared Select/ComboBox popup and keycap units; design v0.4; OS verification pending; Perforation limited to C49 Grip (SplitView, ListRow reorder) and C50 ChassisMark (StatusBar), drawn with shared Flutter canvas primitives; hatching (DetentHatch primitive, DESIGN_SYSTEM.md §5.16) only for empty places and the unavailable ranges of C09/C10; dimension line (DetentDimensionLine primitive, DESIGN_SYSTEM.md §5.17) only while C31 is being resized; leader-line notes C53 (DetentAnnotations / DetentAnnotated, DESIGN_SYSTEM.md §5.18) for optional field hints the app shows and hides",
   "reviewSets": [
     {
       "id": "C01",
@@ -414,6 +414,19 @@
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter",
       "surface": "joined outline: frames bridged by a pinched neck (DESIGN_SYSTEM.md §5.14)"
+    },
+    {
+      "id": "C53",
+      "name": "DetentAnnotations",
+      "kind": "state_review_set",
+      "designStatus": "draft_visual_checked",
+      "implementationStatus": "implemented_initial",
+      "widget": "DetentAnnotations",
+      "priority": "P2",
+      "implementationSource": "lib/src/inputs/annotations.dart",
+      "verificationStatus": "automated_tests_and_gallery; OS verification pending",
+      "motionRenderer": "flutter",
+      "surface": "leader-line notes: 1px text.primary line, outlined numbered circle, never filled (DESIGN_SYSTEM.md §5.18)"
     },
     {
       "id": "C29",

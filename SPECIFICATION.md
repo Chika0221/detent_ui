@@ -153,6 +153,7 @@ Nothingからは、構造を見せる考え方、モノクロを中心とした�
 | C50 | DetentChassisMark | ウィンドウの筐体の刻印、1ウィンドウに1つ（Perforation P3） | P2 |
 | C51 | DetentFrame | 基本の入れ物。塗りなし、角丸8、1pxの border.subtle の輪郭。触れられず、入れ子にしない（§5.11） | P0 |
 | C52 | DetentJoinedFrames | 並べた Frame を、上下がくびれた橋でつないで一つの体に見せる。足すと隣から芽のように出て、消すと隣へ戻る（§5.14） | P2 |
+| C53 | DetentAnnotations | 欄から引き出し線で番号付きの補足を出す。出す・隠すはアプリが持ち、全部が同時に読める。幅480未満では欄の下に回す（`DetentAnnotated`、§5.18） | P2 |
 
 Theme、Typography、Icon、Divider、FocusRing、MotionPolicyは共通基盤とし、上記48部品を支える。業務固有のチャット、エディター、再生エンジン、ファイル管理は追加層で構成する。
 
@@ -346,6 +347,37 @@ DetentSplitView(
 - 線はポインタを通し、Semantics から外れる。境界の読み上げの値・増減後の値は `extentLabel` で作った同じ文字列。
 - `showDimension: false` で出さない。`DetentDimensionLine` は単独でも使え、`axis: Axis.vertical` で高さを測る垂直線になる。
 
+#### 引き出し線の注記（Annotations）
+
+欄から細い線を引き出し、番号付きの補足を書く（判断の理由は `DESIGN_SYSTEM.md` §5.18）。出している間は全部が同時に読める。
+
+```dart
+DetentButton(
+  label: '注記',
+  selected: notes, // 表示灯付きの切り替え
+  onPressed: () => setState(() => notes = !notes),
+);
+DetentAnnotations(
+  visible: notes, // アプリが持つ。初回だけ出すならアプリが覚える
+  child: DetentFormField(
+    label: '名前',
+    description: '書き出すファイルの名前になります。', // 必須の説明はこちら
+    child: DetentAnnotated(
+      number: 1,
+      note: '拡張子は形式から付きます',
+      child: DetentTextField(controller: name),
+    ),
+  ),
+);
+```
+
+- 欄の右端の縦中央に直径 5px の点、そこから 1px の `text.primary` の線を最小 36px 引き、直径 20px の輪郭だけの番号の丸（`label` 書体、表の数字）、8px 空けて幅 176px の caption の文を置く。欄が枠より狭いと線が伸び、注記の列がそろう。トークンは `annotation.*`。
+- 置かれた幅が 480px（欄の最小 240px ＋ 注記の列 240px）未満では、丸と文を欄の 8px 下に回し、線を消す。左右を切り替えても欄の状態は保つ。
+- `visible` の切り替えで、不透明度と注記の列の幅（下では高さ）が 160ms（Selection）で伸縮する。reduced motion では即時。消えている間は描かない。
+- 出している間、`note` は包んだ欄の Semantics の hint になる。丸・線・見えている文は Semantics から外す。消し始めた時点で hint を外す。
+- 番号はアプリが `number` で渡す（自動では振らない）。`DetentAnnotations` の外の `DetentAnnotated` は常に注記を出す。
+- 必須の説明は注記に置かない（`DESIGN_SYSTEM.md` §11）。
+
 ## 7. モーションの設計とFlutterの責務
 
 ### 7.1 責任の分離
@@ -412,6 +444,7 @@ Flutterが値・アクション・入力イベント・Focus・Semantics・テ�
 | 行・メニュー項目・Sidebar 項目 | hover の塗りは90msで遷移。フォーカスリングは遷移させず即座に出す |
 | Slider / RangeSlider / RotaryKnob | ドラッグ中は実値へ即時追従。キー操作・トラックのクリック・外部更新で値が飛ぶときは、描画だけが60msで追いかける。操作中のつまみの反応。段（divisions）を持つときは、新しい段の目盛りが即座に光って伸び90ms留まり160msで戻る。つまみと数値は60msで1px沈み120msで戻る（DESIGN_SYSTEM.md §5.15） |
 | SplitView | 折り畳み・展開で、パネルが160msかけて閉じる・開く。中身は幅を保ったまま切り抜かれる。ドラッグ中は即時追従。幅を変えている間の寸法線は90msで出入りし、離して600msで消え始める。reduced motion では即時（DESIGN_SYSTEM.md §5.17） |
+| Annotations | 出す・隠すで、不透明度と注記の列の幅（欄の下に回したときは高さ）が160msで伸縮する。reduced motion では即時（DESIGN_SYSTEM.md §5.18） |
 | TreeView / FormField のエラー / `DetentReveal` | 増える内容は160msで伸びながら現れ、消える内容は縮みながら消えるので、下の要素が跳ばない |
 | ShortcutRecorder | 記録中は表示灯が点いて1.6秒周期で脈動する。文字でも「キーを押してください」と示す |
 | TreeView / DotMatrix / InlineAlert / EmptyState | 展開矢印の回転、数字・状態の切り替え |
@@ -481,7 +514,7 @@ test/
 
 部品のテスト: 押下cancel・二重発火抑制・外部値更新・キーボード・数値制約・通知タイマー・
 表の遅延構築・メニュー終了・操作部の移動・途中反転・フォーカス維持、処理表示のループの画面外／背景／reduced motionでの停止と再描画範囲。
-ギャラリーは全19ページを4テーマと文字200%で描き、52部品のカードがそろっていることと、幅390 / 1024 / 1920でページを切り替えられることを確認します。画面作例は保存・取り消し・削除などの流れをテストします。
+ギャラリーは全19ページを4テーマと文字200%で描き、53部品のカードがそろっていることと、幅390 / 1024 / 1920でページを切り替えられることを確認します。画面作例は保存・取り消し・削除などの流れをテストします。
 OS実機のIME・スクリーンリーダー・DPI・性能測定は別途必要で、Verified認定ではありません。
 
 ギャラリーのデバッグ実行には開発用の負荷が含まれます。性能の確認は profile ビルドで行います。

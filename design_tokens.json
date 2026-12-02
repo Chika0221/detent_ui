@@ -2461,5 +2461,61 @@
         "$value": "{hatch.knockout.radius}"
       }
     }
+  },
+  "annotation": {
+    "$description": "引き出し線の注記（DESIGN_SYSTEM.md §5.18）。欄から 1px の text.primary の線を引き出し、輪郭だけの番号の丸と caption の文で「知っていると便利」な補足を書く。色は増やさず、黄色は使わない。",
+    "stroke": {
+      "$description": "引き出し線と番号の丸の輪郭の太さ。",
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "dot": {
+      "$description": "起点（欄の右端の縦中央）の点の直径。",
+      "$type": "dimension",
+      "$value": {
+        "value": 5,
+        "unit": "px"
+      }
+    },
+    "leader": {
+      "$description": "欄の右端から番号の丸までの引き出し線の長さ。",
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "badge": {
+      "$description": "番号の丸の直径。輪郭だけで塗らない（表示灯・Badge と見分ける）。",
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "gap": {
+      "$description": "番号の丸と注記の文の間、欄の下に回したときの欄との間。",
+      "$type": "dimension",
+      "$value": "{primitive.space.s8}"
+    },
+    "noteWidth": {
+      "$description": "注記の文の幅。caption で1行に約14字。線・丸・間と合わせて注記の列は 240px になる。",
+      "$type": "dimension",
+      "$value": {
+        "value": 176,
+        "unit": "px"
+      }
+    },
+    "fieldMinWidth": {
+      "$description": "注記を右に置くとき欄に残す最小の幅（§10.1 の inspector の最小幅）。これと注記の列 240px の和 480px（§10.1 の作業領域の最低幅）に満たないと、注記を欄の下に回し、線を消す。",
+      "$type": "dimension",
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      }
+    }
   }
 }

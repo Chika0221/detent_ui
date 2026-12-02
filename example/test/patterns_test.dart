@@ -143,6 +143,22 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('settings notes: the lamp button shows and hides them', (
+    t,
+  ) async {
+    await show(t, const SettingsPattern());
+    final toggle = find.widgetWithText(DetentButton, '注記');
+    expect(t.widget<DetentButton>(toggle).selected, isTrue);
+    expect(find.text('拡張子は形式から付きます'), findsOneWidget);
+    // The must-read text stays in the description, not in a note (§11).
+    expect(find.text('書き出すファイルの名前になります。'), findsOneWidget);
+    await t.tap(toggle);
+    await t.pump(const Duration(milliseconds: 200));
+    expect(t.widget<DetentButton>(toggle).selected, isFalse);
+    expect(find.text('拡張子は形式から付きます'), findsNothing);
+    expect(find.text('書き出すファイルの名前になります。'), findsOneWidget);
+  });
+
   testWidgets('a long task runs, can be cancelled, and reports failure', (
     t,
   ) async {
