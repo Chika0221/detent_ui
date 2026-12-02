@@ -1,12 +1,12 @@
 # detent_ui — デスクトップUIパッケージ仕様書
 
-> 実装追記（0.9.0）: 文字の役割・状態色（warning / info / onDanger）・角丸の定数をトークンへ揃え、部品の直書きを除きました。詳細はREADME.mdの「0.9.0 の変更点」を参照してください。
+> 実装追記（0.9.0）: 文字の役割・状態色（warning / info / onDanger）・角丸の定数をトークンへ揃え、部品の直書きを除きました。判断の理由はDESIGN_SYSTEM.md §5.2を参照してください。
 > 実装追記（0.9.0 / 2026-11-27）: 選択の表し方を表示灯に統一しました（DESIGN_SYSTEM.md §5.10）。以下の「選択表示は黄色」「選択面が次の位置へ移る」は設計時の記録で、現在は項目の先頭の墨色の灯と semibold の文字で示します。
 
 
-> 実装追記（0.5.0）: C01–C48のFlutter Widget、トークン生成、ギャラリーを追加しました。以下はデザイン版0.4策定時の記録です。現在のAPI・実装範囲・検証上の制限はREADME.mdを参照してください。
-> 実装追記（0.6.0）: 可変数字、処理表示の画面外／背景停止、reduced motionの静止表示を追加。APIと検証範囲はREADME.mdを参照してください。
-> 実装追記（0.7.0）: Material Widget依存を除去しWidgetsAppのみで利用可能にしました。Select / ComboBoxの候補パネルを共通化し、Keycapにunits（1u / 1.5u / 2u等）を追加。使用例と移行点はREADME.mdを参照してください。
+> 実装追記（0.5.0）: C01–C48のFlutter Widget、トークン生成、ギャラリーを追加しました。以下はデザイン版0.4策定時の記録です。現在の実装の細部は§6.2・§7.5・§9.1を参照してください。
+> 実装追記（0.6.0）: 可変数字、処理表示の画面外／背景停止、reduced motionの静止表示を追加。動きの細部は§7.5、検証範囲は§9.1を参照してください。
+> 実装追記（0.7.0）: Material Widget依存を除去しWidgetsAppのみで利用可能にしました。Select / ComboBoxの候補パネルを共通化し、Keycapにunits（1u / 1.5u / 2u等）を追加。寸法と使い方は§6.2を参照してください。
 作成日: 2026-10-30 / 版: 0.4（デザインシステムへ拡張）
 
 
@@ -197,6 +197,77 @@ Theme、Typography、Icon、Divider、FocusRing、MotionPolicyは共通基盤と
 | Toast | 重要な失敗は永続的なInlineAlertも併用。hover/focusでタイマー停止。読み上げを過剰に繰り返さない |
 | Scroll / Split | ドラッグ以外の操作も提供。Splitはキーボードでサイズ調整、Scrollはページ移動とホイールを受ける |
 
+### 6.2 部品ごとの寸法と使い方（0.9.0）
+
+#### Keycap の幅
+
+```dart
+Row(children: const [
+  DetentKeycap(label: 'K'),                 // 1u（既定）
+  SizedBox(width: 8),
+  DetentKeycap(label: 'Shift', units: 1.5),
+  SizedBox(width: 8),
+  DetentKeycap(label: 'Enter', units: 2),
+])
+```
+
+`units` はキー間隔を含めたピッチの倍率です。標準密度では 1u = 40px、1.5u = 64px、
+2u = 88px、6.25u = 292px。幅は `(controlHeight + 8) * units - 8`、高さは `controlHeight + 2` です。
+0.5u 以上の有限値を指定でき、押下状態で配置寸法は変わりません。
+
+#### Select / ComboBox
+
+入力枠・候補パネル・行・チェック表示・スクロールを共通実装にしています。
+Select はホストが値を管理する選択専用、ComboBox は文字入力で候補を絞り込めます。
+上下キー、Home / End、Enter、Escape、無効候補のスキップに対応します。
+候補面は角丸6px、行高36px（拡大文字では伸長）、入力枠との間隔8pxです。
+
+![共通の候補面を使うSelect](example/screenshots/select.png)
+
+[ComboBoxの候補面](example/screenshots/combobox.png)も確認できます。
+
+#### Perforation（Grip と ChassisMark）
+
+穴は「物理的な開口」だけを表し、次の二つにしか使いません（判断の理由は `DESIGN_SYSTEM.md` §5.8）。
+
+| 役割 | 部品 | 置く所 |
+|---|---|---|
+| P1 Grip（掴む所） | `DetentGrip` (C49) | `DetentSplitView` の境界、並べ替えできる `DetentListRow` の行頭 |
+| P3 Mark（筐体の刻印） | `DetentChassisMark` (C50) | `DetentStatusBar` の右端。1ウィンドウに1つ |
+
+```dart
+// P1: 並べ替えできる行。onMoveUp / onMoveDown を渡すと行頭に Grip が出る。
+// Grip を縦にドラッグするか、行にフォーカスして Alt+↑ / Alt+↓ で1行ずつ動く。
+DetentListRow(
+  label: track.name,
+  onMoveUp: i == 0 ? null : () => moveTrack(i, i - 1),
+  onMoveDown: i == last ? null : () => moveTrack(i, i + 1),
+);
+
+// P1: SplitView の境界は Grip。ホバー・ドラッグ・フォーカス中に穴が文字色で埋まる。
+DetentSplitView(leading: browser, trailing: arrange);
+
+// P3: StatusBar は右端に Mark を出す。同じウィンドウの二つ目のバーだけ外す。
+const DetentStatusBar(children: [Text('すべて保存済み')]);
+const DetentStatusBar(showMark: false, children: [Text('検索結果 12件')]);
+```
+
+- Grip は穴 2px・間隔 4px の2列（太さ8px）。普段は地の穴の色、操作中だけ `text.primary` で埋まる。黄色は使わない。`DetentGrip` は描画だけで、入力と Semantics は持ち主の部品が持つ。
+- 並べ替えは Grip のドラッグ（1行の高さごとに1つ動く）、Alt+↑↓、支援技術のカスタム操作（「上へ移動」「下へ移動」）の三通りで同じ操作になる。順序はホストが持つ。
+- Mark は 52×14px、穴 3px の六角配置。色・動き・Semantics を持たない。幅が足りないとき（狭いバー・大きな文字）は内容を優先して表示しない。
+- 進捗・レベル・接続状態・額縁・ポインタの飾りには穴を使わない。値は `DetentProgress` / `DetentMeter` / `DetentTaskStatus` で示す。
+- `DetentHoleGrid` / `DetentPerforationPattern` は Grip と Mark の描画用 Primitive。描画は CustomPainter 一枚にまとめ、穴ごとの Widget・Semantics は作らない。
+
+0.9.0 で `DetentPerforationSurface`・`DetentResonanceGrid`・`DetentSpeakerMatrix`・`DetentHole` と `DetentPerforationCoverage`・`DetentPerforationSpeed` を削除した。代わりに使う部品は次のとおり。
+
+| 削除したもの | 移行先 |
+|---|---|
+| `DetentPerforationSurface` | `DetentPanel` か、罫線と余白（§5.7） |
+| `DetentSpeakerMatrix.progress` / `.loading` | `DetentProgress` / `DetentTaskStatus` |
+| `DetentSpeakerMatrix.level` / `.signal` | `DetentMeter` |
+| `DetentSpeakerMatrix.status` | `DetentBadge` か `DetentInlineAlert` |
+| `DetentResonanceGrid` | なし（値と関係のない反応は使わない） |
+
 ## 7. モーションの設計とFlutterの責務
 
 ### 7.1 責任の分離
@@ -253,6 +324,36 @@ Flutterが値・アクション・入力イベント・Focus・Semantics・テ�
 - 繰り返しのアニメーションは画面外・最小化・バックグラウンドで止め、復帰時に現在の値から再開する。
 - 高コントラストでは装飾的な透明や陰影を減らし、境界・文字・フォーカスを明示する。
 
+### 7.5 部品ごとのアニメーション（0.9.0）
+
+| 部品 | アニメーション |
+|---|---|
+| Button / IconButton / ToggleButton / Keycap | 押下60ms・復帰120ms、hover色の遷移90ms |
+| Checkbox / RadioGroup / Switch | 選択160ms、スイッチのつまみ移動と途中反転 |
+| SegmentedControl / Tabs / 選択できる行 | 表示灯の点灯・消灯160ms |
+| 行・メニュー項目・Sidebar 項目 | hover の塗りは90msで遷移。フォーカスリングは遷移させず即座に出す |
+| Slider / RangeSlider / RotaryKnob | ドラッグ中は実値へ即時追従。キー操作・トラックのクリック・外部更新で値が飛ぶときは、描画だけが60msで追いかける。操作中のつまみの反応 |
+| SplitView | 折り畳み・展開で、パネルが160msかけて閉じる・開く。中身は幅を保ったまま切り抜かれる。ドラッグ中は即時追従 |
+| TreeView / FormField のエラー / `DetentReveal` | 増える内容は160msで伸びながら現れ、消える内容は縮みながら消えるので、下の要素が跳ばない |
+| ShortcutRecorder | 記録中は表示灯が点いて1.6秒周期で脈動する。文字でも「キーを押してください」と示す |
+| TreeView / DotMatrix / InlineAlert / EmptyState | 展開矢印の回転、数字・状態の切り替え |
+| Progress / Button loading | 実進捗の更新は120msで前の値からつながる（読み上げは常に最新の値）。実進捗の途中は光が2秒周期で脈動。不明時は横長が流れる帯、円形が回転する弧（1.2秒周期） |
+| Meter | 実値に同期するバー。境目のバーは途中まで点灯し、`active: true` では光が1.6秒周期で脈動 |
+| TaskStatus | 処理中／取り消し中はドットの波（1.6秒周期）。完了・失敗・取り消しの印は縮小状態から現れる |
+| Skeleton | 読み込み中の掃引（1.5秒周期） |
+| Menu / Select / Popover / Tooltip / Dialog / CommandPalette / Toast | 出るときは140msで不透明度を上げながら4px移動して定位置へ。消えるときは同じ時間で加速しながら戻り、その間は入力・フォーカス・読み上げの対象から外れる。消える途中に開き直すと、その位置から戻る |
+
+Flutterは値・イベント・編集・Focus・Semanticsを管理します。操作の結果はアニメーションの終了を待たず通知されます。
+通常ボタンはSpace / Enterを離した時点で確定し、Escapeで中止できます。
+
+処理表示の繰り返しアニメーションは、画面外・TickerMode無効・バックグラウンド・reduced motionでは止まり、フレームを要求しません。
+高コントラストでは、光の脈動と掃引のような飾りの動きを止め、メーターの消灯バーを無地のグレーにします。
+進捗率とメーターは実データを保ち、演出で架空の値を生成しません。
+実進捗のあるTaskStatusは、点いたドットを波の間も明るく保つので、進み具合を読み取れます。
+進捗未取得のTaskStatusは率を表示せず、すべてのドットの波で活動を伝えます。待機・完了後は静止します。
+
+時間と緩急の値は `design_tokens.json` の `primitive.duration.*`・`primitive.easing.*` が正本で、`DetentDuration`・`DetentEasing` から使う。
+
 ## 8. テーマと公開APIの方針
 
 `DetentThemeData` は色・文字・間隔・密度・形・motionを保持する。`DetentTheme` で配布し、各部品で必要な値だけ上書きできるようにする。
@@ -296,6 +397,24 @@ test/
 - 日本語IME・長い文字列・スクリーンリーダー・キーボードのみの操作を対象OSごとに確認する。
 - 意味のあるテスト: 状態の組み合わせ、cancel、二重発火防止、外部値更新、フォーカス復帰、値制約、reduced motion。goldenテストはアニメーションの時間を固定する。
 - 各P0部品に用途・API例・全状態・キーボード操作・Semantics・reduced motion時の挙動を記載する。
+
+### 9.1 自動テストの範囲と性能の確認（0.9.0）
+
+部品のテスト: 押下cancel・二重発火抑制・外部値更新・キーボード・数値制約・通知タイマー・
+表の遅延構築・メニュー終了・操作部の移動・途中反転・フォーカス維持、処理表示のループの画面外／背景／reduced motionでの停止と再描画範囲。
+ギャラリーは全18ページを4テーマと文字200%で描き、51部品のカードがそろっていることと、幅390 / 1024 / 1920でページを切り替えられることを確認します。画面作例は保存・取り消し・削除などの流れをテストします。
+OS実機のIME・スクリーンリーダー・DPI・性能測定は別途必要で、Verified認定ではありません。
+
+ギャラリーのデバッグ実行には開発用の負荷が含まれます。性能の確認は profile ビルドで行います。
+
+```sh
+cd example
+flutter run --profile -d web-server --web-port 48732 --dart-define=DETENT_PERF=true
+```
+
+`DETENT_FRAME` に5秒区間のフレーム数、Flutter build / raster の中央値と95パーセンタイルを出力します。
+通常の起動では計測しません。
+処理表示のアニメーションは再描画境界で分離し、画面外では止めます。
 
 ## 10. 段階的な制作順
 

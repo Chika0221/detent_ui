@@ -16,9 +16,9 @@
 
 
 
-> 実装追記（0.5.0）: C01–C48のFlutter Widget、トークン生成、ギャラリーを追加しました。以下はデザイン版0.4策定時の記録です。現在のAPI・実装範囲・検証上の制限はREADME.mdを参照してください。
-> 実装追記（0.6.0）: 可変数字、処理表示の画面外／背景停止、reduced motionの静止表示を追加。APIと検証範囲はREADME.mdを参照してください。
-> 実装追記（0.7.0）: Material Widget依存を除去しWidgetsAppのみで利用可能にしました。Select / ComboBoxの候補パネルを共通化し、Keycapにunits（1u / 1.5u / 2u等）を追加。使用例と移行点はREADME.mdを参照してください。
+> 実装追記（0.5.0）: C01–C48のFlutter Widget、トークン生成、ギャラリーを追加しました。以下はデザイン版0.4策定時の記録です。現在のAPIはREADME.md、実装の細部と検証範囲はSPECIFICATION.md §6.2・§7.5・§9.1を参照してください。
+> 実装追記（0.6.0）: 可変数字、処理表示の画面外／背景停止、reduced motionの静止表示を追加。動きの細部と検証範囲はSPECIFICATION.md §7.5・§9.1を参照してください。
+> 実装追記（0.7.0）: Material Widget依存を除去しWidgetsAppのみで利用可能にしました。Select / ComboBoxの候補パネルを共通化し、Keycapにunits（1u / 1.5u / 2u等）を追加。寸法と使い方はSPECIFICATION.md §6.2を参照してください。
 版: 0.4 / 2026-10-30 / 状態: 設計基盤ドラフト
 
 ## 1. システムの目的
