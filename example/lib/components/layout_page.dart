@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import '../spec/sheet.dart';
 import 'controls_page.dart';
 
-/// C28–C32, C48, C51: the window, its regions and containers.
+/// C28–C32, C48, C51, C52: the window, its regions and containers.
 class LayoutPage extends StatelessWidget {
   const LayoutPage({super.key});
 
@@ -163,6 +163,14 @@ class LayoutPage extends StatelessWidget {
               example: DetentFrame(child: Text('塗らずに輪郭だけで内容をまとめる。')),
               note: '角丸 8・1px の border.subtle。触れられず、入れ子にしない。',
             ),
+            const SpecCell(
+              id: 52,
+              label: 'JoinedFrames',
+              example: _JoinedFramesDemo(),
+              note:
+                  '並べた Frame を上下がくびれた橋でつなぎ、一つの体に見せる。'
+                  '足すと隣から芽のように出て、消すと隣へ戻る。',
+            ),
             SpecCell(
               id: 29,
               label: 'Panel',
@@ -216,4 +224,50 @@ class LayoutPage extends StatelessWidget {
       ],
     );
   }
+}
+
+/// C52: add and remove cells to see them bud out and fold back.
+class _JoinedFramesDemo extends StatefulWidget {
+  const _JoinedFramesDemo();
+
+  @override
+  State<_JoinedFramesDemo> createState() => _JoinedFramesDemoState();
+}
+
+class _JoinedFramesDemoState extends State<_JoinedFramesDemo> {
+  final _cells = <int>[1, 2];
+  var _next = 3;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      SizedBox(
+        height: 88,
+        child: DetentJoinedFrames(
+          padding: const EdgeInsets.all(12),
+          children: [for (final i in _cells) Text('パネル $i', key: ValueKey(i))],
+        ),
+      ),
+      const SizedBox(height: 8),
+      Row(
+        children: [
+          DetentButton(
+            label: '足す',
+            onPressed: _cells.length < 4
+                ? () => setState(() => _cells.add(_next++))
+                : null,
+          ),
+          const SizedBox(width: 8),
+          DetentButton(
+            label: '消す',
+            onPressed: _cells.length > 1
+                ? () => setState(_cells.removeLast)
+                : null,
+          ),
+        ],
+      ),
+    ],
+  );
 }

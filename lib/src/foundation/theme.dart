@@ -61,6 +61,10 @@ abstract final class DetentDuration {
 
   /// Activity settling into a finished state.
   static final complete = _ms(DetentTokens.primitive_duration_complete);
+
+  /// A [DetentJoinedFrames] cell budding out of its neighbour or folding
+  /// back into it.
+  static final join = _ms(DetentTokens.primitive_duration_join);
 }
 
 Cubic _cubic(List<double> v) => Cubic(v[0], v[1], v[2], v[3]);

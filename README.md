@@ -1,6 +1,6 @@
 # Detent UI
 
-Flutter デスクトップ向けの UI パッケージです。Detent Design System の51部品（C01–C51）を、`Detent` 接頭辞の Widget として実装しています。
+Flutter デスクトップ向けの UI パッケージです。Detent Design System の52部品（C01–C52）を、`Detent` 接頭辞の Widget として実装しています。
 
 キーボードのキーや機材のつまみのような、押して確かめられる手触りを目指しています。面は塗らずに罫線で区切り、選択は項目の先頭の小さな表示灯で示します。描画とアニメーションはすべて Flutter で行い、Material には依存しません。
 
@@ -11,7 +11,7 @@ Flutter デスクトップ向けの UI パッケージです。Detent Design Sys
 
 ## 特徴
 
-- **51部品**：ボタン・入力・ナビゲーション・作業領域・一覧・通知まで、デスクトップアプリの画面を組める部品をそろえています。
+- **52部品**：ボタン・入力・ナビゲーション・作業領域・一覧・通知まで、デスクトップアプリの画面を組める部品をそろえています。
 - **Material 不要**：`package:flutter/widgets.dart` だけで組んでいます。`MaterialApp`・`Scaffold`・`Theme` の祖先は要りません。
 - **トークンが正本**：色・文字・余白・動きの値は `design_tokens.json` から生成します。グレーは緑（H 160）にそろえた一本のスケールで、OKLCH で定義しています。
 - **4つの色テーマと3つの密度**：ライト・ダーク・それぞれの高コントラスト。密度は compact / standard / comfortable。
@@ -111,13 +111,27 @@ OmarchyThemeSync(
 | 操作部品 | C01 Button・C02 IconButton・C03 ToggleButton・C04 Keycap・C05 SegmentedControl・C06 Checkbox・C07 RadioGroup・C08 Switch・C09 Slider・C10 RangeSlider・C11 RotaryKnob・C12 NumberStepper |
 | 入力 | C13 TextField・C14 TextArea・C15 SearchField・C16 Select・C17 ComboBox・C18 ShortcutRecorder・C19 FormField |
 | ナビゲーション | C20 Tabs・C21 NavigationRail・C22 SidebarItem・C23 Breadcrumb・C24 MenuBar・C25 DropdownMenu・C26 ContextMenu・C27 CommandPalette |
-| 作業領域 | C28 AppShell・C29 Panel・C30 Toolbar・C31 SplitView・C32 StatusBar・C48 ScrollArea・C51 Frame |
+| 作業領域 | C28 AppShell・C29 Panel・C30 Toolbar・C31 SplitView・C32 StatusBar・C48 ScrollArea・C51 Frame・C52 JoinedFrames |
 | 一覧とデータ | C33 ListRow・C34 TreeView・C35 DataTable |
 | 状態と通知 | C36 Badge・C37 Tooltip・C38 Progress・C39 DotMatrix・C40 Meter・C41 Toast・C42 InlineAlert・C43 Dialog・C44 Popover・C45 EmptyState・C46 Skeleton・C47 TaskStatus |
 | Perforation | C49 Grip・C50 ChassisMark |
 
 Widget 名はどれも `Detent` 接頭辞付きです（例：`DetentButton`）。部品ごとの仕様・寸法・キーボード操作・アニメーションは [SPECIFICATION.md](SPECIFICATION.md) にまとめています。
 
+
+### 並べた Frame をつなぐ
+
+`DetentJoinedFrames`（C52）は、横（または縦）に並べた Frame を上下がくびれた橋でつなぎ、一つの体に見せます。子は `Key` で見分けるので、どの子にも重ならない `Key` を付けます。子を足すと隣の Frame から芽のように出てきて、消すと隣へ戻ります。
+
+```dart
+DetentJoinedFrames(
+  children: [
+    for (final doc in openDocs) DocSummary(doc, key: ValueKey(doc.id)),
+  ],
+)
+```
+
+`direction: Axis.vertical` で縦に、`variant: DetentJoinedFramesVariant.inset` で `bg.inset` の塗りを付けます。
 ## ギャラリー
 
 `example/` に、全部品と画面の作例を見られるギャラリーがあります。`DESIGN_SYSTEM.md` と同じ順に、**基礎・部品・画面作例**の3部18ページで構成しています。上のツールバーで、ダーク・高コントラスト・動きの抑制・Omarchy 連動・密度を切り替えられます。
