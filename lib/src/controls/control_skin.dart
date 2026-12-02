@@ -13,9 +13,52 @@ class DetentControlState {
     this.secondaryValue = 1,
     this.selectionCount = 1,
     this.selectionState = 0,
+    this.divisions,
+    this.click = DetentClick.none,
   });
   final bool selected, enabled;
   final double value, secondaryValue, selectionCount, selectionState;
+
+  /// Steps of a slider; its ruler then marks each step when they fit.
+  final int? divisions;
+
+  /// The step-crossing feedback to draw (DESIGN_SYSTEM.md §5.15).
+  final DetentClick click;
+}
+
+/// One frame of the step-crossing feedback (DESIGN_SYSTEM.md §5.15): the
+/// ticks of the steps just reached, how lit and how long they are, and how
+/// far each thumb has sunk. Index 0 is the value thumb, 1 the secondary.
+@immutable
+class DetentClick {
+  const DetentClick({
+    this.ticks = const [],
+    this.glow = 0,
+    this.reach = 0,
+    this.sink = const [0, 0],
+  });
+  static const none = DetentClick();
+
+  /// Step indices whose ticks light up; at most one per thumb.
+  final List<int> ticks;
+
+  /// 0–1 from `border.control` to `text.primary`.
+  final double glow;
+
+  /// 0–1 of the extra tick length.
+  final double reach;
+
+  /// 0–1 of the 1px sink, per thumb.
+  final List<double> sink;
+
+  /// Extra length of a lit tick, away from the track.
+  static const grow = 5.0;
+
+  /// How far a thumb and its readout sink on a step.
+  static const depth = 1.0;
+
+  /// Draws one ruler tick per step only when they stay this far apart.
+  static const minSpacing = 4.0;
 }
 
 /// Control motion: a painted mechanism that follows the selection state.
@@ -303,24 +346,50 @@ class _StaticControlPainter extends CustomPainter {
         Offset(end, center.dy),
         p,
       );
+      // The ruler: a tick per step when they fit, otherwise 20 intervals.
+      // Quarter marks are longer.
+      final steps = state.divisions;
+      final n =
+          steps != null && (right - left) / steps >= DetentClick.minSpacing
+          ? steps
+          : 20;
+      double tickLength(int i) => (i * 4) % n == 0 ? 8 : 4;
       p
         ..color = theme.controlBorder
         ..strokeWidth = 1;
-      for (var i = 0; i <= 20; i++) {
-        final x = left + (right - left) * i / 20;
+      for (var i = 0; i <= n; i++) {
+        final x = left + (right - left) * i / n;
         canvas.drawLine(
           Offset(x, center.dy + 18),
-          Offset(x, center.dy + 18 + (i % 5 == 0 ? 8 : 4)),
+          Offset(x, center.dy + 18 + tickLength(i)),
           p,
         );
       }
-      for (final x in [first, if (mechanism == 'RangeSlider') end]) {
+      // The ticks of the steps just reached, lit and reaching further.
+      final click = state.click;
+      if (steps != null && click.glow > 0) {
+        p.color = Color.lerp(theme.controlBorder, theme.ink, click.glow)!;
+        for (final i in click.ticks) {
+          final x = left + (right - left) * i / steps;
+          final base = n == steps ? tickLength(i) : 4.0;
+          canvas.drawLine(
+            Offset(x, center.dy + 18),
+            Offset(x, center.dy + 18 + base + DetentClick.grow * click.reach),
+            p,
+          );
+        }
+      }
+      final thumbs = [first, if (mechanism == 'RangeSlider') end];
+      for (var k = 0; k < thumbs.length; k++) {
+        // A step sinks the cap 1px toward its base; the base stays put.
+        final sink =
+            capShadow / capShadow.distance * DetentClick.depth * click.sink[k];
         final rect = Rect.fromCenter(
-          center: Offset(x, center.dy),
+          center: Offset(thumbs[k], center.dy) + sink,
           width: 18,
           height: 24 - press * 2,
         );
-        box(rect.shift(capShadow), detentKeyBase(theme.raised), 4);
+        box(rect.shift(capShadow - sink), detentKeyBase(theme.raised), 4);
         box(rect, theme.raised, 4);
         box(rect, theme.controlBorder, 4, outline: true);
       }
