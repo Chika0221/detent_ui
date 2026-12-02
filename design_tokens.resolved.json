@@ -3495,5 +3495,49 @@
       "value": 4,
       "unit": "px"
     }
+  },
+  "dimensionLine.stroke": {
+    "$type": "dimension",
+    "$value": {
+      "value": 1,
+      "unit": "px"
+    }
+  },
+  "dimensionLine.terminal": {
+    "$description": "両端の端末記号（短い直交線）の長さ。矢印は使わない。",
+    "$type": "dimension",
+    "$value": {
+      "value": 11,
+      "unit": "px"
+    }
+  },
+  "dimensionLine.hold": {
+    "$type": "duration",
+    "$value": {
+      "value": 600,
+      "unit": "ms"
+    },
+    "$description": "指を離してから（キー操作なら最後の操作から）消え始めるまでの時間。遷移の時間ではないので primitive.duration には置かない。"
+  },
+  "dimensionLine.knockout.paddingX": {
+    "$type": "dimension",
+    "$value": {
+      "value": 6,
+      "unit": "px"
+    }
+  },
+  "dimensionLine.knockout.paddingY": {
+    "$type": "dimension",
+    "$value": {
+      "value": 2,
+      "unit": "px"
+    }
+  },
+  "dimensionLine.knockout.radius": {
+    "$type": "dimension",
+    "$value": {
+      "value": 4,
+      "unit": "px"
+    }
   }
 }

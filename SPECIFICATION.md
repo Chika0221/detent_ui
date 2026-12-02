@@ -131,7 +131,7 @@ Nothingからは、構造を見せる考え方、モノクロを中心とした�
 | C28 | DetentAppShell | メニュー、ナビ、本文、補助領域、status | P0 |
 | C29 | DetentPanel | header / content / footer。DetentFrame に見出しと足元を付けたもの（§5.11）。`inset` は非推奨 | P0 |
 | C30 | DetentToolbar | 操作群、区切り、overflow | P0 |
-| C31 | DetentSplitView | リサイズ、最小幅、折り畳み。境界はGrip（§5.8） | P1 |
+| C31 | DetentSplitView | リサイズ、最小幅、折り畳み。境界はGrip（§5.8）。幅を変えている間だけ寸法線（`DetentDimensionLine`、§5.17）。`extentLabel` で書式、`showDimension: false` で出さない | P1 |
 | C32 | DetentStatusBar | 保存・接続・処理状態、クリック可能項目。右端にChassisMark | P1 |
 | C33 | DetentListRow | 選択、補足、末尾操作、密な一覧、Gripでの並べ替え | P0 |
 | C34 | DetentTreeView | 展開、複数選択、キーボード探索 | P1 |
@@ -327,6 +327,25 @@ DetentRangeSlider(
 - Slider / RangeSlider の帯は高さ 28px（つまみ 24px ＋ 上下 2px）・角丸 2 で、輪郭と斜線は同じ色。つまみは帯の上に描き、目盛りとは重ならない。縦の Slider でも斜線は右上がりのまま。
 - 値の扱いは §6.1 の Slider / Range の行のとおり。ホストが範囲の中の値を渡したときは直さずに描く。
 
+#### 寸法線（Dimension line）
+
+幅を変えている間だけ、今の幅を数字で示す製図の寸法線（判断の理由は `DESIGN_SYSTEM.md` §5.17）。
+
+```dart
+// 既定は丸めた数（単位なし）。px が意味を持たない画面では書式を渡す。
+DetentSplitView(
+  leading: browser,
+  trailing: arrange,
+  extentLabel: (w) => '${(w / 8).round()} 列',
+);
+```
+
+- `DetentSplitView` の境界をドラッグ・キー・支援技術の増減で動かしている間、leading のパネルの幅いっぱいに、縦の中央へ線を引く。指を離して（キーなら最後の操作から）600ms（`dimensionLine.hold`）で消え始め、不透明度だけで 90ms（Hover）で出入りする。reduced motion では即時。
+- 線は 1px の `text.primary`、両端に 11px（`dimensionLine.terminal`）の直交線。矢印は使わない。数字は `label` 書体で、下だけ `ground`（既定 `bg.canvas`）で抜く（`dimensionLine.knockout.*` = `hatch.knockout.*`）。
+- 最小・最大では数字が `status.warning` になり「最小 160」「最大 488」と書く（`DetentDimensionLimit`）。
+- 線はポインタを通し、Semantics から外れる。境界の読み上げの値・増減後の値は `extentLabel` で作った同じ文字列。
+- `showDimension: false` で出さない。`DetentDimensionLine` は単独でも使え、`axis: Axis.vertical` で高さを測る垂直線になる。
+
 ## 7. モーションの設計とFlutterの責務
 
 ### 7.1 責任の分離
@@ -392,7 +411,7 @@ Flutterが値・アクション・入力イベント・Focus・Semantics・テ�
 | SegmentedControl / Tabs / 選択できる行 | 表示灯の点灯・消灯160ms |
 | 行・メニュー項目・Sidebar 項目 | hover の塗りは90msで遷移。フォーカスリングは遷移させず即座に出す |
 | Slider / RangeSlider / RotaryKnob | ドラッグ中は実値へ即時追従。キー操作・トラックのクリック・外部更新で値が飛ぶときは、描画だけが60msで追いかける。操作中のつまみの反応。段（divisions）を持つときは、新しい段の目盛りが即座に光って伸び90ms留まり160msで戻る。つまみと数値は60msで1px沈み120msで戻る（DESIGN_SYSTEM.md §5.15） |
-| SplitView | 折り畳み・展開で、パネルが160msかけて閉じる・開く。中身は幅を保ったまま切り抜かれる。ドラッグ中は即時追従 |
+| SplitView | 折り畳み・展開で、パネルが160msかけて閉じる・開く。中身は幅を保ったまま切り抜かれる。ドラッグ中は即時追従。幅を変えている間の寸法線は90msで出入りし、離して600msで消え始める。reduced motion では即時（DESIGN_SYSTEM.md §5.17） |
 | TreeView / FormField のエラー / `DetentReveal` | 増える内容は160msで伸びながら現れ、消える内容は縮みながら消えるので、下の要素が跳ばない |
 | ShortcutRecorder | 記録中は表示灯が点いて1.6秒周期で脈動する。文字でも「キーを押してください」と示す |
 | TreeView / DotMatrix / InlineAlert / EmptyState | 展開矢印の回転、数字・状態の切り替え |

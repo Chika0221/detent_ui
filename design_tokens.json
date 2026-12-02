@@ -2420,5 +2420,46 @@
         }
       }
     }
+  },
+  "dimensionLine": {
+    "$description": "寸法線（DESIGN_SYSTEM.md §5.17）。幅を変えている間だけ、変えている側のパネルの幅いっぱいに引く 1px の text.primary の線と、中央の数字。色は増やさない（最小・最大に当たったときの文字だけ status.warning）。",
+    "stroke": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "terminal": {
+      "$description": "両端の端末記号（短い直交線）の長さ。矢印は使わない。",
+      "$type": "dimension",
+      "$value": {
+        "value": 11,
+        "unit": "px"
+      }
+    },
+    "hold": {
+      "$type": "duration",
+      "$value": {
+        "value": 600,
+        "unit": "ms"
+      },
+      "$description": "指を離してから（キー操作なら最後の操作から）消え始めるまでの時間。遷移の時間ではないので primitive.duration には置かない。"
+    },
+    "knockout": {
+      "$description": "数字の下だけ置かれた地の色で抜く余白。斜線の上の文字（hatch.knockout）と同じ。",
+      "paddingX": {
+        "$type": "dimension",
+        "$value": "{hatch.knockout.paddingX}"
+      },
+      "paddingY": {
+        "$type": "dimension",
+        "$value": "{hatch.knockout.paddingY}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{hatch.knockout.radius}"
+      }
+    }
   }
 }

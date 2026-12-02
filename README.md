@@ -148,6 +148,19 @@ DetentRangeSlider(
   onChanged: (v) => setState(() => booking = v),
 );
 ```
+
+### 幅を変えている間の寸法線
+
+`DetentSplitView` の境界を動かしている間だけ、パネルの幅いっぱいに製図の寸法線が出て、今の幅を数字で示します（最小・最大では「最小 160」のように注意の色）。離して 600ms で消えます。px が意味を持たない画面では `extentLabel` で書式を変え、要らなければ `showDimension: false` にします（`DESIGN_SYSTEM.md` §5.17）。
+
+```dart
+DetentSplitView(
+  leading: browser,
+  trailing: arrange,
+  extentLabel: (w) => '${(w / 8).round()} 列',
+);
+```
+
 ## ギャラリー
 
 `example/` に、全部品と画面の作例を見られるギャラリーがあります。`DESIGN_SYSTEM.md` と同じ順に、**基礎・部品・画面作例**の3部19ページで構成しています。上のツールバーで、ダーク・高コントラスト・動きの抑制・Omarchy 連動・密度を切り替えられます。
