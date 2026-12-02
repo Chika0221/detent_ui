@@ -64,7 +64,7 @@ void main() {
           );
         }
       }
-      for (var i = 1; i <= 52; i++) {
+      for (var i = 1; i <= 53; i++) {
         final id = 'C${i.toString().padLeft(2, '0')}';
         if (find.text(id).evaluate().isNotEmpty) {
           expect(numbers.add(id), isTrue, reason: '$id appears on one page');
@@ -72,7 +72,7 @@ void main() {
         }
       }
     }
-    expect(numbers, hasLength(52), reason: 'all 52 components have a card');
+    expect(numbers, hasLength(53), reason: 'all 53 components have a card');
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 2));
   });
@@ -172,6 +172,11 @@ void main() {
     await capture('combobox');
     await t.sendKeyEvent(LogicalKeyboardKey.escape);
     await t.pump();
+    // Leader-line notes (§5.18) next to a lit lamp and a Badge, to check the
+    // outlined circle reads apart from both.
+    await t.ensureVisible(find.text('Annotations'));
+    await t.pump();
+    await capture('annotation');
     await open('ナビゲーション');
     await capture('navigation');
     await setDark(true);

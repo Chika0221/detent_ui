@@ -12,7 +12,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 shots="$root/example/screenshots"
 before="$root/build/screenshots/before"
 
-gallery=(colors surface hatch light select combobox navigation dark workspace dimension feedback settings material joined)
+gallery=(colors surface hatch light select combobox annotation navigation dark workspace dimension feedback settings material joined)
 
 rm -rf "$before"
 mkdir -p "$before"

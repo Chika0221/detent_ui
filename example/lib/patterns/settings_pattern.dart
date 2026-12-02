@@ -74,6 +74,11 @@ class _SettingsWindowState extends State<SettingsWindow> {
   bool grid = true, meters = true;
   double scale = 100;
 
+  // The leader-line notes (§5.18) are the app's to switch. Showing them only
+  // on the first visit is the app's job too: a real app would keep "seen" in
+  // its own settings. This window opens as a first visit, so they start on.
+  bool notes = true;
+
   bool get dirty =>
       name.text != saved.name ||
       folder != saved.folder ||
@@ -124,43 +129,67 @@ class _SettingsWindowState extends State<SettingsWindow> {
         Text(note, style: t.textTheme.caption.copyWith(color: t.muted)),
       ],
     );
-    final export = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 20,
-      children: [
-        heading('書き出し', '「保存」を押すまで反映されません。'),
-        DetentFormField(
-          label: '名前',
-          required: true,
-          description: '書き出すファイルの名前になります。',
-          child: DetentTextField(
-            controller: name,
-            focusNode: nameFocus,
-            errorText: nameError,
-            semanticLabel: 'ファイル名',
+    final export = DetentAnnotations(
+      visible: notes,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 20,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: heading('書き出し', '「保存」を押すまで反映されません。')),
+              DetentButton(
+                label: '注記',
+                icon: FLucideIcons.messageSquareText,
+                selected: notes,
+                onPressed: () => setState(() => notes = !notes),
+              ),
+            ],
           ),
-        ),
-        DetentFormField(
-          label: '保存先',
-          child: DetentSelect(
-            options: _folders,
-            value: folder,
-            onChanged: (v) => setState(() => folder = v),
+          // What must be read stays in the label and description (§11);
+          // the notes only add what is handy to know.
+          DetentFormField(
+            label: '名前',
+            required: true,
+            description: '書き出すファイルの名前になります。',
+            child: DetentAnnotated(
+              number: 1,
+              note: '拡張子は形式から付きます',
+              child: DetentTextField(
+                controller: name,
+                focusNode: nameFocus,
+                errorText: nameError,
+                semanticLabel: 'ファイル名',
+              ),
+            ),
           ),
-        ),
-        DetentFormField(
-          label: '形式',
-          child: DetentRadioGroup(
-            options: _formats,
-            value: format,
-            onChanged: (v) => setState(() => format = v),
+          DetentFormField(
+            label: '保存先',
+            child: DetentAnnotated(
+              number: 2,
+              note: '接続中のディスクだけ選べます',
+              child: DetentSelect(
+                options: _folders,
+                value: folder,
+                onChanged: (v) => setState(() => folder = v),
+              ),
+            ),
           ),
-        ),
-        DetentShortcutRecorder(
-          value: shortcut,
-          onChanged: (v) => setState(() => shortcut = v),
-        ),
-      ],
+          DetentFormField(
+            label: '形式',
+            child: DetentRadioGroup(
+              options: _formats,
+              value: format,
+              onChanged: (v) => setState(() => format = v),
+            ),
+          ),
+          DetentShortcutRecorder(
+            value: shortcut,
+            onChanged: (v) => setState(() => shortcut = v),
+          ),
+        ],
+      ),
     );
     final display = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -327,6 +356,13 @@ class _Notes extends StatelessWidget {
       SpecCell(
         label: '未保存の変更',
         example: Text('変更があるときだけ「保存」「キャンセル」が押せる。普通の保存を何度も確認させない。'),
+      ),
+      SpecCell(
+        label: '引き出し線の注記',
+        example: Text(
+          '「注記」ボタンで、知っていると便利な補足を番号付きで出す。必須の説明は欄の説明に書き、注記にしない。'
+          '出し入れはアプリが持ち、初回だけ出すならアプリが覚えておく（§5.18）。',
+        ),
       ),
     ],
   );
