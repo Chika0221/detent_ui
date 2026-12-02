@@ -352,7 +352,7 @@ Flutterが値・アクション・入力イベント・Focus・Semantics・テ�
 | Checkbox / RadioGroup / Switch | 選択160ms、スイッチのつまみ移動と途中反転 |
 | SegmentedControl / Tabs / 選択できる行 | 表示灯の点灯・消灯160ms |
 | 行・メニュー項目・Sidebar 項目 | hover の塗りは90msで遷移。フォーカスリングは遷移させず即座に出す |
-| Slider / RangeSlider / RotaryKnob | ドラッグ中は実値へ即時追従。キー操作・トラックのクリック・外部更新で値が飛ぶときは、描画だけが60msで追いかける。操作中のつまみの反応 |
+| Slider / RangeSlider / RotaryKnob | ドラッグ中は実値へ即時追従。キー操作・トラックのクリック・外部更新で値が飛ぶときは、描画だけが60msで追いかける。操作中のつまみの反応。段（divisions）を持つときは、新しい段の目盛りが即座に光って伸び90ms留まり160msで戻る。つまみと数値は60msで1px沈み120msで戻る（DESIGN_SYSTEM.md §5.15） |
 | SplitView | 折り畳み・展開で、パネルが160msかけて閉じる・開く。中身は幅を保ったまま切り抜かれる。ドラッグ中は即時追従 |
 | TreeView / FormField のエラー / `DetentReveal` | 増える内容は160msで伸びながら現れ、消える内容は縮みながら消えるので、下の要素が跳ばない |
 | ShortcutRecorder | 記録中は表示灯が点いて1.6秒周期で脈動する。文字でも「キーを押してください」と示す |

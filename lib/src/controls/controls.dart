@@ -893,6 +893,11 @@ class DetentSlider extends StatefulWidget {
        assert(value >= min && value <= max),
        assert(divisions == null || divisions > 0);
   final double value, min, max;
+
+  /// Splits the range into this many steps: the value snaps to them, the
+  /// ruler marks each step when they fit, and landing on a new step lights
+  /// its tick and sinks the cap 1px (DESIGN_SYSTEM.md §5.15). Null keeps the
+  /// value continuous, with no step feedback.
   final int? divisions;
   final ValueChanged<double>? onChanged;
   final String? label;
@@ -998,18 +1003,26 @@ class _DetentSliderState extends State<DetentSlider> {
                     : null,
                 onVerticalDragEnd: enabled && vertical ? (_) => let() : null,
                 onVerticalDragCancel: enabled && vertical ? let : null,
-                child: _Glide(
-                  value: w.max == w.min
-                      ? 0
-                      : (w.value - w.min) / (w.max - w.min),
-                  following: dragging,
-                  builder: (context, value) => DetentControlSkin(
-                    mechanism: vertical ? 'SliderVertical' : 'Slider',
-                    resize: true,
-                    state: DetentControlState(value: value, enabled: enabled),
-                    inputBuilder: (_, _) => vertical
-                        ? SizedBox(width: 64, height: w.length)
-                        : const SizedBox(height: 64, width: double.infinity),
+                child: _Detent(
+                  steps: [_stepOf(w.value, w.min, w.max, w.divisions)],
+                  builder: (context, click) => _Glide(
+                    value: w.max == w.min
+                        ? 0
+                        : (w.value - w.min) / (w.max - w.min),
+                    following: dragging,
+                    builder: (context, value) => DetentControlSkin(
+                      mechanism: vertical ? 'SliderVertical' : 'Slider',
+                      resize: true,
+                      state: DetentControlState(
+                        value: value,
+                        enabled: enabled,
+                        divisions: w.divisions,
+                        click: click,
+                      ),
+                      inputBuilder: (_, _) => vertical
+                          ? SizedBox(width: 64, height: w.length)
+                          : const SizedBox(height: 64, width: double.infinity),
+                    ),
                   ),
                 ),
               );
@@ -1036,6 +1049,9 @@ class DetentRangeSlider extends StatefulWidget {
        assert(divisions == null || divisions > 0);
   final DetentRangeValues values;
   final double min, max;
+
+  /// Steps as in [DetentSlider.divisions]; landing on a new step lights its
+  /// tick and sinks the moved thumb and its readout 1px.
   final int? divisions;
   final ValueChanged<DetentRangeValues>? onChanged;
   final String? label;
@@ -1086,7 +1102,7 @@ class _DetentRangeSliderState extends State<DetentRangeSlider> {
   @override
   Widget build(BuildContext context) {
     final w = widget;
-    Widget target(bool first) {
+    Widget target(bool first, double sink) {
       final value = first ? w.values.start : w.values.end,
           node = first ? lower : upper;
       return Focus(
@@ -1110,9 +1126,12 @@ class _DetentRangeSliderState extends State<DetentRangeSlider> {
         },
         child: DetentFocusRing(
           focused: node.hasFocus,
-          child: Text(
-            '${first ? '下限' : '上限'} ${value.toStringAsFixed(1)}',
-            style: DetentTheme.of(context).textTheme.caption,
+          child: _sunk(
+            sink,
+            Text(
+              '${first ? '下限' : '上限'} ${value.toStringAsFixed(1)}',
+              style: DetentTheme.of(context).textTheme.caption,
+            ),
           ),
         ),
       );
@@ -1120,6 +1139,24 @@ class _DetentRangeSliderState extends State<DetentRangeSlider> {
 
     final vertical = w.axis == Axis.vertical;
     final enabled = w.onChanged != null;
+    return _Detent(
+      steps: [
+        _stepOf(w.values.start, w.min, w.max, w.divisions),
+        _stepOf(w.values.end, w.min, w.max, w.divisions),
+      ],
+      builder: (context, click) =>
+          _rangeLayout(context, target, vertical, enabled, click),
+    );
+  }
+
+  Widget _rangeLayout(
+    BuildContext context,
+    Widget Function(bool first, double sink) target,
+    bool vertical,
+    bool enabled,
+    DetentClick click,
+  ) {
+    final w = widget;
     final track = LayoutBuilder(
       builder: (ctx, c) {
         double value(Offset p) {
@@ -1178,6 +1215,8 @@ class _DetentRangeSliderState extends State<DetentRangeSlider> {
                   value: lowerValue,
                   secondaryValue: upperValue,
                   enabled: enabled,
+                  divisions: w.divisions,
+                  click: click,
                 ),
                 inputBuilder: (_, _) => vertical
                     ? SizedBox(width: 64, height: w.length)
@@ -1202,7 +1241,10 @@ class _DetentRangeSliderState extends State<DetentRangeSlider> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [target(false), target(true)],
+                    children: [
+                      target(false, click.sink[1]),
+                      target(true, click.sink[0]),
+                    ],
                   ),
                 ),
               ],
@@ -1213,7 +1255,10 @@ class _DetentRangeSliderState extends State<DetentRangeSlider> {
                 track,
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [target(true), target(false)],
+                  children: [
+                    target(true, click.sink[0]),
+                    target(false, click.sink[1]),
+                  ],
                 ),
               ],
             ),
@@ -1235,8 +1280,16 @@ class DetentRotaryKnob extends StatefulWidget {
     this.label = '値',
     this.valueLabel,
     this.size = 96,
-  });
+    this.divisions,
+  }) : assert(divisions == null || divisions > 0);
   final double value, min, max, step, size;
+
+  /// Splits the range into this many steps, like [DetentSlider.divisions]:
+  /// the value snaps to them, keys move one step, the ruler marks each step
+  /// when they fit, and landing on a new step lights its tick
+  /// (DESIGN_SYSTEM.md §5.15). Null keeps the value continuous and moves
+  /// keys by [step].
+  final int? divisions;
   final ValueChanged<double>? onChanged;
   final String label;
   final String? valueLabel;
@@ -1247,19 +1300,33 @@ class DetentRotaryKnob extends StatefulWidget {
 class _DetentRotaryKnobState extends State<DetentRotaryKnob> {
   bool focused = false, dragging = false;
   double? drag;
-  void set(double v) => widget.onChanged?.call(v.clamp(widget.min, widget.max));
+  bool get _stepped => widget.divisions != null && widget.max > widget.min;
+  void set(double v) {
+    final w = widget;
+    var next = v.clamp(w.min, w.max);
+    if (_stepped) {
+      next =
+          w.min +
+          ((next - w.min) / (w.max - w.min) * w.divisions!).round() /
+              w.divisions! *
+              (w.max - w.min);
+    }
+    w.onChanged?.call(next);
+  }
+
   @override
   Widget build(BuildContext context) {
     final w = widget;
     final t = DetentTheme.of(context);
     final fraction = (w.value.clamp(w.min, w.max) - w.min) / (w.max - w.min);
+    final step = _stepped ? (w.max - w.min) / w.divisions! : w.step;
     return Semantics(
       label: w.label,
       value: w.valueLabel ?? '${w.value}',
-      increasedValue: '${(w.value + w.step).clamp(w.min, w.max)}',
-      decreasedValue: '${(w.value - w.step).clamp(w.min, w.max)}',
-      onIncrease: w.onChanged == null ? null : () => set(w.value + w.step),
-      onDecrease: w.onChanged == null ? null : () => set(w.value - w.step),
+      increasedValue: '${(w.value + step).clamp(w.min, w.max)}',
+      decreasedValue: '${(w.value - step).clamp(w.min, w.max)}',
+      onIncrease: w.onChanged == null ? null : () => set(w.value + step),
+      onDecrease: w.onChanged == null ? null : () => set(w.value - step),
       child: Focus(
         onFocusChange: (v) => setState(() => focused = v),
         canRequestFocus: w.onChanged != null,
@@ -1270,18 +1337,18 @@ class _DetentRotaryKnobState extends State<DetentRotaryKnob> {
           final k = e.logicalKey;
           if (k == LogicalKeyboardKey.arrowUp ||
               k == LogicalKeyboardKey.arrowRight) {
-            set(w.value + w.step);
+            set(w.value + step);
           } else if (k == LogicalKeyboardKey.arrowDown ||
               k == LogicalKeyboardKey.arrowLeft) {
-            set(w.value - w.step);
+            set(w.value - step);
           } else if (k == LogicalKeyboardKey.home) {
             set(w.min);
           } else if (k == LogicalKeyboardKey.end) {
             set(w.max);
           } else if (k == LogicalKeyboardKey.pageUp) {
-            set(w.value + 10 * w.step);
+            set(w.value + 10 * step);
           } else if (k == LogicalKeyboardKey.pageDown) {
-            set(w.value - 10 * w.step);
+            set(w.value - 10 * step);
           } else {
             return KeyEventResult.ignored;
           }
@@ -1319,35 +1386,44 @@ class _DetentRotaryKnobState extends State<DetentRotaryKnob> {
                   );
                   if (result != null && mounted) set(result);
                 },
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              DetentFocusRing(
-                focused: focused,
-                radius: w.size / 2,
-                child: SizedBox.square(
-                  dimension: w.size,
-                  child: AnimatedScale(
-                    scale: dragging ? .98 : 1,
-                    duration: t.motionDuration(
-                      context,
-                      dragging ? DetentDuration.press : DetentDuration.release,
-                    ),
-                    curve: DetentEasing.standard,
-                    child: _Glide(
-                      value: fraction,
-                      following: dragging,
-                      builder: (_, shown) =>
-                          CustomPaint(painter: _KnobPainter(t, shown)),
+          child: _Detent(
+            steps: [_stepOf(w.value, w.min, w.max, w.divisions)],
+            builder: (context, click) => Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                DetentFocusRing(
+                  focused: focused,
+                  radius: w.size / 2,
+                  child: SizedBox.square(
+                    dimension: w.size,
+                    child: AnimatedScale(
+                      scale: dragging ? .98 : 1,
+                      duration: t.motionDuration(
+                        context,
+                        dragging
+                            ? DetentDuration.press
+                            : DetentDuration.release,
+                      ),
+                      curve: DetentEasing.standard,
+                      child: _Glide(
+                        value: fraction,
+                        following: dragging,
+                        builder: (_, shown) => CustomPaint(
+                          painter: _KnobPainter(t, shown, w.divisions, click),
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-              Text(
-                w.valueLabel ?? w.value.toStringAsFixed(0),
-                style: t.textTheme.readout,
-              ),
-            ],
+                _sunk(
+                  click.sink[0],
+                  Text(
+                    w.valueLabel ?? w.value.toStringAsFixed(0),
+                    style: t.textTheme.readout,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -1356,9 +1432,15 @@ class _DetentRotaryKnobState extends State<DetentRotaryKnob> {
 }
 
 class _KnobPainter extends CustomPainter {
-  _KnobPainter(this.t, this.fraction);
+  _KnobPainter(this.t, this.fraction, this.divisions, this.click);
   final DetentThemeData t;
   final double fraction;
+  final int? divisions;
+  final DetentClick click;
+
+  /// Extra length of a lit tick. Shorter than the Slider's so the longest
+  /// tick stops at the disc's rim instead of slipping under it.
+  static const _grow = 4.0;
   static const _start = math.pi * .75, _sweep = math.pi * 1.5;
   static Offset _dir(double f) =>
       Offset(math.cos(_start + f * _sweep), math.sin(_start + f * _sweep));
@@ -1376,31 +1458,53 @@ class _KnobPainter extends CustomPainter {
     if (fraction > 0) {
       c.drawArc(rect, _start, _sweep * fraction, false, track..color = t.ink);
     }
-    // Ruler ticks, every fifth one longer.
+    // Ruler ticks: one per step when they fit, otherwise 20 intervals.
+    // Quarter marks are longer.
+    final steps = divisions;
+    final n =
+        steps != null && (r - 12) * _sweep / steps >= DetentClick.minSpacing
+        ? steps
+        : 20;
+    double tickLength(int i) => (i * 4) % n == 0 ? 6 : 3;
     final line = Paint()
       ..color = t.controlBorder
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
-    for (var i = 0; i <= 20; i++) {
-      final d = _dir(i / 20);
+    for (var i = 0; i <= n; i++) {
+      final d = _dir(i / n);
       c.drawLine(
         center + d * (r - 12),
-        center + d * (r - (i % 5 == 0 ? 18 : 15)),
+        center + d * (r - 12 - tickLength(i)),
         line,
       );
     }
+    // The ticks of the steps just reached, lit and reaching inward.
+    if (steps != null && click.glow > 0) {
+      final lit = Paint()
+        ..color = Color.lerp(t.controlBorder, t.ink, click.glow)!
+        ..strokeWidth = 1;
+      for (final i in click.ticks) {
+        final d = _dir(i / steps);
+        final base = n == steps ? tickLength(i) : 3.0;
+        c.drawLine(
+          center + d * (r - 12),
+          center + d * (r - 12 - base - _grow * click.reach),
+          lit,
+        );
+      }
+    }
     // The raised disc with its offset base and a short pointer at the rim.
+    // A step sinks the disc 1px toward its base; the base stays put.
+    const base = Offset(1, 2);
+    final sunk =
+        center + base / base.distance * DetentClick.depth * click.sink[0];
     final disc = r - 22;
-    c.drawCircle(
-      center + const Offset(1, 2),
-      disc,
-      Paint()..color = detentKeyBase(t.raised),
-    );
-    c.drawCircle(center, disc, Paint()..color = t.raised);
-    c.drawCircle(center, disc, line);
+    c.drawCircle(center + base, disc, Paint()..color = detentKeyBase(t.raised));
+    c.drawCircle(sunk, disc, Paint()..color = t.raised);
+    c.drawCircle(sunk, disc, line);
     c.drawLine(
-      center + _dir(fraction) * (disc - 9),
-      center + _dir(fraction) * (disc - 2),
+      sunk + _dir(fraction) * (disc - 9),
+      sunk + _dir(fraction) * (disc - 2),
       Paint()
         ..color = t.ink
         ..strokeWidth = 3
@@ -1410,7 +1514,10 @@ class _KnobPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_KnobPainter old) =>
-      old.t != t || old.fraction != fraction;
+      old.t != t ||
+      old.fraction != fraction ||
+      old.divisions != divisions ||
+      old.click != click;
 }
 
 class _KnobValueDialog extends StatefulWidget {
@@ -1490,3 +1597,110 @@ class _Glide extends StatelessWidget {
     builder: (context, v, _) => builder(context, v),
   );
 }
+
+/// The step index of [value] on a scale of [divisions], or null when the
+/// value is continuous.
+int? _stepOf(double value, double min, double max, int? divisions) =>
+    divisions == null || max <= min
+    ? null
+    : ((value.clamp(min, max) - min) / (max - min) * divisions).round();
+
+/// Step-crossing feedback (DESIGN_SYSTEM.md §5.15): when a thumb lands on a
+/// new step, that step's tick lights in `text.primary` and reaches further
+/// at once, holds for Hover and settles over Selection, while the thumb and
+/// its readout sink 1px over Press and come back over Release.
+///
+/// Only the step reached lights, never the ones passed on the way, so a
+/// jump from Home / End, a click on the track or the host lights its
+/// destination alone, and a fast drag lights one tick per frame per thumb.
+/// It never delays the value: the thumb is drawn where it is and only sinks
+/// across the track. Reduced motion keeps the lit color for the same time,
+/// switched rather than faded, without the reach or the sink.
+class _Detent extends StatefulWidget {
+  const _Detent({required this.steps, required this.builder});
+
+  /// The step index of each thumb; null for a continuous value.
+  final List<int?> steps;
+  final Widget Function(BuildContext context, DetentClick click) builder;
+  @override
+  State<_Detent> createState() => _DetentState();
+}
+
+class _DetentState extends State<_Detent> with SingleTickerProviderStateMixin {
+  late final clock = AnimationController(vsync: this);
+  List<int> ticks = const [];
+  List<bool> moved = const [false, false];
+
+  static Duration get _settle =>
+      DetentDuration.hover + DetentDuration.selection;
+  static Duration get _sink => DetentDuration.press + DetentDuration.release;
+
+  @override
+  void didUpdateWidget(_Detent old) {
+    super.didUpdateWidget(old);
+    final now = widget.steps, before = old.steps;
+    final next = <int>[];
+    final thumbs = [false, false];
+    for (var k = 0; k < now.length && k < 2; k++) {
+      final a = k < before.length ? before[k] : null, b = now[k];
+      if (a != null && b != null && a != b) {
+        next.add(b);
+        thumbs[k] = true;
+      }
+    }
+    if (next.isEmpty) return;
+    ticks = next;
+    moved = thumbs;
+    clock.duration = _settle > _sink ? _settle : _sink;
+    clock.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    clock.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: clock,
+    builder: (context, _) {
+      if (!clock.isAnimating) return widget.builder(context, DetentClick.none);
+      final ms = clock.value * clock.duration!.inMicroseconds / 1000;
+      final hold = DetentDuration.hover.inMicroseconds / 1000,
+          fade = DetentDuration.selection.inMicroseconds / 1000,
+          down = DetentDuration.press.inMicroseconds / 1000,
+          up = DetentDuration.release.inMicroseconds / 1000;
+      final curve = DetentEasing.standard;
+      final reduced = DetentTheme.of(context).reduceMotion(context);
+      final double glow;
+      if (reduced) {
+        glow = ms < hold + fade ? 1 : 0;
+      } else {
+        glow = ms <= hold
+            ? 1
+            : 1 - curve.transform(((ms - hold) / fade).clamp(0.0, 1.0));
+      }
+      final sink = reduced
+          ? 0.0
+          : ms <= down
+          ? curve.transform(ms / down)
+          : 1 - curve.transform(((ms - down) / up).clamp(0.0, 1.0));
+      return widget.builder(
+        context,
+        DetentClick(
+          ticks: ticks,
+          glow: glow,
+          reach: reduced ? 0 : glow,
+          sink: [moved[0] ? sink : 0, moved[1] ? sink : 0],
+        ),
+      );
+    },
+  );
+}
+
+/// Sinks a readout by [DetentClick.depth] as its thumb lands on a step.
+Widget _sunk(double sink, Widget child) => Transform.translate(
+  offset: Offset(0, DetentClick.depth * sink),
+  child: child,
+);

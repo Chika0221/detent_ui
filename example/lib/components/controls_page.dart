@@ -23,8 +23,9 @@ class _ControlsPageState extends State<ControlsPage> {
   bool bold = true, autosave = true, grid = false;
   bool? check = true;
   int view = 0;
-  double value = 68, step = 12.5;
-  RangeValues range = const RangeValues(25, 80);
+  double value = 68, step = 12.5, notch = 60, dial = 50;
+  RangeValues range = const RangeValues(25, 80),
+      notchRange = const RangeValues(20, 70);
 
   @override
   Widget build(BuildContext context) {
@@ -328,11 +329,12 @@ class _ControlsPageState extends State<ControlsPage> {
                 Specimen(
                   '刻み（5段）',
                   DetentSlider(
-                    value: 50,
+                    value: notch,
                     max: 100,
                     divisions: 4,
                     length: 120,
-                    onChanged: (_) {},
+                    label: '刻み（5段）',
+                    onChanged: (v) => setState(() => notch = v),
                   ),
                 ),
                 const Specimen(
@@ -351,6 +353,8 @@ class _ControlsPageState extends State<ControlsPage> {
                   ),
                 ),
               ],
+              note:
+                  '段（divisions）を持つと、新しい段に移るたびその段の目盛りが光って伸び、つまみが 1px 沈む（§5.15）。',
             ),
             SpecCell(
               id: 10,
@@ -369,6 +373,16 @@ class _ControlsPageState extends State<ControlsPage> {
                 ],
               ),
               states: [
+                Specimen(
+                  '刻み（10段）',
+                  DetentRangeSlider(
+                    values: notchRange,
+                    max: 100,
+                    divisions: 10,
+                    label: '刻み（10段）',
+                    onChanged: (v) => setState(() => notchRange = v),
+                  ),
+                ),
                 const Specimen(
                   '無効',
                   DetentRangeSlider(
@@ -399,13 +413,25 @@ class _ControlsPageState extends State<ControlsPage> {
                 valueLabel: '${value.round()}%',
                 onChanged: (v) => setState(() => value = v),
               ),
-              states: const [
+              states: [
                 Specimen(
+                  '刻み（8段）',
+                  DetentRotaryKnob(
+                    value: dial,
+                    divisions: 8,
+                    label: '刻み（8段）',
+                    size: 64,
+                    onChanged: (v) => setState(() => dial = v),
+                  ),
+                ),
+                const Specimen(
                   '無効',
                   DetentRotaryKnob(value: 40, label: '音量', size: 64),
                 ),
               ],
-              note: '外周の弧が値まで濃く埋まる。ドラッグ・ホイール・矢印キーで回す。',
+              note:
+                  '外周の弧が値まで濃く埋まる。ドラッグ・ホイール・矢印キーで回す。'
+                  'divisions を持つと段に吸い付き、段を越えるたび目盛りが光る（§5.15）。',
             ),
             SpecCell(
               id: 12,
