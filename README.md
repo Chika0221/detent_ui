@@ -1,6 +1,6 @@
 # Detent UI
 
-Flutter デスクトップ向けの UI パッケージです。Detent Design System の52部品（C01–C52）を、`Detent` 接頭辞の Widget として実装しています。
+Flutter デスクトップ向けの UI パッケージです。Detent Design System の53部品（C01–C53）を、`Detent` 接頭辞の Widget として実装しています。
 
 キーボードのキーや機材のつまみのような、押して確かめられる手触りを目指しています。面は塗らずに罫線で区切り、選択は項目の先頭の小さな表示灯で示します。描画とアニメーションはすべて Flutter で行い、Material には依存しません。
 
@@ -11,7 +11,7 @@ Flutter デスクトップ向けの UI パッケージです。Detent Design Sys
 
 ## 特徴
 
-- **52部品**：ボタン・入力・ナビゲーション・作業領域・一覧・通知まで、デスクトップアプリの画面を組める部品をそろえています。
+- **53部品**：ボタン・入力・ナビゲーション・作業領域・一覧・通知まで、デスクトップアプリの画面を組める部品をそろえています。
 - **Material 不要**：`package:flutter/widgets.dart` だけで組んでいます。`MaterialApp`・`Scaffold`・`Theme` の祖先は要りません。
 - **トークンが正本**：色・文字・余白・動きの値は `design_tokens.json` から生成します。グレーは緑（H 160）にそろえた一本のスケールで、OKLCH で定義しています。
 - **4つの色テーマと3つの密度**：ライト・ダーク・それぞれの高コントラスト。密度は compact / standard / comfortable。
@@ -109,7 +109,7 @@ OmarchyThemeSync(
 | 分類 | 部品 |
 |---|---|
 | 操作部品 | C01 Button・C02 IconButton・C03 ToggleButton・C04 Keycap・C05 SegmentedControl・C06 Checkbox・C07 RadioGroup・C08 Switch・C09 Slider・C10 RangeSlider・C11 RotaryKnob・C12 NumberStepper |
-| 入力 | C13 TextField・C14 TextArea・C15 SearchField・C16 Select・C17 ComboBox・C18 ShortcutRecorder・C19 FormField |
+| 入力 | C13 TextField・C14 TextArea・C15 SearchField・C16 Select・C17 ComboBox・C18 ShortcutRecorder・C19 FormField・C53 Annotations |
 | ナビゲーション | C20 Tabs・C21 NavigationRail・C22 SidebarItem・C23 Breadcrumb・C24 MenuBar・C25 DropdownMenu・C26 ContextMenu・C27 CommandPalette |
 | 作業領域 | C28 AppShell・C29 Panel・C30 Toolbar・C31 SplitView・C32 StatusBar・C48 ScrollArea・C51 Frame・C52 JoinedFrames |
 | 一覧とデータ | C33 ListRow・C34 TreeView・C35 DataTable |
@@ -158,6 +158,24 @@ DetentSplitView(
   leading: browser,
   trailing: arrange,
   extentLabel: (w) => '${(w / 8).round()} 列',
+);
+```
+
+### 引き出し線の注記
+
+`DetentAnnotations`（C53）で、欄から細い線を引き出して番号付きの補足を書きます。Tooltip と違って隠さず、出している間は全部が同時に読めます。出す・隠すはアプリが `visible` で持ち、切り替えには表示灯付きの `DetentButton(selected:)` を使います。「初回だけ出す」ならアプリ側で覚えてください（パッケージは記憶しません）。幅が 480px 未満では注記が欄の下に回ります。必須の説明は注記にせず、`DetentFormField.description` に書きます（`DESIGN_SYSTEM.md` §5.18）。
+
+```dart
+DetentAnnotations(
+  visible: notes,
+  child: DetentFormField(
+    label: '名前',
+    child: DetentAnnotated(
+      number: 1,
+      note: '拡張子は形式から付きます',
+      child: DetentTextField(controller: name),
+    ),
+  ),
 );
 ```
 
