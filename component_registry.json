@@ -1,7 +1,7 @@
 {
   "version": "0.4",
   "designSource": "Flutter implementation and example gallery",
-  "scope": "52 WidgetsApp-compatible Flutter widgets; interactive motion and processing feedback use Flutter; shared Select/ComboBox popup and keycap units; design v0.4; OS verification pending; Perforation limited to C49 Grip (SplitView, ListRow reorder) and C50 ChassisMark (StatusBar), drawn with shared Flutter canvas primitives; hatching (DetentHatch primitive, DESIGN_SYSTEM.md §5.16) only for empty places and the unavailable ranges of C09/C10",
+  "scope": "52 WidgetsApp-compatible Flutter widgets; interactive motion and processing feedback use Flutter; shared Select/ComboBox popup and keycap units; design v0.4; OS verification pending; Perforation limited to C49 Grip (SplitView, ListRow reorder) and C50 ChassisMark (StatusBar), drawn with shared Flutter canvas primitives; hatching (DetentHatch primitive, DESIGN_SYSTEM.md §5.16) only for empty places and the unavailable ranges of C09/C10; dimension line (DetentDimensionLine primitive, DESIGN_SYSTEM.md §5.17) only while C31 is being resized",
   "reviewSets": [
     {
       "id": "C01",
@@ -374,7 +374,8 @@
       "priority": "P1",
       "implementationSource": "lib/src/layout/layout.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
-      "motionRenderer": "flutter"
+      "motionRenderer": "flutter",
+      "dimensionLine": "while the boundary is dragged or moved by keys, a 1px text.primary dimension line spans the leading panel with its width; status.warning figure at the limits; fades 600ms after release; extentLabel formats it and the semantic value; showDimension: false hides it (DESIGN_SYSTEM.md §5.17)"
     },
     {
       "id": "C30",
