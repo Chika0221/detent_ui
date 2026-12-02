@@ -74,7 +74,35 @@ class LayoutPage extends StatelessWidget {
                   ),
                 ),
               ),
-              note: '境界は Grip（P1）。ドラッグ、または フォーカスして ← → で幅を変える。取っ手は塗らない。',
+              states: const [
+                Specimen(
+                  '幅を変えている間の寸法線',
+                  SizedBox(
+                    width: 160,
+                    child: DetentDimensionLine(label: '160'),
+                  ),
+                ),
+                Specimen(
+                  '最小に当たった',
+                  SizedBox(
+                    width: 100,
+                    child: DetentDimensionLine(
+                      label: '100',
+                      limit: DetentDimensionLimit.min,
+                    ),
+                  ),
+                ),
+                Specimen(
+                  'extentLabel で列数に',
+                  SizedBox(
+                    width: 160,
+                    child: DetentDimensionLine(label: '20 列'),
+                  ),
+                ),
+              ],
+              note:
+                  '境界は Grip（P1）。ドラッグ、または フォーカスして ← → で幅を変える。取っ手は塗らない。'
+                  '幅を変えている間だけ寸法線が今の幅を示し、離して 600ms で消える（§5.17）。',
             ),
           ],
         ),

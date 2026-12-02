@@ -179,6 +179,26 @@ void main() {
     await capture('dark');
     await open('作業領域');
     await capture('workspace');
+    // The dimension line (§5.17) shows only while the boundary moves, so
+    // hold the SplitView boundary mid-drag for its screenshot.
+    final boundaryGrip = find.descendant(
+      of: find.byType(DetentSplitView),
+      matching: find.byType(DetentGrip),
+    );
+    final drag = await t.startGesture(t.getCenter(boundaryGrip));
+    await drag.moveBy(const Offset(20, 0));
+    await drag.moveBy(const Offset(20, 0));
+    await t.pump();
+    expect(
+      find.descendant(
+        of: find.byType(DetentSplitView),
+        matching: find.byType(DetentDimensionLine),
+      ),
+      findsOneWidget,
+    );
+    await capture('dimension');
+    await drag.up();
+    await t.pump(const Duration(seconds: 1));
     await open('状態と通知');
     await capture('feedback');
     await setDark(false);
