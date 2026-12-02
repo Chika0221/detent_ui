@@ -17,7 +17,7 @@ class SettingsPattern extends StatelessWidget {
     lead:
         '説明 → 関連する項目 → 操作の順。保存が要る設定と即時に反映される設定を分けて示す。'
         'エラーは対象の近くに置き、内容を保ったまま最初のエラーへ案内する。「保存」と「キャンセル」の位置は変えない。',
-    children: [_SettingsWindow(), _Notes()],
+    children: [SettingsWindow(), _Notes()],
   );
 }
 
@@ -34,14 +34,16 @@ class _Saved {
   final DetentShortcut? shortcut;
 }
 
-class _SettingsWindow extends StatefulWidget {
-  const _SettingsWindow();
+/// The settings window on its own, without the spec page around it. The
+/// landing page in `site/` embeds it too.
+class SettingsWindow extends StatefulWidget {
+  const SettingsWindow({super.key});
 
   @override
-  State<_SettingsWindow> createState() => _SettingsWindowState();
+  State<SettingsWindow> createState() => _SettingsWindowState();
 }
 
-class _SettingsWindowState extends State<_SettingsWindow> {
+class _SettingsWindowState extends State<SettingsWindow> {
   static const _folders = [
     DetentOption(0, '書類 / 書き出し', icon: FLucideIcons.folder),
     DetentOption(1, 'デスクトップ', icon: FLucideIcons.monitor),
