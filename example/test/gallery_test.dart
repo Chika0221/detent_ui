@@ -64,7 +64,7 @@ void main() {
           );
         }
       }
-      for (var i = 1; i <= 51; i++) {
+      for (var i = 1; i <= 52; i++) {
         final id = 'C${i.toString().padLeft(2, '0')}';
         if (find.text(id).evaluate().isNotEmpty) {
           expect(numbers.add(id), isTrue, reason: '$id appears on one page');
@@ -72,7 +72,7 @@ void main() {
         }
       }
     }
-    expect(numbers, hasLength(51), reason: 'all 51 components have a card');
+    expect(numbers, hasLength(52), reason: 'all 52 components have a card');
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 2));
   });
@@ -183,6 +183,8 @@ void main() {
     await capture('settings');
     await open('一覧と詳細');
     await capture('material');
+    await open('つながった入れ物');
+    await capture('joined');
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 2));
   });

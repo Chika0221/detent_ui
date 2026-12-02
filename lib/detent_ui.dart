@@ -9,6 +9,8 @@ export 'src/controls/controls.dart';
 export 'src/inputs/inputs.dart';
 export 'src/navigation/navigation.dart';
 export 'src/layout/layout.dart';
+export 'src/layout/joined_frames.dart'
+    show DetentJoinedFrames, DetentJoinedFramesVariant, RenderJoinedFrames;
 export 'src/data/data.dart';
 export 'src/feedback/feedback.dart';
 

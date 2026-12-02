@@ -152,6 +152,7 @@ Nothingからは、構造を見せる考え方、モノクロを中心とした�
 | C49 | DetentGrip | 境界・行を掴んで動かせる印（Perforation P1） | P1 |
 | C50 | DetentChassisMark | ウィンドウの筐体の刻印、1ウィンドウに1つ（Perforation P3） | P2 |
 | C51 | DetentFrame | 基本の入れ物。塗りなし、角丸8、1pxの border.subtle の輪郭。触れられず、入れ子にしない（§5.11） | P0 |
+| C52 | DetentJoinedFrames | 並べた Frame を、上下がくびれた橋でつないで一つの体に見せる。足すと隣から芽のように出て、消すと隣へ戻る（§5.14） | P2 |
 
 Theme、Typography、Icon、Divider、FocusRing、MotionPolicyは共通基盤とし、上記48部品を支える。業務固有のチャット、エディター、再生エンジン、ファイル管理は追加層で構成する。
 
@@ -268,6 +269,25 @@ const DetentStatusBar(showMark: false, children: [Text('検索結果 12件')]);
 | `DetentSpeakerMatrix.status` | `DetentBadge` か `DetentInlineAlert` |
 | `DetentResonanceGrid` | なし（値と関係のない反応は使わない） |
 
+#### JoinedFrames の形
+
+```dart
+DetentJoinedFrames(
+  gap: 4,                                    // 既定。橋が渡る間隔
+  padding: const EdgeInsets.all(16),         // 各 Frame の内側
+  variant: DetentJoinedFramesVariant.outline, // 既定。inset は bg.inset で塗る
+  children: [
+    Text('入力', key: ValueKey('in')),
+    Text('出力', key: ValueKey('out')),
+  ],
+)
+```
+
+- 各 Frame は角丸8・1pxの `border.subtle`。主軸に幅があり `expand: true`（既定）なら等分し、そうでなければ子の大きさに合わせる。交差軸はいちばん大きい子にそろえる。
+- 橋は、隣り合う辺の角丸の下から始まる。両側の線は辺から直角に出て間隔の中央へ沈む3次曲線で、満ちた橋は間隔の半分ほど、ただし最低3px くぼむ（既定の間隔4pxでは3px）。
+- 子は `Key` で見分け、足す・消す・戻すを追う。消える途中の子をもう一度渡すと、その位置から戻る。
+- reduced motion では最後の並びをすぐ出す。
+
 ## 7. モーションの設計とFlutterの責務
 
 ### 7.1 責任の分離
@@ -341,6 +361,7 @@ Flutterが値・アクション・入力イベント・Focus・Semantics・テ�
 | Meter | 実値に同期するバー。境目のバーは途中まで点灯し、`active: true` では光が1.6秒周期で脈動 |
 | TaskStatus | 処理中／取り消し中はドットの波（1.6秒周期）。完了・失敗・取り消しの印は縮小状態から現れる |
 | Skeleton | 読み込み中の掃引（1.5秒周期） |
+| JoinedFrames | 足した Frame は前の Frame（先頭なら次の Frame）から280msで芽のように出る。幅0・高さ半分から育ち、橋は細い糸から太くなる。中身は到着の終わり40%で現れる。消すときは同じ時間で加速しながら隣へ戻り、その間は入力・フォーカス・読み上げから外れる |
 | Menu / Select / Popover / Tooltip / Dialog / CommandPalette / Toast | 出るときは140msで不透明度を上げながら4px移動して定位置へ。消えるときは同じ時間で加速しながら戻り、その間は入力・フォーカス・読み上げの対象から外れる。消える途中に開き直すと、その位置から戻る |
 
 Flutterは値・イベント・編集・Focus・Semanticsを管理します。操作の結果はアニメーションの終了を待たず通知されます。
@@ -402,7 +423,7 @@ test/
 
 部品のテスト: 押下cancel・二重発火抑制・外部値更新・キーボード・数値制約・通知タイマー・
 表の遅延構築・メニュー終了・操作部の移動・途中反転・フォーカス維持、処理表示のループの画面外／背景／reduced motionでの停止と再描画範囲。
-ギャラリーは全18ページを4テーマと文字200%で描き、51部品のカードがそろっていることと、幅390 / 1024 / 1920でページを切り替えられることを確認します。画面作例は保存・取り消し・削除などの流れをテストします。
+ギャラリーは全19ページを4テーマと文字200%で描き、52部品のカードがそろっていることと、幅390 / 1024 / 1920でページを切り替えられることを確認します。画面作例は保存・取り消し・削除などの流れをテストします。
 OS実機のIME・スクリーンリーダー・DPI・性能測定は別途必要で、Verified認定ではありません。
 
 ギャラリーのデバッグ実行には開発用の負荷が含まれます。性能の確認は profile ビルドで行います。

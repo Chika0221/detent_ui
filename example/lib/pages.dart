@@ -15,6 +15,7 @@ import 'foundations/shape_page.dart';
 import 'foundations/surface_page.dart';
 import 'foundations/type_page.dart';
 import 'patterns/destructive_pattern.dart';
+import 'patterns/joined_frames_pattern.dart';
 import 'patterns/master_detail_pattern.dart';
 import 'patterns/search_pattern.dart';
 import 'patterns/settings_pattern.dart';
@@ -49,7 +50,8 @@ enum GalleryPage {
   masterDetail(GalleryPart.patterns, '一覧と詳細', FLucideIcons.columns3),
   task(GalleryPart.patterns, '長い処理', FLucideIcons.hourglass),
   search(GalleryPart.patterns, '検索とコマンド', FLucideIcons.search),
-  destructive(GalleryPart.patterns, '削除の確認', FLucideIcons.trash2);
+  destructive(GalleryPart.patterns, '削除の確認', FLucideIcons.trash2),
+  joined(GalleryPart.patterns, 'つながった入れ物', FLucideIcons.columns2);
 
   const GalleryPage(this.part, this.title, this.icon);
   final GalleryPart part;
@@ -78,6 +80,7 @@ enum GalleryPage {
     task => const TaskPattern(),
     search => const SearchPattern(),
     destructive => const DestructivePattern(),
+    joined => const JoinedFramesPattern(),
   };
 }
 

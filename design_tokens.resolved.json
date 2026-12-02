@@ -794,6 +794,14 @@
       "unit": "ms"
     }
   },
+  "primitive.duration.join": {
+    "$type": "duration",
+    "$description": "DetentJoinedFrames: a frame budding out of its neighbour or folding back into it (DESIGN_SYSTEM.md §5.14).",
+    "$value": {
+      "value": 280,
+      "unit": "ms"
+    }
+  },
   "primitive.easing.standard": {
     "$type": "cubicBezier",
     "$value": [

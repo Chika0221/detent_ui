@@ -85,6 +85,7 @@ abstract final class DetentTokens {
   static const double primitive_duration_selection = 160.0;
   static const double primitive_duration_overlay = 140.0;
   static const double primitive_duration_complete = 220.0;
+  static const double primitive_duration_join = 280.0;
   static const primitive_easing_standard = <double>[0.2, 0.0, 0.2, 1.0];
   static const primitive_easing_exit = <double>[0.4, 0.0, 1.0, 1.0];
   static const double primitive_elevation_keyDepth = 2.0;
