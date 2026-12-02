@@ -15,6 +15,7 @@ class DetentControlState {
     this.selectionState = 0,
     this.divisions,
     this.click = DetentClick.none,
+    this.unavailable = const [],
   });
   final bool selected, enabled;
   final double value, secondaryValue, selectionCount, selectionState;
@@ -24,6 +25,10 @@ class DetentControlState {
 
   /// The step-crossing feedback to draw (DESIGN_SYSTEM.md §5.15).
   final DetentClick click;
+
+  /// Ranges of a slider that cannot be chosen, as fractions of the track
+  /// (start, end), drawn as hatched bands (DESIGN_SYSTEM.md §5.16).
+  final List<(double, double)> unavailable;
 }
 
 /// One frame of the step-crossing feedback (DESIGN_SYSTEM.md §5.15): the
@@ -145,7 +150,12 @@ class _StaticControlPainter extends CustomPainter {
     this.selectionValue,
     this.press = 0,
     this.capShadow = const Offset(1, 2),
+    this.turned = false,
   });
+
+  /// Whether the canvas is turned a quarter (a vertical slider), so the
+  /// hatching is mirrored to still rise to the right on screen.
+  final bool turned;
 
   /// Offset of the slider cap's base, in the painter's own frame.
   final Offset capShadow;
@@ -169,6 +179,7 @@ class _StaticControlPainter extends CustomPainter {
         selectionValue: selectionValue,
         press: press,
         capShadow: const Offset(-2, 1),
+        turned: true,
       ).paint(canvas, Size(size.height, size.width));
       canvas.restore();
       return;
@@ -346,6 +357,35 @@ class _StaticControlPainter extends CustomPainter {
         Offset(end, center.dy),
         p,
       );
+      // Ranges that cannot be chosen: a hatched band a little taller than
+      // the thumb, outlined in the hatch colour (DESIGN_SYSTEM.md §5.16).
+      // It stays clear of the ruler below, and the thumbs sit on top.
+      final hatch = detentHatchColor(theme);
+      for (final (a, b) in state.unavailable) {
+        final x0 = left + a.clamp(0.0, 1.0) * (right - left);
+        final x1 = left + b.clamp(0.0, 1.0) * (right - left);
+        if (x1 - x0 < 1) continue;
+        final band = Rect.fromLTRB(
+          x0,
+          center.dy - DetentTokens.hatch_band_height / 2,
+          x1,
+          center.dy + DetentTokens.hatch_band_height / 2,
+        );
+        final shape = RRect.fromRectAndRadius(
+          band,
+          const Radius.circular(DetentTokens.hatch_band_radius),
+        );
+        canvas.save();
+        canvas.clipRRect(shape);
+        paintDetentHatch(canvas, band, hatch, mirror: turned);
+        canvas.restore();
+        box(
+          band.deflate(.5),
+          hatch,
+          DetentTokens.hatch_band_radius,
+          outline: true,
+        );
+      }
       // The ruler: a tick per step when they fit, otherwise 20 intervals.
       // Quarter marks are longer.
       final steps = state.divisions;

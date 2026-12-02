@@ -1,7 +1,7 @@
 {
   "version": "0.4",
   "designSource": "Flutter implementation and example gallery",
-  "scope": "52 WidgetsApp-compatible Flutter widgets; interactive motion and processing feedback use Flutter; shared Select/ComboBox popup and keycap units; design v0.4; OS verification pending; Perforation limited to C49 Grip (SplitView, ListRow reorder) and C50 ChassisMark (StatusBar), drawn with shared Flutter canvas primitives",
+  "scope": "52 WidgetsApp-compatible Flutter widgets; interactive motion and processing feedback use Flutter; shared Select/ComboBox popup and keycap units; design v0.4; OS verification pending; Perforation limited to C49 Grip (SplitView, ListRow reorder) and C50 ChassisMark (StatusBar), drawn with shared Flutter canvas primitives; hatching (DetentHatch primitive, DESIGN_SYSTEM.md §5.16) only for empty places and the unavailable ranges of C09/C10",
   "reviewSets": [
     {
       "id": "C01",
@@ -112,7 +112,8 @@
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter",
-      "stepFeedback": "with divisions: the step reached lights its tick and the cap sinks 1px (DESIGN_SYSTEM.md §5.15)"
+      "stepFeedback": "with divisions: the step reached lights its tick and the cap sinks 1px (DESIGN_SYSTEM.md §5.15)",
+      "unavailable": "hatched bands for values that cannot be chosen; a drag or click inside takes the nearer end, a key skips to the far end (DESIGN_SYSTEM.md §5.16)"
     },
     {
       "id": "C10",
@@ -125,7 +126,8 @@
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
       "motionRenderer": "flutter",
-      "stepFeedback": "with divisions: the step reached lights its tick; the moved thumb and its readout sink 1px (DESIGN_SYSTEM.md §5.15)"
+      "stepFeedback": "with divisions: the step reached lights its tick; the moved thumb and its readout sink 1px (DESIGN_SYSTEM.md §5.15)",
+      "unavailable": "hatched bands for values that cannot be chosen; the chosen range never takes them in, each thumb stops at the nearest band end (DESIGN_SYSTEM.md §5.16)"
     },
     {
       "id": "C11",
@@ -604,7 +606,8 @@
       "priority": "P1",
       "implementationSource": "lib/src/feedback/feedback.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
-      "motionRenderer": "flutter"
+      "motionRenderer": "flutter",
+      "hatching": "never: hatching a skeleton would draw shapes that do not exist yet (DESIGN_SYSTEM.md §5.16)"
     },
     {
       "id": "C47",

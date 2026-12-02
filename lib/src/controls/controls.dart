@@ -889,10 +889,20 @@ class DetentSlider extends StatefulWidget {
     this.label,
     this.axis = Axis.horizontal,
     this.length = 160,
+    this.unavailable = const [],
   }) : assert(min <= max),
        assert(value >= min && value <= max),
        assert(divisions == null || divisions > 0);
   final double value, min, max;
+
+  /// Ranges of values that cannot be chosen, such as booked hours, drawn as
+  /// hatched bands over the track (DESIGN_SYSTEM.md §5.16). Their ends can
+  /// be chosen; the values strictly between cannot. A drag or click that
+  /// lands inside takes the nearest end, so dragging across a band jumps
+  /// over it; a key or an assistive increase that would land inside skips
+  /// to the far end in the direction it moves. A [value] given inside is
+  /// drawn as it is. Not for a disabled slider: leave [onChanged] null.
+  final List<DetentRangeValues> unavailable;
 
   /// Splits the range into this many steps: the value snaps to them, the
   /// ruler marks each step when they fit, and landing on a new step lights
@@ -920,29 +930,34 @@ class _DetentSliderState extends State<DetentSlider> {
     super.dispose();
   }
 
-  void change(double v) {
-    final w = widget;
-    var next = v.clamp(w.min, w.max);
-    if (w.divisions != null && w.max > w.min) {
-      next =
-          w.min +
-          ((next - w.min) / (w.max - w.min) * w.divisions!).round() /
-              w.divisions! *
-              (w.max - w.min);
-    }
-    w.onChanged?.call(next);
+  _Scale get _scale =>
+      _Scale(widget.min, widget.max, widget.divisions, widget.unavailable);
+
+  /// Sets the selectable value nearest [v]; [toward] (±1) prefers the side
+  /// a key moves to when [v] falls in an unavailable range.
+  void change(double v, {int toward = 0}) {
+    final next = _scale.selectable(v, toward: toward);
+    if (next != null) widget.onChanged?.call(next);
   }
 
   @override
   Widget build(BuildContext context) {
     final w = widget, step = (w.max - w.min) / (w.divisions ?? 100);
+    final scale = _scale;
     return Semantics(
       label: w.label,
       value: '${w.value}',
-      increasedValue: '${(w.value + step).clamp(w.min, w.max)}',
-      decreasedValue: '${(w.value - step).clamp(w.min, w.max)}',
-      onIncrease: w.onChanged == null ? null : () => change(w.value + step),
-      onDecrease: w.onChanged == null ? null : () => change(w.value - step),
+      hint: scale.hint,
+      increasedValue:
+          '${scale.selectable(w.value + step, toward: 1) ?? w.value}',
+      decreasedValue:
+          '${scale.selectable(w.value - step, toward: -1) ?? w.value}',
+      onIncrease: w.onChanged == null
+          ? null
+          : () => change(w.value + step, toward: 1),
+      onDecrease: w.onChanged == null
+          ? null
+          : () => change(w.value - step, toward: -1),
       child: Focus(
         focusNode: focus,
         onFocusChange: (_) => setState(() {}),
@@ -953,7 +968,7 @@ class _DetentSliderState extends State<DetentSlider> {
           }
           final next = _adjustValue(e.logicalKey, w.value, w.min, w.max, step);
           if (next == null) return KeyEventResult.ignored;
-          change(next);
+          change(next, toward: (next - w.value).sign.toInt());
           return KeyEventResult.handled;
         },
         child: DecoratedBox(
@@ -1018,6 +1033,7 @@ class _DetentSliderState extends State<DetentSlider> {
                         enabled: enabled,
                         divisions: w.divisions,
                         click: click,
+                        unavailable: scale.fractions,
                       ),
                       inputBuilder: (_, _) => vertical
                           ? SizedBox(width: 64, height: w.length)
@@ -1045,10 +1061,19 @@ class DetentRangeSlider extends StatefulWidget {
     this.label,
     this.axis = Axis.horizontal,
     this.length = 160,
+    this.unavailable = const [],
   }) : assert(min <= max),
        assert(divisions == null || divisions > 0);
   final DetentRangeValues values;
   final double min, max;
+
+  /// Ranges of values that cannot be chosen, such as booked hours, drawn as
+  /// hatched bands over the track (DESIGN_SYSTEM.md §5.16). The chosen range
+  /// never takes them in: each thumb stops at the end of the nearest band
+  /// on its way, whether moved by drag, click or key. Their ends can be
+  /// chosen. Moving the whole range past a band is left to the host. A
+  /// [values] given across a band is drawn as it is.
+  final List<DetentRangeValues> unavailable;
 
   /// Steps as in [DetentSlider.divisions]; landing on a new step lights its
   /// tick and sinks the moved thumb and its readout 1px.
@@ -1076,19 +1101,17 @@ class _DetentRangeSliderState extends State<DetentRangeSlider> {
     super.dispose();
   }
 
+  _Scale get _scale =>
+      _Scale(widget.min, widget.max, widget.divisions, widget.unavailable);
+
   void change(double v, bool first) {
     final w = widget;
-    var next = v.clamp(
-      first ? w.min : w.values.start,
-      first ? w.values.end : w.max,
+    final next = _scale.within(
+      v,
+      first ? _scale.floorFor(w.values.end) : w.values.start,
+      first ? w.values.end : _scale.ceilingFor(w.values.start),
     );
-    if (w.divisions != null && w.max > w.min) {
-      next =
-          w.min +
-          ((next - w.min) / (w.max - w.min) * w.divisions!).round() /
-              w.divisions! *
-              (w.max - w.min);
-    }
+    if (next == null) return;
     w.onChanged?.call(
       first
           ? DetentRangeValues(next.clamp(w.min, w.values.end), w.values.end)
@@ -1116,8 +1139,8 @@ class _DetentRangeSliderState extends State<DetentRangeSlider> {
           final next = _adjustValue(
             e.logicalKey,
             value,
-            first ? w.min : w.values.start,
-            first ? w.values.end : w.max,
+            first ? _scale.floorFor(w.values.end) : w.values.start,
+            first ? w.values.end : _scale.ceilingFor(w.values.start),
             (w.max - w.min) / (w.divisions ?? 100),
           );
           if (next == null) return KeyEventResult.ignored;
@@ -1217,6 +1240,7 @@ class _DetentRangeSliderState extends State<DetentRangeSlider> {
                   enabled: enabled,
                   divisions: w.divisions,
                   click: click,
+                  unavailable: _scale.fractions,
                 ),
                 inputBuilder: (_, _) => vertical
                     ? SizedBox(width: 64, height: w.length)
@@ -1230,6 +1254,7 @@ class _DetentRangeSliderState extends State<DetentRangeSlider> {
 
     return Semantics(
       label: w.label,
+      hint: _scale.hint,
       child: vertical
           ? Row(
               mainAxisSize: MainAxisSize.min,
@@ -1596,6 +1621,128 @@ class _Glide extends StatelessWidget {
     curve: DetentEasing.standard,
     builder: (context, v, _) => builder(context, v),
   );
+}
+
+/// A slider's scale: its range, its steps and the ranges that cannot be
+/// chosen (DESIGN_SYSTEM.md §5.16). The ends of an unavailable range can be
+/// chosen; only the values strictly between are out.
+class _Scale {
+  _Scale(this.min, this.max, this.divisions, List<DetentRangeValues> ranges)
+    : blocked = _merge(ranges, min, max);
+
+  final double min, max;
+  final int? divisions;
+
+  /// The unavailable ranges inside [min]–[max], sorted and merged.
+  final List<DetentRangeValues> blocked;
+
+  double get _eps => (max - min) * 1e-9;
+
+  static List<DetentRangeValues> _merge(
+    List<DetentRangeValues> ranges,
+    double min,
+    double max,
+  ) {
+    final sorted = [
+      for (final r in ranges)
+        if (r.end > min && r.start < max && r.end > r.start)
+          DetentRangeValues(math.max(r.start, min), math.min(r.end, max)),
+    ]..sort((a, b) => a.start.compareTo(b.start));
+    final merged = <DetentRangeValues>[];
+    for (final r in sorted) {
+      if (merged.isNotEmpty && r.start <= merged.last.end) {
+        final last = merged.removeLast();
+        merged.add(DetentRangeValues(last.start, math.max(last.end, r.end)));
+      } else {
+        merged.add(r);
+      }
+    }
+    return merged;
+  }
+
+  bool get _stepped => divisions != null && max > min;
+  double get _unit => (max - min) / divisions!;
+
+  double snap(double v) {
+    final c = v.clamp(min, max);
+    return _stepped ? min + ((c - min) / _unit).round() * _unit : c;
+  }
+
+  /// The nearest step at or below [v] (the value itself when continuous).
+  double _floorStep(double v) =>
+      _stepped ? min + ((v - min) / _unit + 1e-9).floor() * _unit : v;
+
+  /// The nearest step at or above [v].
+  double _ceilStep(double v) =>
+      _stepped ? min + ((v - min) / _unit - 1e-9).ceil() * _unit : v;
+
+  DetentRangeValues? _blockOf(double v) {
+    for (final r in blocked) {
+      if (v > r.start + _eps && v < r.end - _eps) return r;
+    }
+    return null;
+  }
+
+  bool _ok(double v) =>
+      v >= min - _eps && v <= max + _eps && _blockOf(v) == null;
+
+  /// The selectable value nearest [v], snapped to the steps. When [v] falls
+  /// in an unavailable range, [toward] picks the end on that side (+1 up,
+  /// −1 down) if it can be chosen; 0 picks the nearer end. Null when
+  /// nothing can be chosen there.
+  double? selectable(double v, {int toward = 0}) {
+    final s = snap(v);
+    final r = _blockOf(s);
+    if (r == null) return s;
+    final below = _floorStep(r.start), above = _ceilStep(r.end);
+    final lo = _ok(below) ? below : null, hi = _ok(above) ? above : null;
+    if (lo == null || hi == null) return lo ?? hi;
+    if (toward > 0) return hi;
+    if (toward < 0) return lo;
+    return (v - lo).abs() <= (hi - v).abs() ? lo : hi;
+  }
+
+  /// The lowest value the lower thumb can take below [upper] without
+  /// taking in an unavailable range.
+  double floorFor(double upper) {
+    var floor = min;
+    for (final r in blocked) {
+      if (r.end <= upper + _eps) floor = math.max(floor, r.end);
+    }
+    return floor;
+  }
+
+  /// The highest value the upper thumb can take above [lower].
+  double ceilingFor(double lower) {
+    var ceiling = max;
+    for (final r in blocked.reversed) {
+      if (r.start >= lower - _eps) ceiling = math.min(ceiling, r.start);
+    }
+    return ceiling;
+  }
+
+  /// [v] held between [lo] and [hi] and snapped to a step inside them, or
+  /// null when no step fits.
+  double? within(double v, double lo, double hi) {
+    var next = snap(v.clamp(lo, math.max(lo, hi)));
+    if (next < lo - _eps) next = _ceilStep(lo);
+    if (next > hi + _eps) next = _floorStep(hi);
+    return next < lo - _eps || next > hi + _eps ? null : next;
+  }
+
+  /// The unavailable ranges as fractions of the track, for the skin.
+  List<(double, double)> get fractions => max <= min
+      ? const []
+      : [
+          for (final r in blocked)
+            ((r.start - min) / (max - min), (r.end - min) / (max - min)),
+        ];
+
+  /// Read out with the value so the ranges are known before landing on
+  /// their ends.
+  String? get hint => blocked.isEmpty
+      ? null
+      : '選べない範囲 ${blocked.map((r) => '${r.start}〜${r.end}').join('、')}';
 }
 
 /// The step index of [value] on a scale of [divisions], or null when the

@@ -374,4 +374,11 @@ abstract final class DetentTokens {
   static const double selection_lamp_size = 6.0;
   static const double selection_lamp_gap = 8.0;
   static const double selection_lamp_stroke = 1.0;
+  static const double hatch_stroke = 1.0;
+  static const double hatch_spacing = 7.0;
+  static const double hatch_band_height = 28.0;
+  static const double hatch_band_radius = 2.0;
+  static const double hatch_knockout_paddingX = 6.0;
+  static const double hatch_knockout_paddingY = 2.0;
+  static const double hatch_knockout_radius = 4.0;
 }

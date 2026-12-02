@@ -118,6 +118,132 @@ class _RecessPainter extends CustomPainter {
       old.radius != radius || old.lip != lip;
 }
 
+/// Hatching (DESIGN_SYSTEM.md §5.16): 45° drafting lines, 1px
+/// `border.subtle` 7px apart, rising to the right like CSS
+/// `repeating-linear-gradient(-45deg)`. High contrast raises the lines to
+/// `border.control`.
+///
+/// It means one of two things only: an empty place where something can go,
+/// or a range of values that cannot be chosen. It never marks a disabled
+/// control, which keeps its own look, and never draws a loading skeleton,
+/// which would show shapes that do not exist yet.
+///
+/// The lines sit behind [child]. A [label] is centred on top with the ground
+/// knocked out under it alone, in [ground] (the colour the hatch is placed
+/// on, `bg.canvas` by default), so the text reads without filling the area.
+/// Without a [child] the hatch fills the space it is given, or shrinks to
+/// the label where that space is unbounded. [borderRadius] clips the lines,
+/// for example to sit 1px inside a frame's outline.
+class DetentHatch extends StatelessWidget {
+  const DetentHatch({
+    super.key,
+    this.child,
+    this.label,
+    this.ground,
+    this.borderRadius = BorderRadius.zero,
+  });
+
+  /// Content drawn over the lines.
+  final Widget? child;
+
+  /// Text centred over the lines, on a knockout in [ground].
+  final String? label;
+
+  /// The colour the hatch is placed on. Defaults to `bg.canvas`; pass
+  /// `bg.inset` or `bg.raised` when the hatch sits on that ground.
+  final Color? ground;
+
+  /// Clips the lines to rounded corners.
+  final BorderRadius borderRadius;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = DetentTheme.of(context);
+    final tag = label == null
+        ? null
+        : DecoratedBox(
+            decoration: BoxDecoration(
+              color: ground ?? t.canvas,
+              borderRadius: BorderRadius.circular(
+                DetentTokens.hatch_knockout_radius,
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: DetentTokens.hatch_knockout_paddingX,
+                vertical: DetentTokens.hatch_knockout_paddingY,
+              ),
+              child: Text(
+                label!,
+                textAlign: TextAlign.center,
+                style: t.textTheme.caption.copyWith(color: t.muted),
+              ),
+            ),
+          );
+    final content = child == null
+        ? Center(child: tag)
+        : tag == null
+        ? child!
+        : Stack(alignment: Alignment.center, children: [child!, tag]);
+    return CustomPaint(
+      painter: _HatchPainter(color: detentHatchColor(t), radius: borderRadius),
+      child: content,
+    );
+  }
+}
+
+/// The line colour of hatching: `border.subtle`, or `border.control` in
+/// high contrast (DESIGN_SYSTEM.md §5.16).
+Color detentHatchColor(DetentThemeData t) =>
+    t.highContrast ? t.controlBorder : t.border;
+
+/// Paints hatching over [rect], clipped to it: 1px lines 7px apart that rise
+/// to the right. [mirror] draws them falling to the right instead, for a
+/// canvas that is turned a quarter so they still rise on screen.
+void paintDetentHatch(
+  Canvas canvas,
+  Rect rect,
+  Color color, {
+  bool mirror = false,
+}) {
+  if (rect.isEmpty) return;
+  final paint = Paint()
+    ..color = color
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = DetentTokens.hatch_stroke
+    ..isAntiAlias = true;
+  // 7px between the lines, measured across them as in CSS.
+  final period = DetentTokens.hatch_spacing * math.sqrt2;
+  final w = rect.width, h = rect.height;
+  canvas.save();
+  canvas.clipRect(rect);
+  for (var c = period / 2; c < w + h; c += period) {
+    // Rising: x + y = c. Falling: x − y = c − h.
+    final a = mirror ? Offset(c - h, 0) : Offset(c, 0);
+    final b = mirror ? Offset(c, h) : Offset(c - h, h);
+    canvas.drawLine(rect.topLeft + a, rect.topLeft + b, paint);
+  }
+  canvas.restore();
+}
+
+class _HatchPainter extends CustomPainter {
+  const _HatchPainter({required this.color, required this.radius});
+  final Color color;
+  final BorderRadius radius;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    canvas.save();
+    if (radius != BorderRadius.zero) canvas.clipRRect(radius.toRRect(rect));
+    paintDetentHatch(canvas, rect, color);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_HatchPainter old) =>
+      old.color != color || old.radius != radius;
+}
+
 class DetentBox extends StatelessWidget {
   const DetentBox({super.key, required this.body, this.backgroundColor});
   final Widget body;

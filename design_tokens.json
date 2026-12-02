@@ -2362,5 +2362,63 @@
         }
       }
     }
+  },
+  "hatch": {
+    "$description": "ハッチング（DESIGN_SYSTEM.md §5.16）。まだ何も無い空きと、選べない値の範囲だけに使う 45° の斜線。線の色は border.subtle（高コントラストでは border.control）で、色は増やさない。",
+    "stroke": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "spacing": {
+      "$type": "dimension",
+      "$value": {
+        "value": 7,
+        "unit": "px"
+      }
+    },
+    "band": {
+      "$description": "Slider・RangeSlider の選べない範囲の帯。つまみ（24px）より上下に2pxずつ高い。",
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      }
+    },
+    "knockout": {
+      "$description": "斜線の上の文字の下だけ、置かれた地の色で抜く余白。",
+      "paddingX": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
+      },
+      "paddingY": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      }
+    }
   }
 }

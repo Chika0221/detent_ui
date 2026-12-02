@@ -109,8 +109,8 @@ Nothingからは、構造を見せる考え方、モノクロを中心とした�
 | C06 | DetentCheckbox | off / on / mixed | P0 |
 | C07 | DetentRadioGroup | 単一選択、グループ単位のフォーカス | P0 |
 | C08 | DetentSwitch | 即時に適用される設定のon/off | P0 |
-| C09 | DetentSlider | 連続／離散値、目盛り／値表示 | P0 |
-| C10 | DetentRangeSlider | 上下限の指定、2つのつまみ | P2 |
+| C09 | DetentSlider | 連続／離散値、目盛り／値表示、選べない範囲の斜線（`unavailable`、§5.16） | P0 |
+| C10 | DetentRangeSlider | 上下限の指定、2つのつまみ、選べない範囲の斜線（`unavailable`、§5.16） | P2 |
 | C11 | DetentRotaryKnob | ズーム・強度などの数値調整 | P1 |
 | C12 | DetentNumberStepper | 数値入力、増減、単位、上下限 | P0 |
 | C13 | DetentTextField | 一行入力、prefix/suffix、clear | P0 |
@@ -187,7 +187,7 @@ Theme、Typography、Icon、Divider、FocusRing、MotionPolicyは共通基盤と
 |---|---|
 | Switch / Checkbox | 値をホストが保持。外部更新でも表示が追従し、アニメーション終了を待たず再操作できる |
 | Segmented / Tabs | 左右キーで移動。内容ロードが重いタブはEnterで確定するmanual activationも提供 |
-| Slider / Range | 矢印・Home/End・PageUp/Down、値の読み上げ。Rangeのつまみは交差を防ぎフォーカスを区別 |
+| Slider / Range | 矢印・Home/End・PageUp/Down、値の読み上げ。Rangeのつまみは交差を防ぎフォーカスを区別。選べない範囲（`unavailable`）には入らない：Sliderはドラッグ・クリックで近い端、キー・支援技術の増減で向こうの端へ飛び、Rangeは選んだ範囲に含めずつまみを端で止める。範囲は hint で読み上げる |
 | RotaryKnob | 上方向ドラッグで増加、下で減少。矢印と数値入力でも変更できる。円周ドラッグは任意 |
 | NumberStepper | 文字入力を許し、確定時に範囲検証。locale対応。マイナス・小数の入力途中を壊さない |
 | Text input | Flutterの編集・IME・選択・undo・clipboardを保持。テキストを描画だけの面に置き換えない |
@@ -287,6 +287,45 @@ DetentJoinedFrames(
 - 橋は、隣り合う辺の角丸の下から始まる。両側の線は辺から直角に出て間隔の中央へ沈む3次曲線で、満ちた橋は間隔の半分ほど、ただし最低3px くぼむ（既定の間隔4pxでは3px）。
 - 子は `Key` で見分け、足す・消す・戻すを追う。消える途中の子をもう一度渡すと、その位置から戻る。
 - reduced motion では最後の並びをすぐ出す。
+
+#### 斜線（Hatch）
+
+まだ何も無い空きと、選べない値の範囲だけを示す 45° の斜線（判断の理由は `DESIGN_SYSTEM.md` §5.16）。部品の無効と読み込み中の骨組みには使わない。
+
+```dart
+// 空き：JoinedFrames の空いた部屋。部屋いっぱいに引くため padding は 0 にし、
+// 斜線は輪郭の 1px 内側から角丸 7 で切る。文字の下だけ地の色で抜く。
+DetentJoinedFrames(
+  padding: EdgeInsets.zero,
+  children: [
+    for (final p in proposals)
+      Padding(key: ValueKey(p.id), padding: const EdgeInsets.all(16), child: ProposalCell(p)),
+    const Padding(
+      key: ValueKey('slot'),
+      padding: EdgeInsets.all(1),
+      child: DetentHatch(
+        label: '比べる案をここへ',
+        borderRadius: BorderRadius.all(Radius.circular(7)),
+      ),
+    ),
+  ],
+);
+
+// 選べない範囲：予約済みの時間帯。端（13.5・15）は選べる。
+DetentRangeSlider(
+  values: booking,
+  min: 9,
+  max: 18,
+  divisions: 18,
+  unavailable: const [DetentRangeValues(13.5, 15)],
+  onChanged: (v) => setState(() => booking = v),
+);
+```
+
+- 線は 1px の `border.subtle`（高コントラストでは `border.control`）、線に直交して 7px おき、右上がり 45°。トークンは `hatch.stroke`・`hatch.spacing`。
+- `DetentHatch` は子の背後に線を引く。子が無ければ与えられた広さを埋め、広さが決まらない向きでは `label` の大きさに縮む。`label` は `text.secondary` の caption で、下だけ `ground`（既定 `bg.canvas`）で抜く（左右 6px・上下 2px・角丸 4）。
+- Slider / RangeSlider の帯は高さ 28px（つまみ 24px ＋ 上下 2px）・角丸 2 で、輪郭と斜線は同じ色。つまみは帯の上に描き、目盛りとは重ならない。縦の Slider でも斜線は右上がりのまま。
+- 値の扱いは §6.1 の Slider / Range の行のとおり。ホストが範囲の中の値を渡したときは直さずに描く。
 
 ## 7. モーションの設計とFlutterの責務
 

@@ -111,13 +111,34 @@ class _JoinedFramesPatternState extends State<JoinedFramesPattern> {
                     DetentJoinedFrames(
                       direction: direction,
                       variant: variant,
+                      // Each proposal pads itself so the empty slot can
+                      // hatch the whole cell.
+                      padding: EdgeInsets.zero,
                       children: [
                         for (final p in open)
-                          _ProposalCell(
+                          Padding(
                             key: ValueKey(p.id),
-                            proposal: p,
-                            compact: vertical,
-                            onClose: open.length > 1 ? () => _close(p) : null,
+                            padding: const EdgeInsets.all(16),
+                            child: _ProposalCell(
+                              proposal: p,
+                              compact: vertical,
+                              onClose: open.length > 1 ? () => _close(p) : null,
+                            ),
+                          ),
+                        // An empty place to compare one more (§5.16).
+                        if (_nextClosed != null)
+                          Padding(
+                            key: const ValueKey('slot'),
+                            padding: const EdgeInsets.all(1),
+                            child: DetentHatch(
+                              label: '比べる案をここへ',
+                              ground: variant == DetentJoinedFramesVariant.inset
+                                  ? t.inset
+                                  : null,
+                              borderRadius: const BorderRadius.all(
+                                Radius.circular(DetentRadius.frame - 1),
+                              ),
+                            ),
                           ),
                       ],
                     ),
@@ -145,6 +166,11 @@ class _JoinedFramesPatternState extends State<JoinedFramesPattern> {
               label: '縦',
               example: _Sample(direction: Axis.vertical),
               note: 'direction: Axis.vertical で上から下へつなぐ。',
+            ),
+            SpecCell(
+              label: '空き',
+              example: _Sample(slot: true),
+              note: 'まだ何も無い部屋は、同じ輪郭の中を斜線で埋める（§5.16）。破線にはせず、文字の下だけ地の色で抜く。',
             ),
           ],
         ),
@@ -192,7 +218,6 @@ class _JoinedFramesPatternState extends State<JoinedFramesPattern> {
 
 class _ProposalCell extends StatelessWidget {
   const _ProposalCell({
-    super.key,
     required this.proposal,
     required this.compact,
     required this.onClose,
@@ -237,23 +262,48 @@ class _Sample extends StatelessWidget {
   const _Sample({
     this.variant = DetentJoinedFramesVariant.outline,
     this.direction = Axis.horizontal,
+    this.slot = false,
   });
 
   final DetentJoinedFramesVariant variant;
   final Axis direction;
 
+  /// The second cell is an empty, hatched place.
+  final bool slot;
+
   @override
   Widget build(BuildContext context) => SizedBox(
     width: double.infinity,
     height: direction == Axis.horizontal ? 72 : 152,
-    child: DetentJoinedFrames(
-      variant: variant,
-      direction: direction,
-      padding: const EdgeInsets.all(12),
-      children: const [
-        Text('入力', key: ValueKey('in')),
-        Text('出力', key: ValueKey('out')),
-      ],
-    ),
+    child: slot
+        ? DetentJoinedFrames(
+            padding: EdgeInsets.zero,
+            children: const [
+              Padding(
+                key: ValueKey('in'),
+                padding: EdgeInsets.all(12),
+                child: Text('入力'),
+              ),
+              Padding(
+                key: ValueKey('slot'),
+                padding: EdgeInsets.all(1),
+                child: DetentHatch(
+                  label: '出力をここへ',
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(DetentRadius.frame - 1),
+                  ),
+                ),
+              ),
+            ],
+          )
+        : DetentJoinedFrames(
+            variant: variant,
+            direction: direction,
+            padding: const EdgeInsets.all(12),
+            children: const [
+              Text('入力', key: ValueKey('in')),
+              Text('出力', key: ValueKey('out')),
+            ],
+          ),
   );
 }
