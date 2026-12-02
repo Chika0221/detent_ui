@@ -5,7 +5,8 @@ import 'package:flutter/widgets.dart';
 import '../spec/sheet.dart';
 import 'controls_page.dart';
 
-/// C13–C19, C53: text entry, choosing, forms and their notes.
+/// C13–C19, C53, C54: text entry, choosing, forms, their notes and
+/// revision marks.
 class InputsPage extends StatefulWidget {
   const InputsPage({super.key});
 
@@ -277,6 +278,27 @@ class _InputsPageState extends State<InputsPage> {
             ),
           ],
         ),
+        const SpecGroup(
+          title: '改訂マーク',
+          maxColumns: 1,
+          children: [
+            SpecCell(
+              id: 54,
+              label: 'RevisionMark',
+              example: RevisionMarkDemo(),
+              states: [
+                Specimen(
+                  '警告のアイコン・Badge と並べて：△ は墨の輪郭だけで、中に番号',
+                  _WarningAndRevision(),
+                ),
+                Specimen('Tabs の * と同じ「保存していない」状態を指す', _DirtyTab()),
+              ],
+              note:
+                  '変えた欄の左に、変えた順の番号を出す。手で元の値に戻すと消え、後ろの番号が詰まる。'
+                  '△ を押す（Enter / Space）とその欄だけ元に戻る。保存が要る設定だけに付け、即時に反映する設定には付けない（§5.19）。',
+            ),
+          ],
+        ),
       ],
     );
   }
@@ -354,5 +376,163 @@ class _LampBadgeAndCallout extends StatelessWidget {
         child: DetentAnnotated(number: 3, note: '注記', child: SizedBox()),
       ),
     ],
+  );
+}
+
+/// C54: three saved fields, numbered in the order they are changed.
+class RevisionMarkDemo extends StatefulWidget {
+  const RevisionMarkDemo({super.key});
+
+  @override
+  State<RevisionMarkDemo> createState() => _RevisionMarkDemoState();
+}
+
+class _RevisionMarkDemoState extends State<RevisionMarkDemo> {
+  static const _labels = {'name': '名前', 'rate': 'サンプルレート', 'tag': 'タグ'};
+  var saved = const {'name': 'master', 'rate': '48000', 'tag': 'mix'};
+  // Opens with two changes, so the marks show without typing.
+  late final fields = {
+    for (final (key, text) in const [
+      ('name', 'master_v2'),
+      ('rate', '96000'),
+      ('tag', 'mix'),
+    ])
+      key: TextEditingController(text: text),
+  };
+  final revisions = DetentRevisions<String>();
+
+  @override
+  void initState() {
+    super.initState();
+    // The rate was changed first, then the name.
+    for (final key in ['rate', 'name', 'tag']) {
+      revisions.note(key, changed: fields[key]!.text != saved[key]);
+    }
+    for (final key in fields.keys) {
+      fields[key]!.addListener(
+        () => setState(
+          () => revisions.note(key, changed: fields[key]!.text != saved[key]),
+        ),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final c in fields.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _save() => setState(() {
+    saved = {for (final e in fields.entries) e.key: e.value.text};
+    revisions.clear();
+  });
+
+  void _revertAll() {
+    for (final e in fields.entries) {
+      e.value.text = saved[e.key]!;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = DetentTheme.of(context);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 520),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 16,
+        children: [
+          for (final key in fields.keys)
+            DetentRevisionMark(
+              revision: revisions.numberOf(key),
+              label: _labels[key]!,
+              onRevert: () => fields[key]!.text = saved[key]!,
+              child: DetentFormField(
+                label: _labels[key]!,
+                child: DetentTextField(
+                  controller: fields[key],
+                  semanticLabel: _labels[key],
+                ),
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: DetentTokens.revision_gutter,
+            ),
+            child: Row(
+              spacing: 8,
+              children: [
+                Expanded(
+                  child: Text(
+                    revisions.isEmpty ? '改訂なし' : '改訂 ${revisions.length} 件',
+                    style: t.textTheme.caption.copyWith(
+                      color: revisions.isEmpty ? t.muted : t.ink,
+                    ),
+                  ),
+                ),
+                DetentButton(
+                  label: 'すべて元に戻す',
+                  onPressed: revisions.isEmpty ? null : _revertAll,
+                ),
+                DetentButton(
+                  label: '保存',
+                  variant: DetentButtonVariant.primary,
+                  onPressed: revisions.isEmpty ? null : _save,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _WarningAndRevision extends StatelessWidget {
+  const _WarningAndRevision();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = DetentTheme.of(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 16,
+      children: [
+        Icon(FLucideIcons.triangleAlert, size: 16, color: t.warning),
+        const DetentBadge(label: '注意', tone: DetentTone.warning),
+        const SizedBox(
+          width: 40,
+          child: DetentRevisionMark(
+            revision: 1,
+            label: '名前',
+            child: SizedBox(height: 26),
+          ),
+        ),
+        const SizedBox(
+          width: 40,
+          child: DetentRevisionMark(
+            revision: 12,
+            label: '形式',
+            child: SizedBox(height: 26),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _DirtyTab extends StatelessWidget {
+  const _DirtyTab();
+
+  @override
+  Widget build(BuildContext context) => const SizedBox(
+    width: 260,
+    child: DetentTabs<int>(
+      tabs: [DetentTab(0, '書き出し', dirty: true), DetentTab(1, '表示')],
+      value: 0,
+    ),
   );
 }

@@ -159,6 +159,56 @@ void main() {
     expect(find.text('書き出すファイルの名前になります。'), findsOneWidget);
   });
 
+  testWidgets('settings revision marks: numbered in change order, revert '
+      'one, save clears', (t) async {
+    await show(t, const SettingsPattern());
+    expect(find.text('変更はすべて保存済みです'), findsOneWidget);
+    // Change the format first, then the name.
+    await t.tap(find.text('FLAC'));
+    await t.pump(const Duration(milliseconds: 200));
+    final name = find.descendant(
+      of: find.byType(DetentTextField).first,
+      matching: find.byType(EditableText),
+    );
+    await t.enterText(name, 'mixdown');
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.bySemanticsLabel('形式 を元に戻す、改訂 1'), findsOneWidget);
+    expect(find.bySemanticsLabel('名前 を元に戻す、改訂 2'), findsOneWidget);
+    expect(find.text('改訂 2 件・保存していません'), findsOneWidget);
+
+    // Put the format back by hand: its mark goes and the name becomes 1.
+    await t.tap(find.text('WAV'));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.bySemanticsLabel('名前 を元に戻す、改訂 1'), findsOneWidget);
+    expect(find.text('改訂 1 件・保存していません'), findsOneWidget);
+
+    // Press the name's mark: the name is back and focused.
+    await t.tap(find.bySemanticsLabel('名前 を元に戻す、改訂 1'));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(t.widget<EditableText>(name).controller.text, 'master');
+    expect(t.widget<EditableText>(name).focusNode.hasFocus, isTrue);
+    expect(find.text('変更はすべて保存済みです'), findsOneWidget);
+
+    // Save clears every mark; revert-all puts every field back.
+    await t.enterText(name, 'mixdown');
+    await t.pump(const Duration(milliseconds: 200));
+    await t.tap(find.widgetWithText(DetentButton, '保存'));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.bySemanticsLabel(RegExp('を元に戻す')), findsNothing);
+    await t.tap(find.text('MP3'));
+    await t.pump(const Duration(milliseconds: 200));
+    await t.tap(find.widgetWithText(DetentButton, 'すべて元に戻す'));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.text('変更はすべて保存済みです'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('を元に戻す')), findsNothing);
+
+    // Settings that apply at once carry no marks.
+    await t.tap(find.widgetWithText(DetentSidebarItem, '表示'));
+    await t.pump(const Duration(milliseconds: 200));
+    expect(find.byType(DetentRevisionMark), findsNothing);
+    await t.pump(const Duration(seconds: 6));
+  });
+
   testWidgets('a long task runs, can be cancelled, and reports failure', (
     t,
   ) async {

@@ -16,7 +16,8 @@ class SettingsPattern extends StatelessWidget {
     title: '設定フォーム',
     lead:
         '説明 → 関連する項目 → 操作の順。保存が要る設定と即時に反映される設定を分けて示す。'
-        'エラーは対象の近くに置き、内容を保ったまま最初のエラーへ案内する。「保存」と「キャンセル」の位置は変えない。',
+        'エラーは対象の近くに置き、内容を保ったまま最初のエラーへ案内する。「保存」と「すべて元に戻す」の位置は変えない。'
+        '変えた欄には変えた順の改訂マークを付け、欄ごとに戻せる。',
     children: [SettingsWindow(), _Notes()],
   );
 }
@@ -62,7 +63,7 @@ class _SettingsWindowState extends State<SettingsWindow> {
     shortcut: DetentShortcut(LogicalKeyboardKey.keyE, control: true),
   );
   late final name = TextEditingController(text: saved.name)
-    ..addListener(() => setState(() {}));
+    ..addListener(() => setState(_noteRevisions));
   late int? folder = saved.folder;
   late int format = saved.format;
   late DetentShortcut? shortcut = saved.shortcut;
@@ -79,11 +80,17 @@ class _SettingsWindowState extends State<SettingsWindow> {
   // its own settings. This window opens as a first visit, so they start on.
   bool notes = true;
 
-  bool get dirty =>
-      name.text != saved.name ||
-      folder != saved.folder ||
-      format != saved.format ||
-      shortcut?.label != saved.shortcut?.label;
+  // Revision marks (§5.19): the window knows what was saved; the package
+  // only numbers the changed fields in the order they were changed.
+  final revisions = DetentRevisions<String>();
+
+  void _noteRevisions() => revisions
+    ..note('name', changed: name.text != saved.name)
+    ..note('folder', changed: folder != saved.folder)
+    ..note('format', changed: format != saved.format)
+    ..note('shortcut', changed: shortcut?.label != saved.shortcut?.label);
+
+  bool get dirty => revisions.isNotEmpty;
 
   @override
   void dispose() {
@@ -99,23 +106,25 @@ class _SettingsWindowState extends State<SettingsWindow> {
       nameFocus.requestFocus();
       return;
     }
-    setState(
-      () => saved = _Saved(
+    setState(() {
+      saved = _Saved(
         name: name.text,
         folder: folder,
         format: format,
         shortcut: shortcut,
-      ),
-    );
+      );
+      revisions.clear();
+    });
     showSaved(context, '書き出し設定を保存しました');
   }
 
-  void _cancel() => setState(() {
+  void _revertAll() => setState(() {
     name.text = saved.name;
     folder = saved.folder;
     format = saved.format;
     shortcut = saved.shortcut;
     nameError = null;
+    revisions.clear();
   });
 
   @override
@@ -138,6 +147,9 @@ class _SettingsWindowState extends State<SettingsWindow> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // The fields keep a margin on their left for the revision
+              // marks; the heading lines up with the fields.
+              const SizedBox(width: DetentTokens.revision_gutter),
               Expanded(child: heading('書き出し', '「保存」を押すまで反映されません。')),
               DetentButton(
                 label: '注記',
@@ -149,44 +161,82 @@ class _SettingsWindowState extends State<SettingsWindow> {
           ),
           // What must be read stays in the label and description (§11);
           // the notes only add what is handy to know.
-          DetentFormField(
+          DetentRevisionMark(
+            revision: revisions.numberOf('name'),
             label: '名前',
-            required: true,
-            description: '書き出すファイルの名前になります。',
-            child: DetentAnnotated(
-              number: 1,
-              note: '拡張子は形式から付きます',
-              child: DetentTextField(
-                controller: name,
-                focusNode: nameFocus,
-                errorText: nameError,
-                semanticLabel: 'ファイル名',
+            onRevert: () => name.text = saved.name,
+            child: DetentFormField(
+              label: '名前',
+              required: true,
+              description: '書き出すファイルの名前になります。',
+              child: DetentAnnotated(
+                number: 1,
+                note: '拡張子は形式から付きます',
+                child: DetentTextField(
+                  controller: name,
+                  focusNode: nameFocus,
+                  errorText: nameError,
+                  semanticLabel: 'ファイル名',
+                ),
               ),
             ),
           ),
-          DetentFormField(
+          DetentRevisionMark(
+            revision: revisions.numberOf('folder'),
             label: '保存先',
-            child: DetentAnnotated(
-              number: 2,
-              note: '接続中のディスクだけ選べます',
-              child: DetentSelect(
-                options: _folders,
-                value: folder,
-                onChanged: (v) => setState(() => folder = v),
+            onRevert: () => setState(() {
+              folder = saved.folder;
+              _noteRevisions();
+            }),
+            child: DetentFormField(
+              label: '保存先',
+              child: DetentAnnotated(
+                number: 2,
+                note: '接続中のディスクだけ選べます',
+                child: DetentSelect(
+                  options: _folders,
+                  value: folder,
+                  onChanged: (v) => setState(() {
+                    folder = v;
+                    _noteRevisions();
+                  }),
+                ),
               ),
             ),
           ),
-          DetentFormField(
+          DetentRevisionMark(
+            revision: revisions.numberOf('format'),
             label: '形式',
-            child: DetentRadioGroup(
-              options: _formats,
-              value: format,
-              onChanged: (v) => setState(() => format = v),
+            onRevert: () => setState(() {
+              format = saved.format;
+              _noteRevisions();
+            }),
+            child: DetentFormField(
+              label: '形式',
+              child: DetentRadioGroup(
+                options: _formats,
+                value: format,
+                onChanged: (v) => setState(() {
+                  format = v;
+                  _noteRevisions();
+                }),
+              ),
             ),
           ),
-          DetentShortcutRecorder(
-            value: shortcut,
-            onChanged: (v) => setState(() => shortcut = v),
+          DetentRevisionMark(
+            revision: revisions.numberOf('shortcut'),
+            label: 'ショートカット',
+            onRevert: () => setState(() {
+              shortcut = saved.shortcut;
+              _noteRevisions();
+            }),
+            child: DetentShortcutRecorder(
+              value: shortcut,
+              onChanged: (v) => setState(() {
+                shortcut = v;
+                _noteRevisions();
+              }),
+            ),
           ),
         ],
       ),
@@ -235,15 +285,19 @@ class _SettingsWindowState extends State<SettingsWindow> {
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
+            // The count names the same state as a tab's ` *`.
             Expanded(
               child: Text(
-                dirty ? '保存していない変更があります' : '変更はすべて保存済みです',
+                dirty ? '改訂 ${revisions.length} 件・保存していません' : '変更はすべて保存済みです',
                 style: t.textTheme.caption.copyWith(
                   color: dirty ? t.ink : t.muted,
                 ),
               ),
             ),
-            DetentButton(label: 'キャンセル', onPressed: dirty ? _cancel : null),
+            DetentButton(
+              label: 'すべて元に戻す',
+              onPressed: dirty ? _revertAll : null,
+            ),
             const SizedBox(width: 8),
             DetentButton(
               label: '保存',
@@ -355,7 +409,14 @@ class _Notes extends StatelessWidget {
       ),
       SpecCell(
         label: '未保存の変更',
-        example: Text('変更があるときだけ「保存」「キャンセル」が押せる。普通の保存を何度も確認させない。'),
+        example: Text('変更があるときだけ「保存」「すべて元に戻す」が押せる。普通の保存を何度も確認させない。'),
+      ),
+      SpecCell(
+        label: '改訂マーク',
+        example: Text(
+          '変えた欄の左に △ と変えた順の番号が出て、足元に「改訂 n 件」と数が出る。△ を押すとその欄だけ元に戻る。'
+          '保存すると全部消える。即時に反映する「表示」の設定には付けない（§5.19）。',
+        ),
       ),
       SpecCell(
         label: '引き出し線の注記',

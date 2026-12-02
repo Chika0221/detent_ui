@@ -394,4 +394,11 @@ abstract final class DetentTokens {
   static const double annotation_gap = 8.0;
   static const double annotation_noteWidth = 176.0;
   static const double annotation_fieldMinWidth = 240.0;
+  static const double revision_stroke = 1.5;
+  static const double revision_width = 24.0;
+  static const double revision_height = 22.0;
+  static const double revision_wideWidth = 30.0;
+  static const double revision_radius = 2.0;
+  static const double revision_gutter = 34.0;
+  static const double revision_slide = 4.0;
 }

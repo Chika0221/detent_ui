@@ -154,6 +154,7 @@ Nothingからは、構造を見せる考え方、モノクロを中心とした�
 | C51 | DetentFrame | 基本の入れ物。塗りなし、角丸8、1pxの border.subtle の輪郭。触れられず、入れ子にしない（§5.11） | P0 |
 | C52 | DetentJoinedFrames | 並べた Frame を、上下がくびれた橋でつないで一つの体に見せる。足すと隣から芽のように出て、消すと隣へ戻る（§5.14） | P2 |
 | C53 | DetentAnnotations | 欄から引き出し線で番号付きの補足を出す。出す・隠すはアプリが持ち、全部が同時に読める。幅480未満では欄の下に回す（`DetentAnnotated`、§5.18） | P2 |
+| C54 | DetentRevisionMark | 保存が要る欄を変えると、左の余白に変えた順の番号を入れた輪郭だけの △ を出す。押すとその欄だけ元に戻す。番号は `DetentRevisions` が数える（§5.19） | P2 |
 
 Theme、Typography、Icon、Divider、FocusRing、MotionPolicyは共通基盤とし、上記48部品を支える。業務固有のチャット、エディター、再生エンジン、ファイル管理は追加層で構成する。
 
@@ -378,6 +379,31 @@ DetentAnnotations(
 - 番号はアプリが `number` で渡す（自動では振らない）。`DetentAnnotations` の外の `DetentAnnotated` は常に注記を出す。
 - 必須の説明は注記に置かない（`DESIGN_SYSTEM.md` §11）。
 
+#### 改訂マーク（RevisionMark）
+
+保存が要る欄を変えたとき、欄の左の余白に変えた順の番号を入れた △ を出し、押すとその欄だけ元に戻す（判断の理由は `DESIGN_SYSTEM.md` §5.19）。
+
+```dart
+final revisions = DetentRevisions<String>(); // 変えた順のキーだけを持つ
+
+DetentRevisionMark(
+  revision: revisions.numberOf('name'), // null なら印なし
+  label: '名前', // 読み上げ「名前 を元に戻す、改訂 1」
+  onRevert: () => name.text = saved.name,
+  child: DetentFormField(label: '名前', child: DetentTextField(controller: name)),
+);
+// 値が変わるたび（setState の中で）
+revisions.note('name', changed: name.text != saved.name);
+// 足元に「改訂 ${revisions.length} 件」。保存したら revisions.clear()
+```
+
+- 子の左に 34px（`revision.gutter`）の列を常に取り、印は列の上端（ラベルの行）にそろえる。△ は 24×22px（2桁で幅30px）、1.5px の `text.primary` の輪郭だけ、角丸2。番号は `label` 書体（表の数字）で、文字の拡大には追従しない。トークンは `revision.*`。
+- 番号は変えた順。手で元に戻した欄は抜けて後ろが詰まり、保存すると全部消える（`DetentRevisions` の `note`・`clear`）。
+- 押す・Enter・Space で `onRevert` を呼び、子の中で最初にフォーカスを受けるものへフォーカスを移す。`onRevert` が null なら印だけを出す。読み上げは「<label> を元に戻す、改訂 n」の button。
+- 出入りは 160ms（Selection）で、不透明度と横に 4px 寄る動き。消え始めた時点でポインタ・フォーカス・読み上げから外す。reduced motion では即時。
+- 即時に反映される設定（Switch など）には付けない。足元の「改訂 n 件」は Tabs の ` *` と同じ状態を指す。
+- `DetentAnnotated`（注記）と同じ欄で使える。改訂マークは FormField 全体を、注記は中の欄を包む。
+
 ## 7. モーションの設計とFlutterの責務
 
 ### 7.1 責任の分離
@@ -445,6 +471,7 @@ Flutterが値・アクション・入力イベント・Focus・Semantics・テ�
 | Slider / RangeSlider / RotaryKnob | ドラッグ中は実値へ即時追従。キー操作・トラックのクリック・外部更新で値が飛ぶときは、描画だけが60msで追いかける。操作中のつまみの反応。段（divisions）を持つときは、新しい段の目盛りが即座に光って伸び90ms留まり160msで戻る。つまみと数値は60msで1px沈み120msで戻る（DESIGN_SYSTEM.md §5.15） |
 | SplitView | 折り畳み・展開で、パネルが160msかけて閉じる・開く。中身は幅を保ったまま切り抜かれる。ドラッグ中は即時追従。幅を変えている間の寸法線は90msで出入りし、離して600msで消え始める。reduced motion では即時（DESIGN_SYSTEM.md §5.17） |
 | Annotations | 出す・隠すで、不透明度と注記の列の幅（欄の下に回したときは高さ）が160msで伸縮する。reduced motion では即時（DESIGN_SYSTEM.md §5.18） |
+| RevisionMark | 印の出入りは160msで、不透明度と横に4px寄る動き。番号が詰まるときは動かさずに書き換える。reduced motion では即時（DESIGN_SYSTEM.md §5.19） |
 | TreeView / FormField のエラー / `DetentReveal` | 増える内容は160msで伸びながら現れ、消える内容は縮みながら消えるので、下の要素が跳ばない |
 | ShortcutRecorder | 記録中は表示灯が点いて1.6秒周期で脈動する。文字でも「キーを押してください」と示す |
 | TreeView / DotMatrix / InlineAlert / EmptyState | 展開矢印の回転、数字・状態の切り替え |
@@ -514,7 +541,7 @@ test/
 
 部品のテスト: 押下cancel・二重発火抑制・外部値更新・キーボード・数値制約・通知タイマー・
 表の遅延構築・メニュー終了・操作部の移動・途中反転・フォーカス維持、処理表示のループの画面外／背景／reduced motionでの停止と再描画範囲。
-ギャラリーは全19ページを4テーマと文字200%で描き、53部品のカードがそろっていることと、幅390 / 1024 / 1920でページを切り替えられることを確認します。画面作例は保存・取り消し・削除などの流れをテストします。
+ギャラリーは全19ページを4テーマと文字200%で描き、54部品のカードがそろっていることと、幅390 / 1024 / 1920でページを切り替えられることを確認します。画面作例は保存・取り消し・削除などの流れをテストします。
 OS実機のIME・スクリーンリーダー・DPI・性能測定は別途必要で、Verified認定ではありません。
 
 ギャラリーのデバッグ実行には開発用の負荷が含まれます。性能の確認は profile ビルドで行います。

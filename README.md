@@ -1,6 +1,6 @@
 # Detent UI
 
-Flutter デスクトップ向けの UI パッケージです。Detent Design System の53部品（C01–C53）を、`Detent` 接頭辞の Widget として実装しています。
+Flutter デスクトップ向けの UI パッケージです。Detent Design System の54部品（C01–C54）を、`Detent` 接頭辞の Widget として実装しています。
 
 キーボードのキーや機材のつまみのような、押して確かめられる手触りを目指しています。面は塗らずに罫線で区切り、選択は項目の先頭の小さな表示灯で示します。描画とアニメーションはすべて Flutter で行い、Material には依存しません。
 
@@ -11,7 +11,7 @@ Flutter デスクトップ向けの UI パッケージです。Detent Design Sys
 
 ## 特徴
 
-- **53部品**：ボタン・入力・ナビゲーション・作業領域・一覧・通知まで、デスクトップアプリの画面を組める部品をそろえています。
+- **54部品**：ボタン・入力・ナビゲーション・作業領域・一覧・通知まで、デスクトップアプリの画面を組める部品をそろえています。
 - **Material 不要**：`package:flutter/widgets.dart` だけで組んでいます。`MaterialApp`・`Scaffold`・`Theme` の祖先は要りません。
 - **トークンが正本**：色・文字・余白・動きの値は `design_tokens.json` から生成します。グレーは緑（H 160）にそろえた一本のスケールで、OKLCH で定義しています。
 - **4つの色テーマと3つの密度**：ライト・ダーク・それぞれの高コントラスト。密度は compact / standard / comfortable。
@@ -109,7 +109,7 @@ OmarchyThemeSync(
 | 分類 | 部品 |
 |---|---|
 | 操作部品 | C01 Button・C02 IconButton・C03 ToggleButton・C04 Keycap・C05 SegmentedControl・C06 Checkbox・C07 RadioGroup・C08 Switch・C09 Slider・C10 RangeSlider・C11 RotaryKnob・C12 NumberStepper |
-| 入力 | C13 TextField・C14 TextArea・C15 SearchField・C16 Select・C17 ComboBox・C18 ShortcutRecorder・C19 FormField・C53 Annotations |
+| 入力 | C13 TextField・C14 TextArea・C15 SearchField・C16 Select・C17 ComboBox・C18 ShortcutRecorder・C19 FormField・C53 Annotations・C54 RevisionMark |
 | ナビゲーション | C20 Tabs・C21 NavigationRail・C22 SidebarItem・C23 Breadcrumb・C24 MenuBar・C25 DropdownMenu・C26 ContextMenu・C27 CommandPalette |
 | 作業領域 | C28 AppShell・C29 Panel・C30 Toolbar・C31 SplitView・C32 StatusBar・C48 ScrollArea・C51 Frame・C52 JoinedFrames |
 | 一覧とデータ | C33 ListRow・C34 TreeView・C35 DataTable |
@@ -177,6 +177,23 @@ DetentAnnotations(
     ),
   ),
 );
+```
+
+### 改訂マーク
+
+`DetentRevisionMark`（C54）で、保存が要る欄を変えたとき、欄の左の余白に変えた順の番号を入れた △ を出します。△ を押すと（Enter / Space でも）その欄だけ元に戻り、フォーカスが欄へ移ります。値と元の値はアプリが持ち、部品には番号（null なら印なし）と `onRevert` だけを渡します。変えた順の番号は `DetentRevisions` が数えます（手で元に戻すと抜けて詰まり、保存したら `clear()`）。足元に「改訂 n 件」と出すと、Tabs の ` *` と同じ未保存の状態を数で示せます。即時に反映される設定には付けません（`DESIGN_SYSTEM.md` §5.19）。
+
+```dart
+final revisions = DetentRevisions<String>();
+
+DetentRevisionMark(
+  revision: revisions.numberOf('name'),
+  label: '名前',
+  onRevert: () => name.text = saved.name,
+  child: DetentFormField(label: '名前', child: DetentTextField(controller: name)),
+);
+// 値が変わったら（setState の中で）
+revisions.note('name', changed: name.text != saved.name);
 ```
 
 ## ギャラリー
