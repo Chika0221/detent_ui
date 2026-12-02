@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Detent UI — 押した手応えが画面から伝わる、Flutter デスクトップ向けの UI 部品集。">
+  <title>Detent UI</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+
+  <header class="bar">
+    <div class="bar__inner">
+      <a class="mark" href="#top" aria-label="Detent UI トップ">
+        <span class="mark__holes" aria-hidden="true"></span>
+        DETENT<span class="mark__ui">UI</span>
+      </a>
+      <nav class="bar__nav" aria-label="ページ内">
+        <a href="#features">特徴</a>
+        <a href="#themes">テーマ</a>
+        <a href="#patterns">画面作例</a>
+        <a href="#install">導入</a>
+      </nav>
+      <button class="key key--small" type="button" data-setting="dark" aria-pressed="false">
+        <span class="key__lamp" aria-hidden="true"></span>Dark
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero__text">
+        <p class="eyebrow">Detent Design System · v0.9</p>
+        <h1>押したら、<br>確かに押せた。</h1>
+        <p class="lead">
+          Detent UI は、つまみやスイッチの「カチッ」とした手応えを画面に持ち込む、
+          Flutter デスクトップ向けの UI 部品集です。51 の部品を、描画も動きもすべて Flutter で実装しています。
+        </p>
+        <div class="actions">
+          <a class="key key--primary" href="#install">導入する</a>
+          <a class="key" href="https://github.com/Chika0221/detent_ui">GitHub</a>
+        </div>
+        <p class="hint">右の部品は画像ではなく、本物の Flutter の Widget です。つまみを回してみてください。</p>
+      </div>
+      <figure class="demo demo--hero">
+        <div class="demo__host" data-demo="hero" aria-label="触れるデモ：つまみ・表示窓・メーター・スイッチ・ボタン"></div>
+        <figcaption>C11 RotaryKnob · C39 DotMatrix · C40 Meter · C08 Switch · C01 Button · C04 Keycap</figcaption>
+      </figure>
+    </section>
+
+    <dl class="stats" aria-label="数字で見る Detent UI">
+      <div><dt>部品</dt><dd>51</dd></div>
+      <div><dt>テーマ</dt><dd>4</dd></div>
+      <div><dt>表示密度</dt><dd>3</dd></div>
+      <div><dt>描画</dt><dd>100% Flutter</dd></div>
+    </dl>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <header class="section__head">
+        <p class="eyebrow">01 · 特徴</p>
+        <h2 id="features-title">道具としての画面のために</h2>
+      </header>
+      <div class="features">
+        <article class="feature">
+          <p class="feature__no">§5.9–5.13 手触り</p>
+          <h3>押した感触が見える</h3>
+          <p>ボタンは沈み、つまみは外周の弧で値を示し、スイッチは止まる位置まで動きます。押したかどうかを、色だけに頼らず形で伝えます。</p>
+        </article>
+        <article class="feature">
+          <p class="feature__no">§5.11 面と窓の領域</p>
+          <h3>塗らずに、線で区切る</h3>
+          <p>領域は細い罫線で区切り、面を塗るのは窓・浮く板・表示窓・状態の面だけ。情報の多い作業画面でも、うるさくなりません。</p>
+        </article>
+        <article class="feature">
+          <p class="feature__no">§6・§8 テーマと操作</p>
+          <h3>誰にでも読める</h3>
+          <p>ライト・ダークに加えて高コントラストを2つ。動きを減らす設定にも応じます。スライダーやつまみにも、キーボードでの操作を用意しています。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--split" id="themes" aria-labelledby="themes-title">
+      <header class="section__head">
+        <p class="eyebrow">02 · テーマ</p>
+        <h2 id="themes-title">設定ひとつで、全部が変わる</h2>
+        <p>下の切り替えは、このページの部品すべてに効きます。Detent では色・コントラスト・動きを部品ごとではなく、アプリ全体の設定として持ちます。</p>
+        <div class="switches" role="group" aria-label="表示の設定">
+          <button class="key" type="button" data-setting="dark" aria-pressed="false">
+            <span class="key__lamp" aria-hidden="true"></span>Dark
+          </button>
+          <button class="key" type="button" data-setting="highContrast" aria-pressed="false">
+            <span class="key__lamp" aria-hidden="true"></span>High contrast
+          </button>
+          <button class="key" type="button" data-setting="reducedMotion" aria-pressed="false">
+            <span class="key__lamp" aria-hidden="true"></span>Reduced motion
+          </button>
+        </div>
+      </header>
+      <figure class="demo demo--themes">
+        <div class="demo__host" data-demo="themes" aria-label="触れるデモ：選択・入力・状態の部品"></div>
+        <figcaption>C05 SegmentedControl · C06 Checkbox · C09 Slider · C36 Badge · C47 TaskStatus · C38 Progress · C42 InlineAlert</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="patterns" aria-labelledby="patterns-title">
+      <header class="section__head">
+        <p class="eyebrow">03 · 画面作例</p>
+        <h2 id="patterns-title">部品の組み合わせ方まで</h2>
+        <p>
+          設定フォームの作例です。保存が要る設定と、すぐに反映される設定を分けています。
+          名前を空にして「保存」を押すと、エラーの欄へフォーカスが移ります。
+        </p>
+      </header>
+      <figure class="demo demo--settings">
+        <div class="demo__host" data-demo="settings" aria-label="触れるデモ：設定フォームの作例"></div>
+        <figcaption>DESIGN_SYSTEM.md §10.2 設定フォーム</figcaption>
+      </figure>
+    </section>
+
+    <section class="section section--split" id="install" aria-labelledby="install-title">
+      <header class="section__head">
+        <p class="eyebrow">04 · 導入</p>
+        <h2 id="install-title">2 ステップで使えます</h2>
+        <p>
+          pub.dev にはまだ公開していないので、GitHub から読み込みます。
+          Flutter 3.47 以降が必要です。
+        </p>
+      </header>
+      <div class="steps">
+        <div class="code">
+          <div class="code__head">
+            <span>1. pubspec.yaml</span>
+            <button class="code__copy" type="button" data-copy="code-pubspec">コピー</button>
+          </div>
+<pre id="code-pubspec"><code>dependencies:
+  detent_ui:
+    git:
+      url: https://github.com/Chika0221/detent_ui.git</code></pre>
+        </div>
+        <div class="code">
+          <div class="code__head">
+            <span>2. lib/main.dart</span>
+            <button class="code__copy" type="button" data-copy="code-main">コピー</button>
+          </div>
+<pre id="code-main"><code>import 'package:detent_ui/detent_ui.dart';
+import 'package:flutter/widgets.dart';
+
+void main() => runApp(
+  DetentApp(
+    themeMode: DetentThemeMode.system,
+    home: Center(
+      child: DetentButton(
+        label: '保存',
+        variant: DetentButtonVariant.primary,
+        onPressed: () {},
+      ),
+    ),
+  ),
+);</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__inner">
+      <span class="mark mark--quiet">DETENT<span class="mark__ui">UI</span></span>
+      <span>デザイン版 0.4 · 実装版 0.9.0</span>
+      <a href="https://github.com/Chika0221/detent_ui">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
