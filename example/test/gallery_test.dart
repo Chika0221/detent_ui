@@ -64,7 +64,7 @@ void main() {
           );
         }
       }
-      for (var i = 1; i <= 53; i++) {
+      for (var i = 1; i <= 54; i++) {
         final id = 'C${i.toString().padLeft(2, '0')}';
         if (find.text(id).evaluate().isNotEmpty) {
           expect(numbers.add(id), isTrue, reason: '$id appears on one page');
@@ -72,7 +72,7 @@ void main() {
         }
       }
     }
-    expect(numbers, hasLength(53), reason: 'all 53 components have a card');
+    expect(numbers, hasLength(54), reason: 'all 54 components have a card');
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 2));
   });
@@ -177,6 +177,11 @@ void main() {
     await t.ensureVisible(find.text('Annotations'));
     await t.pump();
     await capture('annotation');
+    // Revision marks (§5.19) next to a warning icon and Badge, to check the
+    // numbered outline does not read as a warning.
+    await t.ensureVisible(find.text('RevisionMark'));
+    await t.pump();
+    await capture('revision');
     await open('ナビゲーション');
     await capture('navigation');
     await setDark(true);
@@ -208,6 +213,19 @@ void main() {
     await capture('feedback');
     await setDark(false);
     await open('設定フォーム');
+    // Two unsaved changes, so the revision marks (§5.19) and their count
+    // show: the format first, then the name.
+    await t.tap(find.text('FLAC'));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.enterText(
+      find.descendant(
+        of: find.byType(DetentTextField).first,
+        matching: find.byType(EditableText),
+      ),
+      'master_v2',
+    );
+    await t.pump(const Duration(milliseconds: 300));
+    FocusManager.instance.primaryFocus?.unfocus();
     await capture('settings');
     await open('一覧と詳細');
     await capture('material');
