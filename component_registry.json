@@ -111,7 +111,8 @@
       "priority": "P0",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
-      "motionRenderer": "flutter"
+      "motionRenderer": "flutter",
+      "stepFeedback": "with divisions: the step reached lights its tick and the cap sinks 1px (DESIGN_SYSTEM.md §5.15)"
     },
     {
       "id": "C10",
@@ -123,7 +124,8 @@
       "priority": "P2",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
-      "motionRenderer": "flutter"
+      "motionRenderer": "flutter",
+      "stepFeedback": "with divisions: the step reached lights its tick; the moved thumb and its readout sink 1px (DESIGN_SYSTEM.md §5.15)"
     },
     {
       "id": "C11",
@@ -135,7 +137,8 @@
       "priority": "P1",
       "implementationSource": "lib/src/controls/controls.dart",
       "verificationStatus": "automated_tests_and_gallery; OS verification pending",
-      "motionRenderer": "flutter"
+      "motionRenderer": "flutter",
+      "stepFeedback": "with divisions (snaps to steps): the step reached lights its tick; the disc and readout sink 1px (DESIGN_SYSTEM.md §5.15)"
     },
     {
       "id": "C12",
