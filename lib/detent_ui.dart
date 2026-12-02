@@ -7,6 +7,7 @@ export 'src/foundation/theme.dart';
 export 'src/foundation/tokens.g.dart';
 export 'src/controls/controls.dart';
 export 'src/inputs/inputs.dart';
+export 'src/inputs/annotations.dart';
 export 'src/navigation/navigation.dart';
 export 'src/layout/layout.dart';
 export 'src/layout/dimension_line.dart';
