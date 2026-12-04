@@ -11,7 +11,8 @@ const viewOptions = [
   DetentOption(2, '比較', icon: FLucideIcons.columns2),
 ];
 
-/// C01–C12: buttons, keys, toggles and value controls.
+/// C01–C12 and C55: buttons, keys, toggles, value controls and the safety
+/// cover.
 class ControlsPage extends StatefulWidget {
   const ControlsPage({super.key});
 
@@ -491,7 +492,127 @@ class _ControlsPageState extends State<ControlsPage> {
             ),
           ],
         ),
+        const SpecGroup(
+          title: '安全カバー',
+          maxColumns: 1,
+          children: [
+            SpecCell(
+              id: 55,
+              label: 'Guard',
+              example: GuardDemo(),
+              states: [
+                Specimen('閉じた状態', _GuardSpecimen(label: '削除')),
+                Specimen(
+                  '行から離れた所：ボタンに対象名を入れる',
+                  _GuardSpecimen(label: '「同心円」を削除'),
+                ),
+                Specimen('初期化も守れる', _GuardSpecimen(label: '初期化', icon: null)),
+              ],
+              note:
+                  '一度目でカバーが上の縁へ滑り込み、赤いボタンが現れる。Esc・枠の外を押す・フォーカスが外へ出る・実行で閉じ、開いたままにしない。'
+                  '一つの対象の削除・初期化だけに使い、件数が多い削除や回復できない大きな削除は Dialog で確かめる（§5.20・§10.6）。',
+            ),
+          ],
+        ),
       ],
     );
   }
+}
+
+/// C55 in use: each row guards the deletion of its own file. The row names
+/// the target, so the button says only what it does.
+class GuardDemo extends StatefulWidget {
+  const GuardDemo({super.key});
+
+  @override
+  State<GuardDemo> createState() => _GuardDemoState();
+}
+
+class _GuardDemoState extends State<GuardDemo> {
+  static const all = ['take_01.wav', 'take_02.wav', 'take_03.wav'];
+  final files = [...all];
+
+  @override
+  Widget build(BuildContext context) {
+    final t = DetentTheme.of(context);
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final f in files)
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border(bottom: BorderSide(color: t.border)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Row(
+                    spacing: 12,
+                    children: [
+                      const Icon(FLucideIcons.fileAudio),
+                      Expanded(child: Text(f)),
+                      DetentGuard(
+                        label: '$fの削除',
+                        child: DetentButton(
+                          label: '削除',
+                          icon: FLucideIcons.trash2,
+                          variant: DetentButtonVariant.danger,
+                          semanticLabel: '$fを削除',
+                          onPressed: () => setState(() => files.remove(f)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            if (files.length < all.length)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Row(
+                  spacing: 12,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${all.length - files.length} 件を削除しました',
+                        style: t.textTheme.caption.copyWith(color: t.muted),
+                      ),
+                    ),
+                    DetentButton(
+                      label: '見本を戻す',
+                      variant: DetentButtonVariant.quiet,
+                      onPressed: () => setState(() {
+                        files
+                          ..clear()
+                          ..addAll(all);
+                      }),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _GuardSpecimen extends StatelessWidget {
+  const _GuardSpecimen({required this.label, this.icon = FLucideIcons.trash2});
+
+  final String label;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) => DetentGuard(
+    label: label,
+    child: DetentButton(
+      label: label,
+      icon: icon,
+      variant: DetentButtonVariant.danger,
+      onPressed: () {},
+    ),
+  );
 }

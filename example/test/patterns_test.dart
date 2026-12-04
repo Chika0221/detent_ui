@@ -256,11 +256,40 @@ void main() {
 
     await t.tap(find.widgetWithText(DetentButton, '2 件を削除'));
     await t.pump(const Duration(milliseconds: 300));
-    await t.tap(find.widgetWithText(DetentButton, '削除'));
+    await t.tap(
+      find.descendant(
+        of: find.byType(DetentDialog),
+        matching: find.widgetWithText(DetentButton, '削除'),
+      ),
+    );
     await t.pump(const Duration(milliseconds: 300));
     expect(find.text('3 件'), findsOneWidget);
     expect(find.text('2 件をゴミ箱に移しました'), findsOneWidget);
     await t.tap(find.widgetWithText(DetentButton, '元に戻す'));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('5 件'), findsOneWidget);
+    await t.pump(const Duration(seconds: 6));
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('one file is deleted from its row under a safety cover', (
+    t,
+  ) async {
+    await show(t, const DestructivePattern());
+    final cover = find.bySemanticsLabel('take_03.wav の削除 を守るカバー');
+    final button = find.bySemanticsLabel('take_03.wav を削除');
+    // Closed, the button under the cover cannot be pressed or read.
+    expect(find.bySemanticsLabel('take_03.wav を削除'), findsNothing);
+    await t.tap(cover);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byType(DetentDialog), findsNothing);
+    expect(button, findsOneWidget);
+    await t.tap(button);
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.byType(DetentDialog), findsNothing, reason: 'no dialog');
+    expect(find.text('4 件'), findsOneWidget);
+    expect(find.text('take_03.wav をゴミ箱に移しました'), findsOneWidget);
+    await t.tap(find.widgetWithText(DetentButton, '元に戻す').first);
     await t.pump(const Duration(milliseconds: 300));
     expect(find.text('5 件'), findsOneWidget);
     await t.pump(const Duration(seconds: 6));
