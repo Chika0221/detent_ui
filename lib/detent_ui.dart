@@ -6,6 +6,7 @@ export 'package:forui_lucide/forui_lucide.dart' show FLucideIcons;
 export 'src/foundation/theme.dart';
 export 'src/foundation/tokens.g.dart';
 export 'src/controls/controls.dart';
+export 'src/controls/guard.dart' show DetentGuard;
 export 'src/inputs/inputs.dart';
 export 'src/inputs/annotations.dart';
 export 'src/inputs/revision_mark.dart';

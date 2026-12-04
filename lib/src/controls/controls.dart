@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import '../feedback/feedback.dart';
 import 'control_skin.dart';
+import 'guard.dart' show detentGuardActed;
 
 enum DetentButtonVariant { primary, secondary, quiet, danger }
 
@@ -53,7 +54,10 @@ class _DetentButtonState extends State<DetentButton> {
   FocusNode get node => widget.focusNode ?? ownFocus;
   bool get enabled => widget.onPressed != null && !widget.loading;
   void performAction() {
-    if (enabled) widget.onPressed!();
+    if (!enabled) return;
+    widget.onPressed!();
+    // Under a DetentGuard, the cover closes once the action has run (§5.20).
+    if (mounted) detentGuardActed(context);
   }
 
   @override
