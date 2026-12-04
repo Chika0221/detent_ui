@@ -1,6 +1,6 @@
 # Detent UI
 
-Flutter デスクトップ向けの UI パッケージです。Detent Design System の54部品（C01–C54）を、`Detent` 接頭辞の Widget として実装しています。
+Flutter デスクトップ向けの UI パッケージです。Detent Design System の55部品（C01–C55）を、`Detent` 接頭辞の Widget として実装しています。
 
 キーボードのキーや機材のつまみのような、押して確かめられる手触りを目指しています。面は塗らずに罫線で区切り、選択は項目の先頭の小さな表示灯で示します。描画とアニメーションはすべて Flutter で行い、Material には依存しません。
 
@@ -11,7 +11,7 @@ Flutter デスクトップ向けの UI パッケージです。Detent Design Sys
 
 ## 特徴
 
-- **54部品**：ボタン・入力・ナビゲーション・作業領域・一覧・通知まで、デスクトップアプリの画面を組める部品をそろえています。
+- **55部品**：ボタン・入力・ナビゲーション・作業領域・一覧・通知まで、デスクトップアプリの画面を組める部品をそろえています。
 - **Material 不要**：`package:flutter/widgets.dart` だけで組んでいます。`MaterialApp`・`Scaffold`・`Theme` の祖先は要りません。
 - **トークンが正本**：色・文字・余白・動きの値は `design_tokens.json` から生成します。グレーは緑（H 160）にそろえた一本のスケールで、OKLCH で定義しています。
 - **4つの色テーマと3つの密度**：ライト・ダーク・それぞれの高コントラスト。密度は compact / standard / comfortable。
@@ -108,7 +108,7 @@ OmarchyThemeSync(
 
 | 分類 | 部品 |
 |---|---|
-| 操作部品 | C01 Button・C02 IconButton・C03 ToggleButton・C04 Keycap・C05 SegmentedControl・C06 Checkbox・C07 RadioGroup・C08 Switch・C09 Slider・C10 RangeSlider・C11 RotaryKnob・C12 NumberStepper |
+| 操作部品 | C01 Button・C02 IconButton・C03 ToggleButton・C04 Keycap・C05 SegmentedControl・C06 Checkbox・C07 RadioGroup・C08 Switch・C09 Slider・C10 RangeSlider・C11 RotaryKnob・C12 NumberStepper・C55 Guard |
 | 入力 | C13 TextField・C14 TextArea・C15 SearchField・C16 Select・C17 ComboBox・C18 ShortcutRecorder・C19 FormField・C53 Annotations・C54 RevisionMark |
 | ナビゲーション | C20 Tabs・C21 NavigationRail・C22 SidebarItem・C23 Breadcrumb・C24 MenuBar・C25 DropdownMenu・C26 ContextMenu・C27 CommandPalette |
 | 作業領域 | C28 AppShell・C29 Panel・C30 Toolbar・C31 SplitView・C32 StatusBar・C48 ScrollArea・C51 Frame・C52 JoinedFrames |
@@ -194,6 +194,22 @@ DetentRevisionMark(
 );
 // 値が変わったら（setState の中で）
 revisions.note('name', changed: name.text != saved.name);
+```
+
+### 安全カバー
+
+`DetentGuard`（C55）で、行の中の1件の削除のような取り消せない操作を、斜線の付いたカバーで覆います。一度目に押すと（Enter / Space でも）カバーが上辺の縁へ滑り込んでボタンが現れ、フォーカスがボタンへ移ります。二度目でボタンの操作が走り、カバーは閉じます。Esc・枠の外を押す・フォーカスが外へ出ることでも閉じ、開いたままにはしません。件数が多い削除や回復できない大きな削除は、従来どおり Dialog で確かめます（`DESIGN_SYSTEM.md` §5.20）。
+
+```dart
+DetentGuard(
+  label: 'take_03.wav の削除', // 読み上げ「take_03.wav の削除 を守るカバー」
+  child: DetentButton(
+    label: '削除',
+    variant: DetentButtonVariant.danger,
+    semanticLabel: 'take_03.wav を削除',
+    onPressed: () => moveToTrash('take_03.wav'),
+  ),
+);
 ```
 
 ## ギャラリー

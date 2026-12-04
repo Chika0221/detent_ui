@@ -155,6 +155,7 @@ Nothingからは、構造を見せる考え方、モノクロを中心とした�
 | C52 | DetentJoinedFrames | 並べた Frame を、上下がくびれた橋でつないで一つの体に見せる。足すと隣から芽のように出て、消すと隣へ戻る（§5.14） | P2 |
 | C53 | DetentAnnotations | 欄から引き出し線で番号付きの補足を出す。出す・隠すはアプリが持ち、全部が同時に読める。幅480未満では欄の下に回す（`DetentAnnotated`、§5.18） | P2 |
 | C54 | DetentRevisionMark | 保存が要る欄を変えると、左の余白に変えた順の番号を入れた輪郭だけの △ を出す。押すとその欄だけ元に戻す。番号は `DetentRevisions` が数える（§5.19） | P2 |
+| C55 | DetentGuard | 取り消せない一つの対象の操作を斜線のカバーで覆う。一度目でカバーが上辺の縁へ滑り込みボタンが現れ、二度目で実行して閉じる。Esc・枠の外・フォーカスが外へ出ても閉じる（§5.20） | P2 |
 
 Theme、Typography、Icon、Divider、FocusRing、MotionPolicyは共通基盤とし、上記48部品を支える。業務固有のチャット、エディター、再生エンジン、ファイル管理は追加層で構成する。
 
@@ -404,6 +405,29 @@ revisions.note('name', changed: name.text != saved.name);
 - 即時に反映される設定（Switch など）には付けない。足元の「改訂 n 件」は Tabs の ` *` と同じ状態を指す。
 - `DetentAnnotated`（注記）と同じ欄で使える。改訂マークは FormField 全体を、注記は中の欄を包む。
 
+#### 安全カバー（Guard）
+
+取り消せない一つの対象の操作（行の中の1件の削除・初期化）を斜線の付いたカバーで覆い、一度開けてから押させる（判断の理由は `DESIGN_SYSTEM.md` §5.20）。
+
+```dart
+DetentGuard(
+  label: 'take_03.wav の削除', // 読み上げ「take_03.wav の削除 を守るカバー」
+  coverLabel: 'カバーを開く', // 既定値。カバーの足元の文字
+  child: DetentButton(
+    label: '削除',
+    variant: DetentButtonVariant.danger,
+    onPressed: () => moveToTrash('take_03.wav'),
+  ),
+);
+```
+
+- 子の周りに 10px（`guard.inset`）の余白を取り、1px の `border.subtle`・角丸8の枠と、上辺に 3px（`guard.rim`）の `border.control` の縁を描く。枠はカバーの文字より狭くならない。トークンは `guard.*`。
+- カバーは `bg.raised` の地・`border.control` の輪郭・斜線（`DetentHatch`）で、足元の文字を地の色で抜く。底面2pxを面から沈めて描き、押すと面が2px沈む。高コントラストでは底面を描かない。黄色は使わない。
+- 押す・Enter・Space でカバーが開き、子の中で最初にフォーカスを受けるものへフォーカスを移す。子の `DetentButton` が操作を走らせると閉じる。Esc（フォーカスをカバーへ戻す）・枠の外の押下・フォーカスが枠の外へ出ることでも閉じる。
+- 閉じている間、子はフォーカスの巡回・読み上げ・ポインタから外す。カバーは「<label> を守るカバー」の button で、開閉を expanded で渡す。
+- 動きは 160ms（Selection）で上辺の縁へ滑り込む。開くときは減速、閉じるときは加速。reduced motion では即時。
+- 件数が多い削除や回復できない大きな削除は `DetentDialog` で確かめる（`DESIGN_SYSTEM.md` §10.6）。
+
 ## 7. モーションの設計とFlutterの責務
 
 ### 7.1 責任の分離
@@ -472,6 +496,7 @@ Flutterが値・アクション・入力イベント・Focus・Semantics・テ�
 | SplitView | 折り畳み・展開で、パネルが160msかけて閉じる・開く。中身は幅を保ったまま切り抜かれる。ドラッグ中は即時追従。幅を変えている間の寸法線は90msで出入りし、離して600msで消え始める。reduced motion では即時（DESIGN_SYSTEM.md §5.17） |
 | Annotations | 出す・隠すで、不透明度と注記の列の幅（欄の下に回したときは高さ）が160msで伸縮する。reduced motion では即時（DESIGN_SYSTEM.md §5.18） |
 | RevisionMark | 印の出入りは160msで、不透明度と横に4px寄る動き。番号が詰まるときは動かさずに書き換える。reduced motion では即時（DESIGN_SYSTEM.md §5.19） |
+| Guard | カバーは160msで自分の高さだけ上へ滑り、上辺の縁へ吸い込まれる。開くときは減速、閉じるときは加速。カバーの押下は60ms・復帰120ms、hover 90ms。reduced motion では即時（DESIGN_SYSTEM.md §5.20） |
 | TreeView / FormField のエラー / `DetentReveal` | 増える内容は160msで伸びながら現れ、消える内容は縮みながら消えるので、下の要素が跳ばない |
 | ShortcutRecorder | 記録中は表示灯が点いて1.6秒周期で脈動する。文字でも「キーを押してください」と示す |
 | TreeView / DotMatrix / InlineAlert / EmptyState | 展開矢印の回転、数字・状態の切り替え |
@@ -541,7 +566,7 @@ test/
 
 部品のテスト: 押下cancel・二重発火抑制・外部値更新・キーボード・数値制約・通知タイマー・
 表の遅延構築・メニュー終了・操作部の移動・途中反転・フォーカス維持、処理表示のループの画面外／背景／reduced motionでの停止と再描画範囲。
-ギャラリーは全19ページを4テーマと文字200%で描き、54部品のカードがそろっていることと、幅390 / 1024 / 1920でページを切り替えられることを確認します。画面作例は保存・取り消し・削除などの流れをテストします。
+ギャラリーは全19ページを4テーマと文字200%で描き、55部品のカードがそろっていることと、幅390 / 1024 / 1920でページを切り替えられることを確認します。画面作例は保存・取り消し・削除などの流れをテストします。
 OS実機のIME・スクリーンリーダー・DPI・性能測定は別途必要で、Verified認定ではありません。
 
 ギャラリーのデバッグ実行には開発用の負荷が含まれます。性能の確認は profile ビルドで行います。
