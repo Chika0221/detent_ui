@@ -3651,5 +3651,21 @@
       "value": 4,
       "unit": "px"
     }
+  },
+  "guard.inset": {
+    "$description": "守るボタンの周りに取る余白。カバーはこの余白ごと枠の内側を覆う。",
+    "$type": "dimension",
+    "$value": {
+      "value": 10,
+      "unit": "px"
+    }
+  },
+  "guard.rim": {
+    "$description": "枠の上辺の筐体の縁の太さ。カバーが開いて吸い込まれる先を示す。蝶番は描かない。",
+    "$type": "dimension",
+    "$value": {
+      "value": 3,
+      "unit": "px"
+    }
   }
 }

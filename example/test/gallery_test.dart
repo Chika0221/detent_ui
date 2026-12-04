@@ -64,7 +64,7 @@ void main() {
           );
         }
       }
-      for (var i = 1; i <= 54; i++) {
+      for (var i = 1; i <= 55; i++) {
         final id = 'C${i.toString().padLeft(2, '0')}';
         if (find.text(id).evaluate().isNotEmpty) {
           expect(numbers.add(id), isTrue, reason: '$id appears on one page');
@@ -72,7 +72,7 @@ void main() {
         }
       }
     }
-    expect(numbers, hasLength(54), reason: 'all 54 components have a card');
+    expect(numbers, hasLength(55), reason: 'all 55 components have a card');
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 2));
   });
@@ -150,6 +150,15 @@ void main() {
     await capture('hatch');
     await open('操作部品');
     await capture('light');
+    // Safety covers (§5.20): open the second row's cover so the closed and
+    // the open cover are seen side by side.
+    await t.ensureVisible(find.text('Guard'));
+    await t.pump();
+    await t.tap(find.bySemanticsLabel('take_02.wavの削除 を守るカバー'));
+    await t.pump(const Duration(milliseconds: 300));
+    await capture('guard');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await t.pump(const Duration(milliseconds: 300));
     await open('入力');
     final select = find.descendant(
       of: find.byType(DetentSelect<int>).first,
@@ -229,6 +238,12 @@ void main() {
     await capture('settings');
     await open('一覧と詳細');
     await capture('material');
+    await open('削除の確認');
+    await t.tap(find.bySemanticsLabel('take_03.wav の削除 を守るカバー'));
+    await t.pump(const Duration(milliseconds: 300));
+    await capture('destructive');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await t.pump(const Duration(milliseconds: 300));
     await open('つながった入れ物');
     await capture('joined');
     await t.pumpWidget(const SizedBox());

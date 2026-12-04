@@ -81,6 +81,22 @@ class _DestructivePatternState extends State<DestructivePattern> {
     );
   }
 
+  // One file, from its own row: the safety cover stands in for the dialog
+  // (§5.20). It still goes to the bin and can be brought back.
+  void _deleteOne(String f) {
+    setState(() {
+      trash = [f];
+      files.remove(f);
+      selected = {...selected}..remove(f);
+    });
+    DetentToast.show(
+      context,
+      message: '$f をゴミ箱に移しました',
+      actionLabel: '元に戻す',
+      onAction: _undo,
+    );
+  }
+
   void _undo() {
     if (!mounted) return;
     setState(() {
@@ -98,7 +114,8 @@ class _DestructivePatternState extends State<DestructivePattern> {
       title: '削除の確認',
       lead:
           '対象の名前・件数・元に戻せるかを短く示す。「はい」ではなく「削除」のような操作名を使い、'
-          '初期フォーカスは安全な選択肢に置く。普通の保存は何度も確認させない。',
+          '初期フォーカスは安全な選択肢に置く。普通の保存は何度も確認させない。'
+          '行の中の 1 件だけの削除は、作業を止めるダイアログでなく安全カバー（§5.20）で守る。',
       children: [
         SpecWindow(
           child: Column(
@@ -120,17 +137,33 @@ class _DestructivePatternState extends State<DestructivePattern> {
                 ],
               ),
               SizedBox(
-                height: 320,
+                height: 440,
                 child: DetentDataTable<String>(
                   columns: const [
                     DetentTableColumn(label: '名前', flex: 2),
                     DetentTableColumn(label: '種類'),
+                    DetentTableColumn(label: '1 件の削除'),
                   ],
                   rows: files,
                   rowId: (f) => f,
                   cells: (f) => [
                     Text(f),
                     Text(f.endsWith('.wav') ? '録音' : 'メモ'),
+                    // The row names the file, so the button says only
+                    // what it does; the screen reader hears the name.
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: DetentGuard(
+                        label: '$f の削除',
+                        child: DetentButton(
+                          label: '削除',
+                          icon: FLucideIcons.trash2,
+                          variant: DetentButtonVariant.danger,
+                          semanticLabel: '$f を削除',
+                          onPressed: () => _deleteOne(f),
+                        ),
+                      ),
+                    ),
                   ],
                   emptyLabel: 'ファイルがありません',
                   selected: selected,
@@ -158,6 +191,12 @@ class _DestructivePatternState extends State<DestructivePattern> {
               label: '操作名と初期フォーカス',
               example: Text(
                 'ボタンは「キャンセル」と「削除」。初期フォーカスは「キャンセル」で、Enter を続けて押しても消えない。',
+              ),
+            ),
+            SpecCell(
+              label: '1 件は安全カバー、まとめては確認',
+              example: Text(
+                '行の「削除」はカバーの下にあり、一度目でカバーが開き、二度目で消す。選んだ複数を消すときはツールバーからダイアログで確かめる。',
               ),
             ),
             SpecCell(

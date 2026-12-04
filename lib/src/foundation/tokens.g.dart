@@ -401,4 +401,6 @@ abstract final class DetentTokens {
   static const double revision_radius = 2.0;
   static const double revision_gutter = 34.0;
   static const double revision_slide = 4.0;
+  static const double guard_inset = 10.0;
+  static const double guard_rim = 3.0;
 }
